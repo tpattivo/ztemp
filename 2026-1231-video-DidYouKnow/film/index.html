@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bạn Có Biết? 2026</title>
+<style>
+  html,body{margin:0;padding:0;background:#000;overflow:hidden;width:100%;height:100%}
+  canvas{display:block;width:100vw;height:100vh;object-fit:contain}
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+(() => {
+const W = 1920, H = 1080;
+const ctx = document.getElementById('c').getContext('2d');
+const C = {
+  paper: '#ECEBE6', paper2: '#E1DFD8', ink: '#111214', red: '#D62B1F',
+  dark: '#0D0E11', dark2: '#15171B', white: '#F5F4EE', gray: '#8D8C85',
+  mid: '#3B3C40', gold: '#E7B33A', orange: '#FF5A2A', yellow: '#FFD166'
+};
+const FONT = "'Segoe UI', 'Arial', 'Helvetica Neue', sans-serif";
+const MONO = "'Consolas', 'Segoe UI', monospace";
+let TL = null, BEATS = {}, PAPER = null;
+
+/* ---------- utils ---------- */
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = u => 1 - Math.pow(1 - clamp(u), 3);
+const easeIO = u => { u = clamp(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const ap = (t, t0, d = .35) => ease((t - t0) / d);
+const outAp = (t, tEnd, d = .3) => 1 - ease((t - (tEnd - d)) / d);
+const lerp = (a, b, u) => a + (b - a) * u;
+const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const norm = s => String(s).toLowerCase().replace(/[^a-zà-ỹ0-9]/gi, '');
+function W_(b, tok, nth = 0, fb = 0.5) {
+  const k = norm(tok);
+  const ws = b.words || [];
+  let c = 0;
+  for (let i = 0; i < ws.length; i++) {
+    for (let len = 1; len <= 4 && i + len <= ws.length; len++) {
+      if (norm(ws.slice(i, i + len).map(w => w.text).join('')) === k) {
+        if (c === nth) return ws[i].start;
+        c++;
+        break;
+      }
+    }
+  }
+  return b.start + fb * (b.end - b.start);
+}
+function T(str, x, y, o = {}) {
+  const { size = 80, weight = 800, color = C.ink, align = 'left', alpha = 1, scale = 1, rot = 0,
+    ls = -1, family = FONT, baseline = 'alphabetic', stroke = 0, strokeColor = C.ink } = o;
+  if (alpha <= .003) return;
+  ctx.save();
+  ctx.globalAlpha *= clamp(alpha);
+  ctx.translate(x, y);
+  if (rot) ctx.rotate(rot);
+  if (scale !== 1) ctx.scale(scale, scale);
+  ctx.font = `${weight} ${size}px ${family}`;
+  ctx.textAlign = align; ctx.textBaseline = baseline;
+  if ('letterSpacing' in ctx) ctx.letterSpacing = `${ls}px`;
+  if (stroke) { ctx.lineWidth = stroke; ctx.strokeStyle = strokeColor; ctx.lineJoin = 'round'; ctx.strokeText(str, 0, 0); }
+  ctx.fillStyle = color; ctx.fillText(str, 0, 0);
+  ctx.restore();
+}
+function R(x, y, w, h, color, alpha = 1) {
+  if (alpha <= .003 || w <= 0 || h <= 0) return;
+  ctx.save(); ctx.globalAlpha *= clamp(alpha); ctx.fillStyle = color; ctx.fillRect(x, y, w, h); ctx.restore();
+}
+function Line(x1, y1, x2, y2, color, lw = 2, alpha = 1) {
+  if (alpha <= .003) return;
+  ctx.save(); ctx.globalAlpha *= clamp(alpha); ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore();
+}
+function Circ(x, y, r, color, alpha = 1, lw = 0) {
+  if (alpha <= .003 || r <= 0) return;
+  ctx.save(); ctx.globalAlpha *= clamp(alpha);
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+  if (lw) { ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.stroke(); }
+  else { ctx.fillStyle = color; ctx.fill(); }
+  ctx.restore();
+}
+function makePaper() {
+  const c = document.createElement('canvas'); c.width = c.height = 320;
+  const g = c.getContext('2d');
+  g.fillStyle = C.paper; g.fillRect(0, 0, 320, 320);
+  let s = 90210; const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  for (let i = 0; i < 5200; i++) {
+    g.fillStyle = rnd() < .5 ? 'rgba(20,20,18,0.035)' : 'rgba(255,255,255,0.42)';
+    g.fillRect(rnd() * 320, rnd() * 320, 1 + rnd() * 1.6, 1 + rnd() * 1.2);
+  }
+  const v = g.createRadialGradient(160, 160, 60, 160, 160, 230);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.07)');
+  g.fillStyle = v; g.fillRect(0, 0, 320, 320);
+  PAPER = ctx.createPattern(c, 'repeat');
+}
+function bgPaper(t) { ctx.fillStyle = PAPER || C.paper; ctx.fillRect(0, 0, W, H); }
+function bgDark(t, glow = .12) {
+  ctx.fillStyle = C.dark; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(W * .82, H * .15, 40, W * .82, H * .15, 900);
+  g.addColorStop(0, `rgba(214,43,31,${glow})`); g.addColorStop(1, 'rgba(214,43,31,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const g2 = ctx.createLinearGradient(0, 0, 0, H);
+  g2.addColorStop(0, 'rgba(255,255,255,0.03)'); g2.addColorStop(1, 'rgba(0,0,0,0.25)');
+  ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+}
+function head(ctxLike, kicker, color = C.gray, dark = false) {
+  R(110, 86, 14, 26, C.red);
+  T(kicker, 138, 109, { size: 26, weight: 700, color: dark ? '#B9B8B0' : '#6C6B65', ls: 3 });
+}
+function stamp(str, x, y, t, t0, o) {
+  const p = clamp((t - t0) / .32);
+  const e = ease(p);
+  const s = lerp(1.22, 1, e);
+  T(str, x, y, { ...o, alpha: (o.alpha ?? 1) * e, scale: s });
+}
+function cutSweep(t, b) {
+  const u = (t - b.start) / .32;
+  if (u >= 0 && u < 1) {
+    const x = (ease(u) * 1.35 - .20) * W;
+    ctx.save(); ctx.fillStyle = C.red; ctx.fillRect(x, 0, W * .16, H); ctx.restore();
+    ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(x, 0, 10, H); ctx.restore();
+  }
+}
+function qmarks(t, alphaMul = 1) {
+  let s = 4242; const rnd = () => { s = (s * 1103515245 + 12345) >>> 0; return s / 4294967296; };
+  for (let i = 0; i < 70; i++) {
+    const gx = rnd(), gy = rnd(), gs = 34 + rnd() * 70, ph = rnd() * 6.28, sp = .25 + rnd() * .5;
+    const x = gx * W + Math.sin(t * sp + ph) * 22;
+    const y = (gy * H + t * (14 + rnd() * 26)) % (H + 120) - 60;
+    const col = i % 9 === 0 ? C.red : (i % 3 === 0 ? '#C9A227' : '#B9B7AE');
+    ctx.save(); ctx.globalAlpha = alphaMul * (0.25 + 0.35 * rnd());
+    ctx.font = `800 ${gs}px ${FONT}`; ctx.fillStyle = col; ctx.textAlign = 'center';
+    ctx.translate(x, y); ctx.rotate((gx - .5) * .7); ctx.fillText('?', 0, 0); ctx.restore();
+  }
+}
+function donut(cx, cy, r, pct, color, track = '#D5D3CB', lw = 44, alpha = 1, dark = false) {
+  ctx.save(); ctx.globalAlpha *= alpha;
+  ctx.lineWidth = lw; ctx.lineCap = 'butt';
+  ctx.strokeStyle = dark ? 'rgba(255,255,255,0.12)' : track;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = color;
+  ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(pct)); ctx.stroke();
+  ctx.restore();
+}
+function bar(x, y, w, h, pct, color, track = null, alpha = 1) {
+  if (track) R(x, y, w, h, track, alpha);
+  R(x, y, w * clamp(pct), h, color, alpha);
+}
+function bolt(x, y, len, t, seed, color, alpha) {
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.strokeStyle = color; ctx.lineWidth = 5; ctx.lineJoin = 'miter'; ctx.lineCap = 'round';
+  const pts = [[0, 0], [.12, .32], [-.06, .44], [.14, .68], [.02, .82], [.18, 1]];
+  ctx.beginPath();
+  for (let i = 0; i < pts.length; i++) {
+    const jit = Math.sin(seed * 7.1 + i * 3.3 + Math.floor(t * 10) * 1.7) * 0.05;
+    const px = x + (pts[i][0] + jit) * len, py = y + pts[i][1] * len;
+    i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+  }
+  ctx.stroke(); ctx.restore();
+}
+
+/* ---------- scenes ---------- */
+const scenes = {};
+
+scenes.title = (t, b) => {
+  bgPaper(); qmarks(t, 1);
+  const kick = ap(t, b.start + .35, .5);
+  T('EVOTEK · NEW YEAR PARTY 2026', W / 2, 250, { size: 30, weight: 700, color: C.gray, align: 'center', ls: 6, alpha: kick * .9 });
+  const p1 = clamp((t - (b.start + .5)) / .35), e1 = ease(p1);
+  if (p1 > 0) {
+    R(W / 2 - 470 * e1, 468, 940 * e1, 22, C.red);
+    T('BẠN CÓ BIẾT?', W / 2, 440, { size: 168, weight: 900, color: C.ink, align: 'center', alpha: e1, scale: lerp(1.12, 1, e1), ls: -3 });
+  }
+  const p2 = clamp((t - (b.start + 1.35)) / .4), e2 = ease(p2);
+  if (p2 > 0) {
+    T('2026', W / 2, 800, { size: 300, weight: 900, color: C.red, align: 'center', alpha: e2, scale: lerp(1.25, 1, e2), ls: -8 });
+    T('MỘT GÓC NHÌN VỀ THẾ GIỚI ĐANG THAY ĐỔI', W / 2, 930, { size: 30, weight: 700, color: C.mid, align: 'center', ls: 5, alpha: ap(t, b.start + 1.9, .5) });
+  }
+};
+
+scenes.hook = (t, b) => {
+  bgDark(t, .16);
+  // exponential curve
+  const ct = t - b.start, dur = b.end - b.start;
+  const gx = 150, gy = 985, gw = 1620, gh = 480;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 2;
+  for (let i = 0; i <= 6; i++) { ctx.beginPath(); ctx.moveTo(gx, gy - i * gh / 6); ctx.lineTo(gx + gw, gy - i * gh / 6); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 4; ctx.beginPath();
+  const prog = ease(clamp(ct / (dur * .85)));
+  for (let i = 0; i <= 120 * prog; i++) {
+    const u = i / 120, x = gx + u * gw, y = gy - (Math.pow(u, 5) * (gh - 40) + u * 14);
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  }
+  ctx.stroke();
+  // dots doubling
+  const n = Math.min(9, Math.floor(clamp(ct / (dur * .7)) * 9));
+  for (let i = 0; i < n; i++) {
+    const x = 1680 - i * 74, y = 950 - i * 44;
+    Circ(x, y, 11, i === n - 1 ? C.red : C.white, .85);
+  }
+  ctx.restore();
+  head(ctx, 'BẠN CÓ BIẾT?', C.gray, true);
+  const tA = W_(b, 'Chúng', 0, .04), tB = W_(b, 'thời', 0, .28), tC = W_(b, 'tăng', 0, .5);
+  stamp('Chúng ta đang sống trong', W / 2, 330, t, tA, { size: 74, weight: 700, color: C.white, align: 'center', ls: 0 });
+  const eB = ap(t, tB, .4);
+  T('thời đại', W / 2, 560, { size: 190, weight: 900, color: C.red, align: 'center', alpha: eB, scale: lerp(1.15, 1, eB), ls: -4 });
+  stamp('tăng trưởng theo cấp số nhân', W / 2, 730, t, tC, { size: 92, weight: 800, color: C.white, align: 'center', ls: -1 });
+};
+
+scenes.devices = (t, b) => {
+  bgPaper();
+  head(ctx, 'THIẾT BỊ KẾT NỐI MẠNG');
+  const t84 = W_(b, 'Năm', 0, .02), t92 = W_(b, 'Năm', 1, .16), t08 = W_(b, 'Năm', 2, .30),
+    tNow = W_(b, 'Còn', 0, .46), t73 = W_(b, 'gần', 0, .70), t22 = W_(b, 'Nhưng', 0, .86);
+  const phases = [[t84, t92], [t92, t08], [t08, tNow], [tNow, t73], [t73, t22], [t22, b.end + 1]];
+  let ph = 0; for (let i = 0; i < phases.length; i++) if (t >= phases[i][0]) ph = i;
+  const lt = t - phases[ph][0];
+  const exit = i => outAp(t, phases[i][1], .22);
+
+  // dot field background (right side)
+  if (ph <= 3) {
+    const density = [0.002, 0.02, 0.16, 0.55][ph];
+    const cols = 46, rows = 17, x0 = 900, y0 = 320, dx = 21, dy = 21;
+    let s = 777; const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    const grow = ease(clamp(lt / .9));
+    ctx.save();
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const rv = rnd();
+      if (rv > density * grow) continue;
+      const red = (c * 7 + r * 13 + ph * 5) % 11 === 0;
+      ctx.fillStyle = red ? C.red : (ph === 3 ? '#2F3033' : '#3B3C3F');
+      ctx.beginPath(); ctx.arc(x0 + c * dx, y0 + r * dy, ph === 3 ? 4.2 : 3, 0, 6.283); ctx.fill();
+    }
+    ctx.restore();
+  }
+  const year = ['1984', '1992', '2008', 'HÔM NAY', 'GẦN 3/4', 'CÒN 2,2 TỶ'][ph];
+  const numFrom = [0, 0, 0, 0, 0, 0][ph];
+  const val = ph === 0 ? 1000 : ph === 1 ? 1000000 : ph === 2 ? 1000000000 : ph === 3 ? 20000000000 : 0;
+  const lvl = [0.08, 0.26, 0.42, 0.6, 0.74, 0.88][ph];
+  const fade = exit(ph) * (1 - ap(t, phases[ph][0] + (ph === 5 ? 0 : 0), 0.2) * 0);
+  if (ph <= 3) {
+    const pop = lerp(1.16, 1, ease(clamp(lt / .3)));
+    T(year, 120, 400, { size: ph === 3 ? 150 : 210, weight: 900, color: ph === 3 ? C.red : C.ink, alpha: fade, scale: pop, ls: -5 });
+    const cnt = countUp(lt, .05, Math.max(.8, (phases[ph][1] - phases[ph][0]) * .55), 0, val);
+    T(fmt(cnt), 120, 640, { size: 150, weight: 900, color: C.red, alpha: fade, ls: -4 });
+    T(ph === 3 ? 'thiết bị đang kết nối' : 'thiết bị kết nối mạng', 124, 710, { size: 44, weight: 700, color: C.mid, alpha: fade });
+    // progress meter line
+    const m = ease(clamp(lt / (phases[ph][1] - phases[ph][0]) * .9));
+    R(124, 770, 690, 8, '#C9C7BF', fade);
+    R(124, 770, 690 * m, 8, C.ink, fade);
+  } else if (ph === 4) {
+    const pop = lerp(1.12, 1, ease(clamp(lt / .35)));
+    donut(420, 560, 190, .73 * ease(clamp(lt / 1.1)), C.red, '#D5D3CB', 58, 1);
+    T('73%', 420, 590, { size: 120, weight: 900, color: C.ink, align: 'center', alpha: fade, scale: pop });
+    T('gần 3/4 dân số thế giới', 720, 520, { size: 62, weight: 800, color: C.ink, alpha: fade });
+    T('đã lên mạng', 720, 600, { size: 62, weight: 800, color: C.red, alpha: fade });
+  } else {
+    const pop = lerp(1.12, 1, ease(clamp(lt / .35)));
+    donut(420, 560, 190, .73, C.red, '#D5D3CB', 58, .55);
+    T('73%', 420, 590, { size: 120, weight: 900, color: C.gray, align: 'center', alpha: .55 });
+    T('2,2 TỶ', 720, 480, { size: 130, weight: 900, color: C.red, alpha: fade, scale: pop, ls: -3 });
+    T('người vẫn chưa', 720, 580, { size: 58, weight: 800, color: C.ink, alpha: fade });
+    T('chạm tới internet', 720, 655, { size: 58, weight: 800, color: C.ink, alpha: fade });
+  }
+};
+function countUp(t, t0, dur, from, to) {
+  const u = ease(clamp((t - t0) / dur));
+  return from + (to - from) * u;
+}
+
+scenes.scale = (t, b) => {
+  bgDark(t, .1);
+  const tA = W_(b, '1984', 0, .02), tB = W_(b, 'Còn', 0, .5);
+  const split = 700;
+  R(W / 2, 180, 2, 720, 'rgba(255,255,255,0.12)');
+  // left: 1984
+  stamp('1984', 120, 360, t, tA, { size: 150, weight: 900, color: C.white, ls: -4 });
+  T('1.000 thiết bị', 124, 470, { size: 78, weight: 800, color: C.red, alpha: ap(t, tA + .2) });
+  T('= dân số một', 124, 590, { size: 54, weight: 700, color: C.white, alpha: ap(t, tA + .35) });
+  T('ngôi trường', 124, 660, { size: 54, weight: 700, color: C.white, alpha: ap(t, tA + .45) });
+  drawSchool(300, 820, ap(t, tA + .2));
+  // right
+  stamp('HÔM NAY', 760, 300, t, tB, { size: 96, weight: 900, color: C.white, ls: 2 });
+  const cnt = countUp(t, tB + .1, 2.2, 0, 20000000000);
+  T(fmt(cnt) + '+', 756, 470, { size: 124, weight: 900, color: C.red, alpha: ap(t, tB + .1), ls: -3 });
+  T('≈ 2,5× dân số Trái Đất', 760, 585, { size: 60, weight: 800, color: C.white, alpha: ap(t, tB + .8) });
+  // earth
+  const e = ap(t, tB + .5, .6);
+  drawEarth(1480, 320, 150, t, e);
+  T('20 tỷ thiết bị', 1480, 560, { size: 44, weight: 700, color: '#B9B8B0', align: 'center', alpha: e });
+};
+function drawSchool(x, y, a) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = C.white; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+  ctx.strokeRect(x - 130, y - 90, 260, 150);
+  ctx.beginPath(); ctx.moveTo(x - 150, y - 90); ctx.lineTo(x, y - 180); ctx.lineTo(x + 150, y - 90); ctx.stroke();
+  for (let i = -2; i <= 2; i++) ctx.strokeRect(x + i * 52 - 16, y - 50, 32, 40);
+  ctx.strokeRect(x - 26, y - 30, 52, 90);
+  ctx.beginPath(); ctx.moveTo(x, y - 180); ctx.lineTo(x, y - 245); ctx.stroke();
+  ctx.fillStyle = C.red; ctx.beginPath(); ctx.moveTo(x, y - 245); ctx.lineTo(x + 56, y - 228); ctx.lineTo(x, y - 210); ctx.fill();
+  ctx.restore();
+}
+function drawEarth(x, y, r, t, a) {
+  ctx.save(); ctx.globalAlpha *= a;
+  Circ(x, y, r, 'rgba(255,255,255,0.08)'); Circ(x, y, r, C.white, 1, 4);
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2.5;
+  for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(x, y, Math.abs(Math.cos(i * .55 + t * .15)) * r, r, 0, 0, 6.283); ctx.stroke(); }
+  for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(x, y + i * r * .36, Math.sqrt(Math.max(0, 1 - Math.pow(i * .36, 2))) * r, r * .14, 0, 0, 6.283); ctx.stroke(); }
+  // satellites / devices ring
+  for (let i = 0; i < 12; i++) {
+    const an = i / 12 * 6.283 + t * .5;
+    Circ(x + Math.cos(an) * (r + 42), y + Math.sin(an) * (r + 42), 9, i % 3 === 0 ? C.red : C.white);
+  }
+  ctx.restore();
+}
+
+scenes.adoption = (t, b) => {
+  bgPaper();
+  const tA = W_(b, 'Radio', 0, .04), tTV = W_(b, 'Tivi', 0, .22), tNet = W_(b, 'Internet', 0, .34),
+    tIP = W_(b, 'iPhone', 0, .44), tGP = W_(b, 'ChatGPT', 0, .52), t100 = W_(b, 'một trăm', 0, .58),
+    t900 = W_(b, 'Đến', 1, .70), t53 = W_(b, 'AI tạo sinh', 0, .86);
+  if (t < t900) {
+    head(ctx, 'THỜI GIAN ĐỂ CHẠM 50 TRIỆU NGƯỜI DÙNG');
+    const rows = [
+      { l: 'RADIO', v: 38, u: 'NĂM', t: tA, col: C.ink },
+      { l: 'TIVI', v: 13, u: 'NĂM', t: tTV, col: C.ink },
+      { l: 'INTERNET', v: 4, u: 'NĂM', t: tNet, col: C.ink },
+      { l: 'IPHONE', v: 3, u: 'NĂM', t: tIP, col: C.ink },
+    ];
+    const maxW = 1080, x0 = 470;
+    rows.forEach((r, i) => {
+      if (t < r.t) return;
+      const y = 250 + i * 128;
+      const a = ap(t, r.t, .25);
+      T(r.l, 120, y + 62, { size: 58, weight: 900, color: C.ink, alpha: a, ls: 1 });
+      const grow = ease(clamp((t - r.t) / Math.max(.5, (r.t + 1.15 - r.t))));
+      R(x0, y + 8, maxW, 76, '#DCDAD2', a);
+      R(x0, y + 8, maxW * (r.v / 38) * grow, 76, r.col, a);
+      T(r.v + ' ' + r.u, x0 + maxW * (r.v / 38) * grow + 24, y + 62, { size: 54, weight: 900, color: C.ink, alpha: a, ls: 0 });
+    });
+    // ChatGPT special row
+    if (t >= tGP) {
+      const y = 250 + 4 * 128, a = ap(t, tGP, .25);
+      T('CHATGPT', 120, y + 62, { size: 58, weight: 900, color: C.red, alpha: a, ls: 1 });
+      R(x0, y + 8, maxW, 76, '#DCDAD2', a);
+      const ul = clamp((t - tGP) / .35);
+      R(x0, y + 8, Math.max(12, 4), 76, C.red, a);
+      R(x0 - 4, y + 2, 40 * ease(ul), 88, C.red, a);
+      // callout
+      const cu = ease(clamp((t - tGP - .25) / .4));
+      const cx = x0 + 120, cy = y + 46;
+      if (cu > 0) {
+        ctx.save(); ctx.globalAlpha = cu;
+        ctx.strokeStyle = C.red; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0 + 20, y + 2); ctx.lineTo(960, 700); ctx.stroke();
+        ctx.restore();
+        T('2 THÁNG', 990, 700, { size: 88, weight: 900, color: C.red, alpha: cu, scale: lerp(1.15, 1, cu), ls: -2 });
+        T('100.000.000 người dùng', 995, 760, { size: 40, weight: 700, color: C.ink, alpha: cu });
+      }
+    }
+  } else if (t < t53) {
+    bgPaper(); head(ctx, 'CHATGPT · THÁNG 2/2026');
+    const cnt = countUp(t, t900, 1.4, 0, 900000000);
+    T(fmt(cnt), W / 2, 520, { size: 240, weight: 900, color: C.red, align: 'center', ls: -6, alpha: ap(t, t900, .2), scale: lerp(1.1, 1, ap(t, t900, .3)) });
+    T('người dùng mỗi tuần', W / 2, 640, { size: 72, weight: 800, color: C.ink, align: 'center', alpha: ap(t, t900 + .25) });
+    T('100 triệu người dùng đầu tiên: chỉ 2 tháng', W / 2, 740, { size: 36, weight: 600, color: C.gray, align: 'center', alpha: ap(t, t900 + .5) });
+  } else {
+    bgPaper(); head(ctx, 'AI TẠO SINH · 3 NĂM');
+    const p = ease(clamp((t - t53) / 1.1));
+    donut(560, 560, 220, .53 * p, C.red, '#D5D3CB', 64);
+    T('53%', 560, 600, { size: 136, weight: 900, color: C.ink, align: 'center', alpha: ap(t, t53), scale: lerp(1.1, 1, p) });
+    T('dân số đã dùng AI tạo sinh', 860, 500, { size: 58, weight: 800, color: C.ink, alpha: ap(t, t53 + .2) });
+    T('chỉ trong 3 năm', 860, 585, { size: 76, weight: 900, color: C.red, alpha: ap(t, t53 + .4) });
+    T('nhanh hơn PC và internet', 860, 670, { size: 42, weight: 600, color: C.mid, alpha: ap(t, t53 + .6) });
+  }
+};
+
+scenes.orgs = (t, b) => {
+  bgPaper(); head(ctx, 'AI ĐÃ TRỞ THÀNH THÓI QUEN');
+  const t0 = b.start, tY = W_(b, 'Và', 0, .82);
+  const p = ap(t, t0, .4) * outAp(t, tY, .25);
+  T('4/5', 140, 400, { size: 190, weight: 900, color: C.red, alpha: p, ls: -5 });
+  T('doanh nghiệp đã dùng AI', 140, 480, { size: 46, weight: 700, color: C.ink, alpha: p });
+  for (let i = 0; i < 10; i++) {
+    const on = i < 8;
+    R(144 + i * 58, 530, 44, 44, on ? C.red : '#D5D3CB', p);
+  }
+  T('8/10', 1020, 400, { size: 190, weight: 900, color: C.ink, alpha: p, ls: -5 });
+  T('học sinh Mỹ dùng AI để học', 1020, 480, { size: 46, weight: 700, color: C.ink, alpha: p });
+  for (let i = 0; i < 10; i++) {
+    const on = i < 8, x = 1030 + i * 58;
+    Circ(x + 20, 545, 16, on ? C.red : '#D5D3CB', p);
+    R(x + 4, 566, 32, 40, on ? C.red : '#D5D3CB', p);
+  }
+  if (t >= tY) {
+    const a = ap(t, tY, .3);
+    R(110, 640 + (1 - a) * 40, 1700, 190, C.ink, a);
+    T('VÀ AI KHÔNG CHỈ VIẾT CODE', W / 2, 770 + (1 - a) * 40, { size: 86, weight: 900, color: C.white, align: 'center', alpha: a, ls: 1 });
+  }
+};
+
+scenes.capabilities = (t, b) => {
+  bgDark(t, .14);
+  const t0 = b.start, t1 = W_(b, 'Cơ', 0, .34), t2 = W_(b, 'Khoảng', 0, .68);
+  const cards = [
+    [t0, t1, c => {
+      T('HUY CHƯƠNG VÀNG', 160, 300, { size: 64, weight: 800, color: C.gold, alpha: c });
+      T('OLYMPIC TOÁN HỌC', 160, 470, { size: 134, weight: 900, color: C.white, alpha: c, scale: lerp(1.12, 1, c), ls: -3 });
+      T('AI đoạt điểm tuyệt đối · 2025–2026', 166, 560, { size: 40, weight: 600, color: '#B9B8B0', alpha: c });
+      drawMedal(1640, 440, c, t);
+    }],
+    [t1, t2, c => {
+      T('223', 160, 430, { size: 260, weight: 900, color: C.red, alpha: c, scale: lerp(1.1, 1, c), ls: -8 });
+      T('THIẾT BỊ Y TẾ', 620, 330, { size: 104, weight: 900, color: C.white, alpha: c, ls: -1 });
+      T('ỨNG DỤNG AI', 620, 450, { size: 104, weight: 900, color: C.white, alpha: c, ls: -1 });
+      T('được FDA phê duyệt', 624, 540, { size: 42, weight: 600, color: '#B9B8B0', alpha: c });
+      // ECG
+      ctx.save(); ctx.strokeStyle = C.red; ctx.lineWidth = 6; ctx.beginPath();
+      for (let i = 0; i <= 160; i++) {
+        const u = i / 160, x = 160 + u * 1140, ph = (u * 9 + t * 1.4) % 1;
+        let y = 700;
+        if (ph > .40 && ph < .48) y -= 90; else if (ph > .48 && ph < .54) y += 58; else if (ph > .54 && ph < .6) y -= 24;
+        else if (ph > .33 && ph < .4) y -= 20;
+        i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.stroke(); ctx.restore();
+    }],
+    [t2, b.end + 1, c => {
+      T('2,7%', 150, 470, { size: 240, weight: 900, color: C.red, alpha: c, scale: lerp(1.1, 1, c), ls: -8 });
+      T('khoảng cách năng lực', 820, 350, { size: 72, weight: 800, color: C.white, alpha: c });
+      T('MỸ – TRUNG QUỐC', 820, 450, { size: 96, weight: 900, color: C.white, alpha: c, ls: -1 });
+      T('tính đến tháng 3/2026', 824, 530, { size: 40, weight: 600, color: '#B9B8B0', alpha: c });
+      R(824, 620, 900, 70, 'rgba(255,255,255,0.12)', c); R(824, 620, 900 * .97 * ease(c), 70, C.white, c);
+      R(824, 705, 900, 70, 'rgba(255,255,255,0.12)', c); R(824, 705, 900 * .943 * ease(c), 70, C.red, c);
+    }]
+  ];
+  for (const [a, z, fn] of cards) {
+    if (t < a || t >= z) continue;
+    const cIn = ease(clamp((t - a) / .32)), cOut = outAp(t, z, .22), c = cIn * cOut;
+    ctx.save(); ctx.translate(0, (1 - cIn) * 46 - (1 - cOut) * 20);
+    fn(c); ctx.restore();
+  }
+  cutSweep(t, b);
+};
+function drawMedal(x, y, a, t) {
+  ctx.save(); ctx.globalAlpha *= a;
+  const bob = Math.sin(t * 2) * 8;
+  ctx.fillStyle = C.red; ctx.beginPath(); ctx.moveTo(x - 70, y - 170 + bob); ctx.lineTo(x - 10, y - 170 + bob); ctx.lineTo(x, y - 40 + bob); ctx.lineTo(x - 70, y - 40 + bob); ctx.fill();
+  ctx.fillStyle = '#A8291E'; ctx.beginPath(); ctx.moveTo(x + 70, y - 170 + bob); ctx.lineTo(x + 10, y - 170 + bob); ctx.lineTo(x, y - 40 + bob); ctx.lineTo(x + 70, y - 40 + bob); ctx.fill();
+  Circ(x, y - 20 + bob, 90, C.gold); Circ(x, y - 20 + bob, 70, C.dark); Circ(x, y - 20 + bob, 70, C.gold, 1, 8);
+  T('1', x, y + 16 + bob, { size: 96, weight: 900, color: C.gold, align: 'center' });
+  ctx.restore();
+}
+
+scenes.benchmarks = (t, b) => {
+  bgPaper();
+  const t0 = b.start, t1 = W_(b, 'Tác', 0, .30), t2 = W_(b, 'Chi', 0, .56), t3 = W_(b, 'AI', 2, .82);
+  // token index for "AI" ambiguous: fallback .82
+  if (t < t1) {
+    head(ctx, 'SWE-BENCH · AI GIẢI BÀI TOÁN LẬP TRÌNH');
+    const p = ease(clamp((t - t0) / 1.1));
+    T('2025', 200, 280, { size: 70, weight: 800, color: C.mid });
+    bar(200, 300, 1400, 100, .60 * p, C.ink, '#D5D3CB');
+    T('60%', 200, 600, { size: 190, weight: 900, color: C.ink, ls: -4, alpha: clamp((t - t0) / .3) });
+    T('2026', 900, 280, { size: 70, weight: 800, color: C.red, alpha: ap(t, t0 + .9) });
+    bar(900, 300, 840, 100, .995 * ease(clamp((t - t0 - .9) / 1.1)), C.red, '#D5D3CB', ap(t, t0 + .9));
+    T('~100%', 900, 600, { size: 190, weight: 900, color: C.red, ls: -4, alpha: ap(t, t0 + .95) });
+    T('MỘT NĂM SAU: GẦN NHƯ TUYỆT ĐỐI', 200, 730, { size: 46, weight: 800, color: C.ink, alpha: ap(t, t0 + 1.5), ls: 1 });
+  } else if (t < t2) {
+    bgPaper(); head(ctx, 'OSWORLD · TÁC VỤ TRÊN MÁY TÍNH CỦA AI AGENT');
+    const p = ease(clamp((t - t1) / 1.0));
+    bar(200, 380, 1200, 120, .12 * p, C.ink, '#D5D3CB');
+    bar(200, 560, 1200, 120, .66 * p, C.red, '#D5D3CB', 1);
+    T('12%', 1460, 478, { size: 130, weight: 900, color: C.ink, ls: -3, alpha: ap(t, t1) });
+    T('66%', 1460, 658, { size: 130, weight: 900, color: C.red, ls: -3, alpha: ap(t, t1 + .3) });
+    T('từ 12% lên 66% chỉ trong một năm', 200, 800, { size: 46, weight: 700, color: C.mid, alpha: ap(t, t1 + .5) });
+  } else if (t < t3) {
+    bgDark(t, .12); head(ctx, 'CHI PHÍ SUY LUẬN · MÔ HÌNH CỠ GPT-3.5', C.gray, true);
+    T('−280×', W / 2, 500, { size: 300, weight: 900, color: C.red, align: 'center', ls: -8, alpha: ap(t, t2, .3), scale: lerp(1.1, 1, ap(t, t2, .4)) });
+    T('chi phí giảm hơn 280 lần chỉ trong 2 năm', W / 2, 640, { size: 56, weight: 800, color: C.white, align: 'center', alpha: ap(t, t2 + .4) });
+    // falling curve
+    ctx.save(); ctx.strokeStyle = C.red; ctx.lineWidth = 8; ctx.beginPath();
+    const prog = ease(clamp((t - t2) / 1.2));
+    for (let i = 0; i <= 80 * prog; i++) {
+      const u = i / 80, x = 360 + u * 1200, y = 740 - Math.exp(-u * 3.4) * 0 + 0 + (1 - Math.exp(-u * 4.2)) * 190 - 60;
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.stroke(); ctx.restore();
+    T('GPT-3.5 level · 11/2022', 360, 900, { size: 30, weight: 600, color: C.gray, alpha: ap(t, t2 + .2) });
+    T('10/2024', 1480, 900, { size: 30, weight: 600, color: C.gray, alpha: ap(t, t2 + .8) });
+  } else {
+    bgPaper(); head(ctx, 'TỐC ĐỘ CỦA AI');
+    const words = [['GIỎI HƠN.', C.ink, t3], ['NHANH HƠN.', C.ink, t3 + .3], ['RẺ HƠN.', C.red, t3 + .6]];
+    words.forEach(([s, col, tt], i) => {
+      stamp(s, W / 2, 380 + i * 165, t, tt, { size: 150, weight: 900, color: col, align: 'center', ls: -3 });
+    });
+    T('VỚI TỐC ĐỘ CHƯA TỪNG CÓ', W / 2, 900, { size: 40, weight: 700, color: C.gray, align: 'center', ls: 5, alpha: ap(t, t3 + .95) });
+  }
+};
+
+scenes.investment = (t, b) => {
+  bgDark(t, .12);
+  const t0 = b.start, t1 = W_(b, 'Gần', 0, .38), t2 = W_(b, 'Một', 0, .72);
+  if (t < t1) {
+    head(ctx, 'ĐẦU TƯ TƯ NHÂN VÀO AI · 2025', C.gray, true);
+    const c = ap(t, t0, .35);
+    T('285,9', 160, 500, { size: 240, weight: 900, color: C.red, alpha: c, scale: lerp(1.1, 1, c), ls: -6 });
+    T('TỶ USD', 166, 590, { size: 74, weight: 900, color: C.white, alpha: c, ls: 3 });
+    T('tại Mỹ · gấp hơn 23 lần Trung Quốc', 166, 680, { size: 46, weight: 600, color: '#B9B8B0', alpha: ap(t, t0 + .35) });
+    // comparison bars
+    const x = 1000, p = ease(clamp((t - t0 - .25) / .9));
+    T('MỸ', x, 400, { size: 34, weight: 800, color: C.white, alpha: ap(t, t0 + .2), ls: 2 });
+    bar(x, 425, 760, 90, p, C.red, 'rgba(255,255,255,0.1)', ap(t, t0 + .2));
+    T('TRUNG QUỐC', x, 620, { size: 34, weight: 800, color: C.white, alpha: ap(t, t0 + .4), ls: 2 });
+    bar(x, 645, 760, 90, p * (12.4 / 285.9), C.white, 'rgba(255,255,255,0.1)', ap(t, t0 + .4));
+    T('12,4 tỷ', x + 70, 710, { size: 34, weight: 700, color: C.white, alpha: ap(t, t0 + .8) });
+  } else if (t < t2) {
+    bgDark(t, .12); head(ctx, 'CÔNG TY AI MỚI ĐƯỢC CẤP VỐN · MỸ', C.gray, true);
+    const c = ap(t, t1, .3);
+    T('1.953', 160, 470, { size: 230, weight: 900, color: C.white, alpha: c, scale: lerp(1.1, 1, c), ls: -6 });
+    T('công ty AI mới', 166, 560, { size: 58, weight: 800, color: C.red, alpha: c });
+    T('nhiều gấp 10 lần quốc gia kế tiếp', 166, 650, { size: 42, weight: 600, color: '#B9B8B0', alpha: ap(t, t1 + .4) });
+    // grid
+    const cols = 22, rows = 9, x0 = 1020, y0 = 340, s = 30, gap = 8;
+    const fill = ease(clamp((t - t1 - .1) / 1.3));
+    let k = 0; const total = cols * rows;
+    for (let r = 0; r < rows; r++) for (let cc = 0; cc < cols; cc++) {
+      const isOn = (k / total) < fill * .78;
+      const col = isOn ? ((k % 13 === 0) ? C.red : C.white) : 'rgba(255,255,255,0.1)';
+      R(x0 + cc * (s + gap), y0 + r * (s + gap), s, s, col, .9);
+      k++;
+    }
+  } else {
+    bgPaper(); head(ctx, 'GIÁ TRỊ KINH TẾ · AI TẠO SINH');
+    const c = ap(t, t2, .3);
+    T('172', 160, 500, { size: 260, weight: 900, color: C.red, alpha: c, scale: lerp(1.1, 1, c), ls: -8 });
+    T('TỶ USD MỖI NĂM', 700, 370, { size: 84, weight: 900, color: C.ink, alpha: c, ls: -1 });
+    T('giá trị AI tạo sinh mang lại', 704, 470, { size: 48, weight: 700, color: C.ink, alpha: ap(t, t2 + .25) });
+    T('cho người tiêu dùng Mỹ · đầu 2026', 704, 540, { size: 48, weight: 700, color: C.mid, alpha: ap(t, t2 + .4) });
+  }
+};
+
+scenes.limits = (t, b) => {
+  bgPaper(); head(ctx, 'GIỚI HẠN CỦA AI');
+  const t0 = b.start, tHalf = W_(b, 'Một nửa', 0, .44), tCode = W_(b, 'AI đã', 0, .62), tLearn = W_(b, 'nhưng vẫn', 0, .84);
+  // clock
+  const cx = 520, cy = 560, r = 250;
+  const dim = t >= tCode ? .35 : 1;
+  ctx.save(); ctx.globalAlpha *= dim;
+  Circ(cx, cy, r, '#E4E2DB'); Circ(cx, cy, r, C.ink, 1, 10);
+  for (let i = 0; i < 60; i++) {
+    const an = i / 60 * 6.283 - 1.5708, l = i % 5 === 0 ? 26 : 10;
+    Line(cx + Math.cos(an) * (r - 18), cy + Math.sin(an) * (r - 18), cx + Math.cos(an) * (r - 18 - l), cy + Math.sin(an) * (r - 18 - l), C.ink, i % 5 === 0 ? 7 : 3);
+  }
+  const mAn = t * 1.7, hAn = t * .41 + 1.0;
+  Line(cx, cy, cx + Math.cos(hAn) * r * .5, cy + Math.sin(hAn) * r * .5, C.ink, 16);
+  Line(cx, cy, cx + Math.cos(mAn) * r * .78, cy + Math.sin(mAn) * r * .78, C.ink, 10);
+  Circ(cx, cy, 16, C.red);
+  ctx.restore();
+  // right panel
+  const c = ap(t, t0, .35);
+  T('50,1%', 960, 470, { size: 220, weight: 900, color: C.red, alpha: c, scale: lerp(1.08, 1, c), ls: -6 });
+  T('đọc đúng đồng hồ kim', 960, 570, { size: 60, weight: 800, color: C.ink, alpha: ap(t, t0 + .2) });
+  T('những mô hình hàng đầu · 2026', 964, 640, { size: 34, weight: 600, color: C.gray, alpha: ap(t, t0 + .35) });
+  if (t >= tHalf) {
+    const a = ap(t, tHalf, .3);
+    R(960, 700, 780, 100, C.ink, a);
+    T('MỘT NỬA.', 1000, 774, { size: 80, weight: 900, color: C.white, alpha: a, ls: 2 });
+  }
+  if (t >= tCode) {
+    const cOut = outAp(t, tLearn, .25);
+    const a = ap(t, tCode, .3) * cOut;
+    T('VIẾT CODE', 240, 870, { size: 46, weight: 800, color: C.ink, alpha: a });
+    R(480, 832, 700, 42, '#D5D3CB', a); R(480, 832, 700 * .995 * ease(clamp((t - tCode) / .8)), 42, C.ink, a);
+    T('≈ 100%', 1210, 872, { size: 52, weight: 900, color: C.ink, alpha: a });
+    T('XEM GIỜ', 240, 960, { size: 46, weight: 800, color: C.ink, alpha: a });
+    R(480, 922, 700, 42, '#D5D3CB', a); R(480, 922, 700 * .501 * ease(clamp((t - tCode) / .8)), 42, C.red, a);
+    T('50,1%', 1210, 962, { size: 52, weight: 900, color: C.red, alpha: a });
+  }
+  if (t >= tLearn) {
+    const a = ap(t, tLearn, .3);
+    R(0, 830, W, 168, C.red, a);
+    T('vẫn đang học cách xem giờ.', W / 2, 945, { size: 80, weight: 900, color: C.white, align: 'center', alpha: a, ls: -1 });
+  }
+};
+
+scenes.waymo = (t, b) => {
+  bgDark(t, .1);
+  // road grid animation
+  ctx.save();
+  const lanesY = [180, 380, 580, 780, 980];
+  ctx.strokeStyle = 'rgba(255,255,255,0.07)'; ctx.lineWidth = 2;
+  lanesY.forEach(y => { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); });
+  for (let i = 0; i < 7; i++) { const x = i * 320 + 60; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  // moving cars
+  for (let i = 0; i < 26; i++) {
+    const lane = i % 5, dir = lane % 2 ? -1 : 1;
+    const sp = 170 + (i % 6) * 52;
+    let x = ((t * sp + i * 260) % (W + 200)) - 100; if (dir < 0) x = W - x;
+    const y = lanesY[lane] + (dir > 0 ? 0 : 0);
+    const isRed = i % 4 === 0;
+    ctx.save(); ctx.globalAlpha = isRed ? .95 : .55;
+    ctx.fillStyle = isRed ? C.red : C.white;
+    ctx.beginPath(); ctx.roundRect(x, y - 12, 54, 24, 10); ctx.fill(); ctx.restore();
+  }
+  ctx.restore();
+  const t0 = b.start, t1 = W_(b, 'phục', 0, .28), t2 = W_(b, 'triệu', 0, .52), t3 = W_(b, 'Riêng', 0, .76);
+  const dim = t >= t3 ? .25 : 1;
+  R(50, 170, 980, 800, 'rgba(13,14,17,0.62)', dim * .9);
+  head(ctx, 'WAYMO · XE ROBOT TRÊN ĐƯỜNG THẬT', C.gray, true);
+  const rows = [
+    { v: 7000, suf: '+', l: 'xe robot đang vận hành', t: t0, fb: .03 },
+    { v: 925000, suf: '+', l: 'chuyến mỗi tuần · 12+ thành phố', t: t1, fb: .3 },
+    { v: 7000000, suf: '+', l: 'dặm không người lái mỗi tuần', t: t2, fb: .54 },
+  ];
+  rows.forEach((r, i) => {
+    if (t < r.t) return;
+    const a = ap(t, r.t, .3) * dim;
+    const cnt = countUp(t, r.t, 1.1, 0, r.v);
+    T(fmt(cnt) + r.suf, 110, 330 + i * 200, { size: 150, weight: 900, color: i === 2 ? C.red : C.white, alpha: a, ls: -5 });
+    T(r.l, 116, 398 + i * 200, { size: 40, weight: 700, color: '#B9B8B0', alpha: a });
+  });
+  if (t >= t3) {
+    const a = ap(t, t3, .35);
+    R(0, 0, W, H, 'rgba(13,14,17,0.72)', a);
+    donut(500, 560, 230, .60 * ease(clamp((t - t3) / 1.1)), C.red, 'rgba(255,255,255,0.12)', 62, a, true);
+    T('60%', 500, 600, { size: 150, weight: 900, color: C.white, align: 'center', alpha: a, scale: lerp(1.1, 1, a), ls: -4 });
+    T('tổng số dặm Waymo', 900, 470, { size: 68, weight: 800, color: C.white, alpha: a });
+    T('trong toàn bộ lịch sử', 900, 555, { size: 68, weight: 800, color: C.white, alpha: a });
+    T('được thực hiện chỉ riêng năm 2026', 904, 640, { size: 46, weight: 700, color: C.red, alpha: a });
+  }
+};
+
+scenes.humanoid = (t, b) => {
+  bgPaper();
+  const t0 = b.start, t1 = W_(b, 'Unitree', 0, .38), t2 = W_(b, 'Ở', 0, .62), t3 = W_(b, 'Bạn', 0, .86);
+  head(ctx, 'NGƯỜI MÁY HÌNH NGƯỜI · 2025–2026');
+  // robot silhouettes row
+  const n = 9, a0 = ap(t, t0, .4);
+  for (let i = 0; i < n; i++) {
+    const delay = i * .09;
+    const a = ap(t, t0 + delay, .3) * (t >= t3 ? .25 : 1);
+    drawRobot(230 + i * 182, 840, 1, C.ink, a, t + i * .7, i % 3 === 1);
+  }
+  if (t < t1) {
+    const a = ap(t, t0 + .1, .3);
+    T('30.000+', 120, 300, { size: 190, weight: 900, color: C.red, alpha: a, scale: lerp(1.08, 1, a), ls: -5 });
+    T('xe BMW được Figure 02 tham gia sản xuất', 126, 380, { size: 46, weight: 700, color: C.ink, alpha: ap(t, t0 + .35) });
+  } else if (t < t2) {
+    const a = ap(t, t1, .3);
+    T('5.500+', 120, 300, { size: 190, weight: 900, color: C.ink, alpha: a, scale: lerp(1.08, 1, a), ls: -5 });
+    T('robot Unitree giao ra trong một năm', 126, 380, { size: 46, weight: 700, color: C.ink, alpha: ap(t, t1 + .2) });
+  } else if (t < t3) {
+    const a = ap(t, t2, .3);
+    T('BẮC KINH', 120, 270, { size: 74, weight: 900, color: C.ink, alpha: a, ls: 2 });
+    T('TOP 3 BÁN MARATHON', 120, 380, { size: 96, weight: 900, color: C.red, alpha: a, scale: lerp(1.08, 1, a), ls: -2 });
+    T('21,0975 km · toàn bộ bục podium thuộc về robot', 126, 450, { size: 38, weight: 700, color: C.mid, alpha: ap(t, t2 + .25) });
+  } else {
+    const a = ap(t, t3, .3);
+    T('BẠN CÓ CHẠY NỔI', 120, 300, { size: 110, weight: 900, color: C.ink, alpha: a, ls: -2 });
+    T('21 KM?', 120, 480, { size: 240, weight: 900, color: C.red, alpha: a, scale: lerp(1.1, 1, a), ls: -6 });
+  }
+};
+function drawRobot(x, y, s, col, a, ph, wave) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = col;
+  // legs
+  ctx.fillRect(x - 26 * s, y - 130 * s, 18 * s, 130 * s);
+  ctx.fillRect(x + 8 * s, y - 130 * s, 18 * s, 130 * s);
+  ctx.fillRect(x - 34 * s, y - 14 * s, 30 * s, 14 * s);
+  ctx.fillRect(x + 6 * s, y - 14 * s, 30 * s, 14 * s);
+  // body
+  ctx.beginPath(); ctx.roundRect(x - 42 * s, y - 270 * s, 84 * s, 150 * s, 18 * s); ctx.fill();
+  // head
+  ctx.beginPath(); ctx.roundRect(x - 34 * s, y - 345 * s, 68 * s, 62 * s, 16 * s); ctx.fill();
+  // eye visor
+  ctx.fillStyle = C.red; ctx.fillRect(x - 20 * s, y - 322 * s, 40 * s, 8 * s);
+  // arms
+  const swing = Math.sin(ph * 1.6) * 0.35;
+  ctx.save(); ctx.translate(x - 42 * s, y - 255 * s); ctx.rotate(wave ? -2.4 + Math.sin(ph * 3) * .25 : swing); ctx.fillStyle = col; ctx.fillRect(-14 * s, 0, 16 * s, 110 * s); ctx.restore();
+  ctx.save(); ctx.translate(x + 42 * s, y - 255 * s); ctx.rotate(wave ? 2.4 + Math.sin(ph * 3) * .25 : -swing); ctx.fillStyle = col; ctx.fillRect(-2 * s, 0, 16 * s, 110 * s); ctx.restore();
+  ctx.restore();
+}
+
+scenes.energy = (t, b) => {
+  bgDark(t, .18);
+  const t0 = b.start, t1 = W_(b, 'Dự', 0, .56);
+  head(ctx, 'CƠN KHÁT ĐIỆN CỦA AI', C.gray, true);
+  // bolts
+  for (let i = 0; i < 5; i++) bolt(1450 + i * 78, 150, 240 + (i % 2) * 60, t, i + 1, i % 2 ? C.yellow : C.orange, .55);
+  // meters
+  const x1 = 220, x2 = 760, base = 900, hmax = 480;
+  const p = ease(clamp((t - t0) / 1.4));
+  R(x1, base - hmax, 320, hmax, 'rgba(255,255,255,0.08)');
+  R(x1, base - hmax * .46 * p, 320, hmax * .46 * p, C.white);
+  T('2024', x1, 300, { size: 40, weight: 800, color: '#B9B8B0', alpha: ap(t, t0 + .1), ls: 2 });
+  T('415', x1, base - hmax * .46 * p - 24, { size: 96, weight: 900, color: C.white, alpha: ap(t, t0 + .2), ls: -3 });
+  T('TWh / năm', x1 + 210, base - hmax * .46 * p - 28, { size: 34, weight: 700, color: '#B9B8B0', alpha: ap(t, t0 + .3) });
+  // 2030
+  if (t >= t1) {
+    const a = ap(t, t1, .35);
+    const g = ease(clamp((t - t1) / 1.4));
+    R(x2, base - hmax, 320, hmax, 'rgba(255,255,255,0.08)', a);
+    R(x2, base - hmax * Math.max(.46, 1 * g), 320, hmax * Math.max(.46, 1 * g), C.orange, a);
+    T('2030', x2, 300, { size: 40, weight: 800, color: C.orange, alpha: a, ls: 2 });
+    const cnt = countUp(t, t1, 1.2, 415, 900);
+    T(fmt(cnt) + '+', x2, base - hmax * Math.max(.46, 1 * g) - 24, { size: 96, weight: 900, color: C.orange, alpha: a, ls: -3 });
+    T('TWh / năm', x2 + 210, base - hmax * Math.max(.46, 1 * g) - 28, { size: 34, weight: 700, color: '#B9B8B0', alpha: a });
+    T('HƠN GẤP ĐÔI', 1180, 520, { size: 84, weight: 900, color: C.yellow, alpha: ap(t, t1 + .7), scale: lerp(1.1, 1, ap(t, t1 + .7)), ls: -1 });
+    T('đến năm 2030', 1184, 580, { size: 40, weight: 700, color: '#B9B8B0', alpha: ap(t, t1 + .9) });
+  }
+  T('≈ 1,5% điện tiêu thụ toàn cầu', 224, 960, { size: 40, weight: 700, color: '#B9B8B0', alpha: ap(t, t0 + .8) });
+};
+
+scenes.jobs = (t, b) => {
+  bgPaper();
+  const t0 = b.start, t1 = W_(b, 'Bảy mươi ba', 0, .56), t2 = W_(b, 'Khoảng', 0, .86);
+  if (t < t1) {
+    head(ctx, 'WEF · TƯƠNG LAI VIỆC LÀM ĐẾN 2030');
+    const items = [
+      { key: '+170M', label: 'việc làm mới', sub: 'được tạo ra', col: C.ink, t: t0, plus: C.red },
+      { key: '−92M', label: 'việc làm cũ', sub: 'biến mất', col: C.ink, t: W_(b, 'chín', 0, .22), plus: C.mid },
+      { key: '40%', label: 'kỹ năng', sub: 'sẽ thay đổi', col: C.red, t: W_(b, 'gần', 0, .42), plus: C.red },
+    ];
+    items.forEach((it, i) => {
+      if (t < it.t) return;
+      const a = ap(t, it.t, .3), x = 110 + i * 590;
+      T(it.key, x, 430, { size: 170, weight: 900, color: it.col, alpha: a, scale: lerp(1.1, 1, a), ls: -6 });
+      T(it.label, x + 4, 530, { size: 58, weight: 800, color: C.ink, alpha: a });
+      T(it.sub, x + 4, 600, { size: 58, weight: 800, color: C.mid, alpha: a });
+      R(x, 660, 500, 8, C.red, a * .8);
+    });
+    T('Dự báo của Diễn đàn Kinh tế Thế giới, 2025', 114, 760, { size: 32, weight: 600, color: C.gray, alpha: ap(t, t0 + .3) });
+  } else {
+    bgPaper(); head(ctx, 'AI VÀ VIỆC LÀM · HY VỌNG HAY NỖI LO?');
+    const a1 = ap(t, t1, .3), x = 160, w = 1300;
+    T('73%', x, 340, { size: 120, weight: 900, color: C.ink, alpha: a1, ls: -4 });
+    T('chuyên gia', x + 300, 320, { size: 54, weight: 800, color: C.ink, alpha: a1 });
+    T('tin AI tác động tích cực', x + 300, 380, { size: 40, weight: 600, color: C.mid, alpha: a1 });
+    bar(x, 400, w, 74, .73 * ease(clamp((t - t1) / 1)), C.ink, '#D5D3CB', a1);
+    const tPub = W_(b, 'Nhưng', 0, .74);
+    const a2 = ap(t, tPub, .3);
+    T('23%', x, 560, { size: 120, weight: 900, color: C.red, alpha: a2, ls: -4 });
+    T('công chúng', x + 300, 540, { size: 54, weight: 800, color: C.ink, alpha: a2 });
+    T('đồng ý', x + 300, 600, { size: 40, weight: 600, color: C.mid, alpha: a2 });
+    bar(x, 620, w, 74, .23 * ease(clamp((t - tPub) / .8)), C.red, '#D5D3CB', a2);
+    if (t >= t2) {
+      const a = ap(t, t2, .3);
+      T('50 ĐIỂM', 1580, 460, { size: 150, weight: 900, color: C.red, align: 'center', alpha: a, scale: lerp(1.1, 1, a), ls: -4 });
+      T('KHOẢNG CÁCH', 1580, 540, { size: 38, weight: 800, color: C.ink, align: 'center', alpha: a, ls: 3 });
+      Line(x + w * .73 + 40, 430, x + w * .73 + 40, 690, C.red, 5, a);
+      Line(x + w * .23, 650, x + w * .73, 650, C.red, 4, a);
+    }
+  }
+};
+
+scenes.live = (t, b) => {
+  bgPaper();
+  const t0 = b.start, tEnd = W_(b, 'Bạn', 0, .86);
+  head(ctx, 'TRONG LÚC VIDEO NÀY ĐANG TRÌNH CHIẾU…');
+  const p = clamp((t - t0) / Math.max(1, (tEnd - t0)));
+  const rows = [
+    { icon: 'YT', label: 'GIỜ VIDEO ĐƯỢC TẢI LÊN YOUTUBE', to: 2500, note: '≈ 500 giờ mỗi phút', col: C.red },
+    { icon: 'W', label: 'CHUYẾN XE ROBOT CHỞ KHÁCH · WAYMO', to: 480, note: '≈ 92 chuyến mỗi phút', col: C.ink },
+    { icon: 'AI', label: 'CÂU HỎI ĐƯỢC GỬI TỚI CÁC TRỢ LÝ AI', to: 3000000, note: 'hàng triệu', col: C.red },
+  ];
+  rows.forEach((r, i) => {
+    const y = 280 + i * 170, a = ap(t, t0 + i * .15, .3) * outAp(t, tEnd, .25);
+    R(120, y - 58, 110, 110, r.col, a);
+    T(r.icon, 175, y + 4, { size: 46, weight: 900, color: i === 1 ? C.white : C.white, align: 'center', alpha: a });
+    T(r.label, 280, y - 22, { size: 38, weight: 800, color: C.ink, alpha: a, ls: 0 });
+    const val = countUp(p, 0, 1, 0, r.to);
+    T(fmt(val) + '+', 280, y + 62, { size: 92, weight: 900, color: r.col, alpha: a, ls: -3 });
+    T(r.note, 1080, y + 50, { size: 34, weight: 600, color: C.gray, alpha: a });
+    R(280, y + 78, 1500, 4, '#D5D3CB', a);
+    R(280, y + 78, 1500 * p, 4, r.col, a);
+  });
+  if (t >= tEnd) {
+    const a = ap(t, tEnd, .3);
+    R(0, 280, W, 460, C.ink, a);
+    T('BẠN VỪA SỐNG QUA', W / 2, 470, { size: 96, weight: 900, color: C.white, align: 'center', alpha: a, ls: 0 });
+    T('VÀI GIÂY CỦA TƯƠNG LAI.', W / 2, 610, { size: 110, weight: 900, color: C.red, align: 'center', alpha: a, ls: -1 });
+  }
+};
+
+scenes.meaning = (t, b) => {
+  bgDark(t, .1);
+  head(ctx, 'VẬY TẤT CẢ NHỮNG ĐIỀU NÀY CÓ Ý NGHĨA GÌ?', C.gray, true);
+  const lines = [
+    { t: W_(b, 'Tốc', 0, .06), end: W_(b, 'Công', 0, .24), main: 'Tốc độ thay đổi sẽ không chậm lại.', hi: '' },
+    { t: W_(b, 'Công', 0, .24), end: W_(b, 'Nhưng', 0, .46), main: 'Công việc của bạn hôm nay sẽ được viết lại.', hi: 'viết lại.' },
+    { t: W_(b, 'Nhưng', 0, .46), end: W_(b, 'Người', 0, .74), main: 'Không ai bị bỏ lại phía sau.', hi: '', sub: 'miễn là bạn liên tục học — và học cách làm việc cùng AI.' },
+    { t: W_(b, 'Người', 0, .74), end: b.end + 1, main: 'Người dẫn đường 2027', hi: 'người học nhanh nhất.', sub: 'không phải người biết nhiều nhất' },
+  ];
+  for (const ln of lines) {
+    if (t < ln.t || t >= ln.end) continue;
+    const a = ap(t, ln.t, .45) * outAp(t, ln.end, .3);
+    if (!ln.sub) {
+      T(ln.main, W / 2, ln.hi ? 470 : 540, { size: 96, weight: 900, color: C.white, align: 'center', alpha: a, ls: 0, scale: lerp(1.05, 1, a) });
+      if (ln.hi) T(ln.hi, W / 2, 610, { size: 150, weight: 900, color: C.red, align: 'center', alpha: a, ls: -2 });
+    } else {
+      T(ln.main, W / 2, 430, { size: ln.main.length > 30 ? 76 : 96, weight: 900, color: C.white, align: 'center', alpha: a, ls: 0 });
+      if (ln.hi) T(ln.hi, W / 2, 600, { size: 160, weight: 900, color: C.red, align: 'center', alpha: a, ls: -3, scale: lerp(1.06, 1, a) });
+      T(ln.sub, W / 2, 760, { size: 44, weight: 600, color: '#B9B8B0', align: 'center', alpha: a });
+    }
+  }
+};
+
+scenes.question = (t, b) => {
+  bgPaper();
+  const t0 = b.start, t1 = W_(b, 'Vậy', 0, .34), t2 = W_(b, 'Mà', 0, .62), t3 = W_(b, 'trong', 0, .86);
+  if (t < t1) {
+    head(ctx, 'ĐIỀU DUY NHẤT CÓ THỂ DỰ ĐOÁN ĐƯỢC');
+    T('Điều duy nhất có thể dự đoán được:', W / 2, 360, { size: 60, weight: 700, color: C.mid, align: 'center', alpha: ap(t, t0, .4) });
+    stamp('SỰ THAY ĐỔI.', W / 2, 620, t, W_(b, 'thay', 0, .18), { size: 200, weight: 900, color: C.red, align: 'center', ls: -5 });
+  } else if (t < t2) {
+    bgPaper(); head(ctx, 'CÂU HỎI CŨ');
+    const a = ap(t, t1, .35);
+    T('AI sẽ làm gì?', W / 2, 540, { size: 170, weight: 900, color: C.ink, align: 'center', alpha: a * .55, ls: -4 });
+    const st = ease(clamp((t - t1 - .35) / .4));
+    R(W / 2 - 520 * st, 500, 1040 * st, 14, C.red, a);
+  } else {
+    const a = ap(t, t2, .3);
+    R(90, 240, 1740 + (1 - a) * 80, 470, C.ink, a);
+    T('CHÚNG TA SẼ LÀM GÌ?', W / 2, 450, { size: 148, weight: 900, color: C.white, align: 'center', alpha: a, ls: -3, scale: lerp(1.06, 1, a) });
+    const a2 = ap(t, W_(b, 'cùng nhau', 0, .76), .35);
+    T('CÙNG NHAU.', 1790, 640, { size: 76, weight: 900, color: C.red, align: 'right', alpha: a2, ls: 1 });
+    if (t >= t3) {
+      const a3 = ap(t, t3, .35);
+      T('trong năm mới này?', W / 2, 860, { size: 74, weight: 800, color: C.ink, align: 'center', alpha: a3, ls: 0 });
+    }
+  }
+};
+
+scenes.outro = (t, b) => {
+  bgDark(t, .2);
+  const lt = t - b.start, d = b.end - b.start;
+  // confetti bursts
+  let s = 1919; const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  for (let k = 0; k < 3; k++) {
+    const cx = [420, 1500, 960][k], cy = [300, 340, 520][k], t0 = b.start + k * .18;
+    const p = clamp((t - t0) / 1.6);
+    if (p <= 0) continue;
+    for (let i = 0; i < 30; i++) {
+      const an = rnd() * 6.283, sp = 180 + rnd() * 340;
+      const x = cx + Math.cos(an) * sp * ease(p), y = cy + Math.sin(an) * sp * ease(p) + 90 * p * p;
+      const sz = 6 + rnd() * 12;
+      ctx.save(); ctx.globalAlpha = (1 - p) * .9; ctx.fillStyle = [C.red, '#F5F4EE', C.gold, '#F5F4EE'][i % 4];
+      ctx.translate(x, y); ctx.rotate(p * 6 + i); ctx.fillRect(-sz / 2, -sz / 2, sz, sz * (i % 2 ? 1 : .45)); ctx.restore();
+    }
+  }
+  const a1 = ap(t, b.start + .15, .45);
+  T('CHÚC MỪNG', W / 2, 380, { size: 130, weight: 900, color: C.white, align: 'center', alpha: a1, scale: lerp(1.1, 1, a1), ls: 4 });
+  const a2 = ap(t, b.start + .5, .45);
+  T('NĂM MỚI', W / 2, 560, { size: 170, weight: 900, color: C.red, align: 'center', alpha: a2, scale: lerp(1.12, 1, a2), ls: -2 });
+  T('2027', W / 2, 800, { size: 210, weight: 900, color: C.white, align: 'center', alpha: a2, ls: -4 });
+  T('EVOTEK  ·  NEW YEAR PARTY 2026', W / 2, 930, { size: 40, weight: 700, color: '#B9B8B0', align: 'center', alpha: ap(t, b.start + 1.5, .5), ls: 6 });
+};
+
+scenes.credits = (t, b) => {
+  bgPaper();
+  const a = ap(t, b.start + .2, .8);
+  T('BẠN CÓ BIẾT? 2026', W / 2, 165, { size: 58, weight: 900, color: C.ink, align: 'center', alpha: a, ls: -1 });
+  R(W / 2 - 90, 190, 180, 6, C.red, a);
+  T('NGUỒN SỐ LIỆU', W / 2, 262, { size: 28, weight: 800, color: C.gray, align: 'center', alpha: a, ls: 5 });
+  const src = [
+    'ITU · Facts and Figures 2025 — itu.int/itu-d/reports/statistics/facts-figures-2025',
+    'Stanford HAI · AI Index Report 2026 — hai.stanford.edu/ai-index/2026-ai-index-report',
+    'IEA · Energy and AI — iea.org/reports/energy-and-ai',
+    'WEF · Future of Jobs Report 2025 — weforum.org/publications/the-future-of-jobs-report-2025',
+    'Waymo · Figure AI · Unitree · FDA · Wikipedia (2026) — en.wikipedia.org/wiki/Waymo',
+    'Did You Know? (Shift Happens) · Karl Fisch, Scott McLeod, Jeff Brenman',
+  ];
+  src.forEach((s, i) => T(s, W / 2, 322 + i * 52, { size: 32, weight: 600, color: C.mid, align: 'center', alpha: ap(t, b.start + .4 + i * .1, .5), ls: 0 }));
+  R(W / 2 - 380, 642, 760, 2, '#C9C7BF', a);
+  T('Làm mới cho năm 2026 bởi Evotek · Lời bình tiếng Việt, hình ảnh vẽ 100% bằng code', W / 2, 720, { size: 34, weight: 700, color: C.ink, align: 'center', alpha: ap(t, b.start + 1.1, .6), ls: 0 });
+  T('Con số mang tính minh hoạ cho buổi tiệc — xem SOURCES.md để tra cứu đầy đủ nguồn và ngày truy cập', W / 2, 800, { size: 24, weight: 500, color: '#8D8C85', align: 'center', alpha: ap(t, b.start + 1.5, .7), ls: 0 });
+};
+
+/* ---------- per-slide sources ---------- */
+const SOURCE = {
+  B2: 'ITU Facts and Figures 2025 · itu.int/itu-d/reports/statistics/facts-figures-2025',
+  B3: 'Did You Know? (Shift Happens) · Wikipedia – ChatGPT (2026) · Stanford AI Index 2026',
+  B4: 'Stanford AI Index Report 2026 · hai.stanford.edu/ai-index/2026-ai-index-report',
+  B4b: 'Stanford AI Index Report 2025 & 2026 · hai.stanford.edu/ai-index',
+  B5: 'Stanford AI Index Report 2025 & 2026 · hai.stanford.edu/ai-index',
+  B5b: 'Stanford AI Index Report 2026 · hai.stanford.edu/ai-index/2026-ai-index-report',
+  B6: 'Stanford AI Index Report 2026 · hai.stanford.edu/ai-index/2026-ai-index-report',
+  B7: 'Wikipedia – Waymo (số liệu 22/12/2026) · en.wikipedia.org/wiki/Waymo',
+  B8: 'Wikipedia – Humanoid robot (2026) · en.wikipedia.org/wiki/Humanoid_robot',
+  B9: 'IEA – Energy and AI (2025) · iea.org/reports/energy-and-ai',
+  B10: 'WEF – Future of Jobs Report 2025 · Stanford AI Index Report 2026',
+  B11: 'Wikipedia – YouTube & Waymo · ước lượng từ 500 giờ/phút và 925.000 chuyến/tuần',
+};
+function beatIsDark(t, b) {
+  if (['B1', 'B4b', 'B5b', 'B7', 'B9', 'B12', 'B14'].includes(b.id)) return true;
+  if (b.id === 'B5') {
+    const t2 = W_(b, 'Chi', 0, .56), t3 = W_(b, 'AI', 2, .82);
+    return t >= t2 && t < t3;
+  }
+  return false;
+}
+function drawFooter(t, b) {
+  const src = SOURCE[b.id];
+  if (!src) return;
+  const dark = beatIsDark(t, b);
+  ctx.save();
+  R(0, 1006, W, 76, dark ? 'rgba(13,14,17,0.9)' : 'rgba(236,235,230,0.93)');
+  R(0, 1006, W, 2, dark ? 'rgba(255,255,255,0.14)' : 'rgba(17,18,20,0.16)');
+  R(120, 1030, 12, 24, C.red);
+  T('NGUỒN: ' + src, 146, 1050, { size: 22, weight: 600, color: dark ? '#B9B8B0' : '#5B5A55', ls: 0 });
+  const idx = TL.beats.findIndex(x => x.id === b.id);
+  T(String(idx + 1).padStart(2, '0') + ' / ' + String(TL.beats.length).padStart(2, '0'), 1800, 1050, { size: 20, weight: 700, color: dark ? '#7C7B74' : '#8D8C85', align: 'right', ls: 2 });
+  ctx.restore();
+}
+
+/* ---------- main render ---------- */
+function findBeat(t) {
+  const bs = TL.beats;
+  for (let i = bs.length - 1; i >= 0; i--) if (t >= bs[i].start) return bs[i];
+  return bs[0];
+}
+function render(t) {
+  if (!TL) return;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  const b = findBeat(t);
+  const fn = scenes[b.scene] || scenes.title;
+  ctx.save();
+  fn(t, b);
+  ctx.restore();
+  drawFooter(t, b);
+  // beat cut sweep
+  ctx.save();
+  cutSweep(t, b);
+  ctx.restore();
+  // global fade out at the very end
+  const total = TL.duration;
+  if (t > total - 1.1) {
+    const u = clamp((t - (total - 1.1)) / 1.0);
+    ctx.fillStyle = `rgba(13,14,17,${u * .85})`; ctx.fillRect(0, 0, W, H);
+  }
+  // global fade in from black
+  if (t < .35) { ctx.fillStyle = `rgba(13,14,17,${1 - t / .35})`; ctx.fillRect(0, 0, W, H); }
+}
+
+makePaper();
+fetch('timeline.json').then(r => r.json()).then(tl => {
+  TL = tl;
+  for (const b of TL.beats) BEATS[b.id] = b;
+  window.DUR = TL.duration;
+  window.EXPLAINER_META = { id: 'did-you-know-2026', title: TL.title, duration: TL.duration, fps: 30 };
+  window.seekTo = (t) => { render(t); return true; };
+  render(0);
+  window.READY = true;
+  // live preview loop when not capturing
+  const capture = new URLSearchParams(location.search).get('capture') === '1';
+  if (!capture) {
+    let t0 = performance.now();
+    const loop = (now) => { render(((now - t0) / 1000) % TL.duration); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+}).catch(e => { console.error(e); document.title = 'ERR ' + e; });
+})();
+</script>
+</body>
+</html>

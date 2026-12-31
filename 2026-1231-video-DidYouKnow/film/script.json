@@ -1,0 +1,122 @@
+{
+ "title": "Bạn Có Biết? 2026",
+ "lang": "vi-VN",
+ "voice": "vi-VN-Chirp3-HD-Callirrhoe",
+ "voice_fallback": "vi-VN-Neural2-A",
+ "rate": "1.0",
+ "intro_hold": 4.5,
+ "outro_hold": 9.0,
+ "beats": [
+  {
+   "id": "B0",
+   "scene": "title",
+   "text": "",
+   "gap": 0.4
+  },
+  {
+   "id": "B1",
+   "scene": "hook",
+   "text": "Bạn có biết? Chúng ta đang sống trong thời đại tăng trưởng theo cấp số nhân.",
+   "gap": 0.5
+  },
+  {
+   "id": "B2",
+   "scene": "devices",
+   "text": "Năm 1984, thế giới chỉ có khoảng một nghìn thiết bị kết nối mạng. Năm 1992: một triệu. Năm 2008: một tỷ. Còn hôm nay, hơn hai mươi tỷ thiết bị đang kết nối, và gần ba phần tư dân số thế giới đã lên mạng. Nhưng vẫn còn hai phẩy hai tỷ người chưa từng chạm tới internet.",
+   "gap": 0.5
+  },
+  {
+   "id": "B3",
+   "scene": "adoption",
+   "text": "Hãy nhìn vào tốc độ. Radio cần ba mươi tám năm để đến với năm mươi triệu người. Tivi: mười ba năm. Internet: bốn năm. iPhone: ba năm. ChatGPT chỉ mất hai tháng để có một trăm triệu người dùng. Đến tháng hai năm 2026, con số đó là chín trăm triệu người mỗi tuần. AI tạo sinh đạt tỷ lệ sử dụng năm mươi ba phần trăm dân số chỉ trong ba năm, nhanh hơn bất kỳ công nghệ nào trước đó.",
+   "gap": 0.6
+  },
+  {
+   "id": "B4",
+   "scene": "orgs",
+   "text": "Cứ năm doanh nghiệp, hơn bốn đã dùng AI. Ở Mỹ, tám trên mười học sinh dùng AI cho việc học. Và AI không chỉ viết code.",
+   "gap": 0.5
+  },
+  {
+   "id": "B4b",
+   "scene": "capabilities",
+   "text": "Các mô hình hàng đầu đã đoạt huy chương vàng Olympic Toán học. Cơ quan Quản lý Thực phẩm và Dược phẩm Mỹ đã phê duyệt hơn hai trăm hai mươi ba thiết bị y tế ứng dụng AI. Khoảng cách năng lực giữa Mỹ và Trung Quốc giờ chỉ còn hai phẩy bảy phần trăm.",
+   "gap": 0.5
+  },
+  {
+   "id": "B5",
+   "scene": "benchmarks",
+   "text": "Năm 2025, AI giải bài kiểm tra lập trình SWE-bench đạt khoảng sáu mươi phần trăm. Một năm sau, gần như tuyệt đối. Tác vụ trên máy tính của các tác nhân AI tăng từ mười hai lên sáu mươi sáu phần trăm. Chi phí suy luận cho một mô hình cỡ GPT-3.5 giảm hơn hai trăm tám mươi lần chỉ trong hai năm. AI đang giỏi hơn, nhanh hơn và rẻ hơn với tốc độ chưa từng có.",
+   "gap": 0.6
+  },
+  {
+   "id": "B5b",
+   "scene": "investment",
+   "text": "Tiền đổ vào AI chưa từng nhiều như vậy. Chỉ riêng năm 2025, đầu tư tư nhân vào AI tại Mỹ đạt hai trăm tám mươi lăm phẩy chín tỷ đô la, gấp hơn hai mươi ba lần Trung Quốc. Gần hai nghìn công ty AI mới được cấp vốn tại Mỹ, nhiều gấp mười lần quốc gia đứng kế tiếp. Một nghiên cứu còn ước tính các công cụ AI tạo sinh mang lại một trăm bảy mươi hai tỷ đô la giá trị cho người tiêu dùng Mỹ mỗi năm.",
+   "gap": 0.6
+  },
+  {
+   "id": "B6",
+   "scene": "limits",
+   "text": "Nhưng AI vẫn có giới hạn. Những mô hình hàng đầu năm 2026 đọc đúng đồng hồ kim chỉ khoảng năm mươi phẩy một phần trăm. Một nửa. AI đã viết được gần như toàn bộ mã nguồn, nhưng vẫn đang học cách xem giờ.",
+   "gap": 0.5
+  },
+  {
+   "id": "B7",
+   "scene": "waymo",
+   "text": "Và AI không chỉ nằm trong màn hình. Tại Mỹ, Waymo đang vận hành hơn bảy nghìn xe robot, phục vụ hơn chín trăm hai mươi lăm nghìn chuyến mỗi tuần, hơn bảy triệu dặm không người lái mỗi tuần. Riêng năm 2026, gần sáu mươi phần trăm tổng số dặm trong lịch sử công ty được thực hiện.",
+   "gap": 0.5
+  },
+  {
+   "id": "B8",
+   "scene": "humanoid",
+   "text": "Người máy hình người cũng đã bước vào nhà máy. Figure 02 tham gia sản xuất hơn ba mươi nghìn xe tại BMW. Unitree giao hơn năm nghìn năm trăm robot trong một năm. Ở Bắc Kinh, robot đã giành ba vị trí đầu trong một cuộc bán marathon. Bạn có chạy nổi hai mươi mốt cây số không?",
+   "gap": 0.6
+  },
+  {
+   "id": "B9",
+   "scene": "energy",
+   "text": "Nhưng tất cả sự thông minh đó đều cần điện. Các trung tâm dữ liệu đang tiêu thụ khoảng bốn trăm mười lăm terawatt giờ mỗi năm, gần một phẩy năm phần trăm điện của toàn cầu. Dự báo đến năm 2030, con số này sẽ vượt chín trăm terawatt giờ, hơn gấp đôi.",
+   "gap": 0.6
+  },
+  {
+   "id": "B10",
+   "scene": "jobs",
+   "text": "Vậy còn việc làm? Diễn đàn Kinh tế Thế giới dự báo đến năm 2030, một trăm bảy mươi triệu việc làm mới sẽ được tạo ra, chín mươi hai triệu việc làm cũ sẽ biến mất, và gần bốn mươi phần trăm kỹ năng sẽ thay đổi. Bảy mươi ba phần trăm chuyên gia tin rằng AI sẽ tác động tích cực. Nhưng chỉ hai mươi ba phần trăm công chúng đồng ý. Khoảng cách giữa hy vọng và nỗi lo là năm mươi điểm.",
+   "gap": 0.6
+  },
+  {
+   "id": "B11",
+   "scene": "live",
+   "text": "Trong lúc video này đang trình chiếu, đã có hàng nghìn giờ video được tải lên YouTube, gần năm trăm chuyến xe robot chở khách trên đường, và hàng triệu câu hỏi được gửi tới các trợ lý AI. Bạn vừa sống qua vài giây của tương lai.",
+   "gap": 0.6
+  },
+  {
+   "id": "B12",
+   "scene": "meaning",
+   "text": "Vậy tất cả những điều này có ý nghĩa gì? Tốc độ thay đổi sẽ không chậm lại. Công việc của bạn hôm nay sẽ được viết lại. Nhưng bạn không bị bỏ lại phía sau, miễn là bạn tiếp tục học, tiếp tục thích nghi, và học cách làm việc cùng AI. Người dẫn đường của năm 2027 sẽ không phải là người biết nhiều nhất, mà là người học nhanh nhất.",
+   "gap": 0.6
+  },
+  {
+   "id": "B13",
+   "scene": "question",
+   "text": "Năm 2026 sắp khép lại. Điều duy nhất có thể dự đoán được, là sự thay đổi. Vậy câu hỏi không còn là AI sẽ làm gì. Mà là: chúng ta sẽ làm gì cùng nhau, trong năm mới này?",
+   "gap": 0.6
+  },
+  {
+   "id": "B14",
+   "scene": "outro",
+   "text": "Chúc mừng năm mới! Evotek. New Year Party 2026.",
+   "gap": 0.5
+  },
+  {
+   "id": "B15",
+   "scene": "credits",
+   "text": "",
+   "gap": 0
+  }
+ ],
+ "tts_engine": "google",
+ "edge_voice": "vi-VN-HoaiMyNeural",
+ "speed": 1.5
+}

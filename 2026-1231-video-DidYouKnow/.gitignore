@@ -1,0 +1,22 @@
+# dependencies & vendored engine
+tools/explainer-video/node_modules/
+tools/explainer-video/docs/
+tools/rea-video/docs/
+tools/rea-video/eval/
+tools/rea-video/i18n/
+tools/motion-skills/media/
+
+# build scratch
+build/voice/
+out/qa*/
+out/*.png
+out/voice.wav
+out/mix.wav
+source/frames/
+
+# local
+.env
+out/*.raw.mp4
+out/*.raw.mp4.*
+out/music.wav
+out/qa*.json
