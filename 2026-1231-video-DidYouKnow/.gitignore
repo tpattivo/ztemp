@@ -17,6 +17,9 @@ out/voice.wav
 out/mix.wav
 source/frames/
 
+# preview renders (480p drafts, never committed)
+out/preview/
+
 # vintage-collage variant scratch
 out/vintage/*.wav
 out/vintage/*.mp4
@@ -24,7 +27,6 @@ out/vintage/*.log
 film-vintage-collage/parts/.tmp/
 
 # local
-.env
 out/*.raw.mp4
 out/*.raw.mp4.*
 out/music.wav

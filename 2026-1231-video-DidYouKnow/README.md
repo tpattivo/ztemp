@@ -83,7 +83,7 @@ Bản collage dùng skill như thư viện style/tham chiếu và **tái sử d�
 
 ## Cấu hình
 
-`.env` (đã git-ignore):
+`.env` (được track trong git theo quyết định của chủ dự án):
 ```
 GOOGLE_TTS_API_KEY=...   # Google Cloud Text-to-Speech key
 ```
@@ -108,7 +108,15 @@ python tools/explainer-video/core/audio/mix_master.py --duration $D --bgm none \
   --bgm-file out/music.wav --bgm-gain 0.62 --duck-db -6.5 --voice out/voice.wav --voice-offset 0 \
   --events-json out/events.json --out out/mix.wav
 
-# 2. Render 20 fps (master tốc độ tự nhiên), rồi tăng tốc 1,5× → đúng 30 fps
+# 2. PREVIEW 480p trước (bắt buộc — xem quy tắc "Preview-first rendering" trong AGENTS.md)
+node tools/explainer-video/core/render/render-video.mjs film/index.html --aspect 16:9 --fps 12 --scale 0.444 \
+  --duration $D --audio out/mix.wav --out out/preview/main.raw.mp4
+ffmpeg -y -i out/preview/main.raw.mp4 -vf "setpts=PTS/1.5" -af "atempo=1.5" -r 18 \
+  -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart \
+  out/preview/main.preview.mp4
+#    → xem out/preview/main.preview.mp4; đạt yêu cầu mới sang bước 3
+
+# 3. Render 1080p 20 fps (master tốc độ tự nhiên), rồi tăng tốc 1,5× → đúng 30 fps
 node tools/explainer-video/core/render/render-video.mjs film/index.html --aspect 16:9 --fps 20 \
   --duration $D --audio out/mix.wav --out out/ban-co-biet-2026-vi.raw.mp4
 ffmpeg -y -i out/ban-co-biet-2026-vi.raw.mp4 -vf "setpts=PTS/1.5" -af "atempo=1.5" -r 30 \
@@ -136,10 +144,20 @@ python film-vintage-collage/bake.py          # sprite → film-vintage-collage/p
 python build/foley_vintage.py                # foley giấy → out/vintage/foley.wav
 node build/snap-vintage.mjs --frac 0.8       # QA stills → out/qa-vintage/
 
+# 480p preview trước (bắt buộc): 852×480, 12 fps tự nhiên → 18 fps sau 1,5×
+node tools/explainer-video/core/render/render-video.mjs film-vintage-collage/index.html \
+  --aspect 16:9 --fps 12 --scale 0.444 --duration 279.608 --out out/preview/vintage.raw.mp4
+FF="C:/Program Files/File Converter/ffmpeg.exe"   # ffmpeg 7+ có trong PATH
+"$FF" -y -i out/preview/vintage.raw.mp4 -i out/vintage/audio_mix.wav \
+  -filter_complex "[0:v]setpts=PTS/1.5,fps=18[v]" -map "[v]" -map 1:a \
+  -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart \
+  -shortest out/preview/vintage.preview.mp4
+#    → xem preview; đạt yêu cầu mới render 1080p:
+
 node tools/explainer-video/core/render/render-video.mjs film-vintage-collage/index.html \
   --aspect 16:9 --fps 20 --duration 279.608 --out out/vintage/raw.mp4
 
-FF="C:/Program Files/File Converter/ffmpeg.exe"   # ffmpeg 7+ có trong PATH
+# FF="C:/Program Files/File Converter/ffmpeg.exe"   # ffmpeg 7+ có trong PATH
 "$FF" -y -i out/ban-co-biet-2026-vi.mp4 -vn -ac 2 -ar 48000 out/vintage/base.wav
 "$FF" -y -i out/vintage/base.wav -i out/vintage/foley.wav \
   -filter_complex "[0:a]volume=0.94[a];[1:a]volume=0.34[f];[a][f]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.87:level=false" \

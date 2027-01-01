@@ -45,9 +45,9 @@ FF="C:/Program Files/File Converter/ffmpeg.exe"   # any ffmpeg 7+ works
 
 Notes
 
-- The vintage cut reuses the main cut's audio master because the `.env` TTS key is not present in this
-  checkout; narration and music stay identical, with a procedural paper-foley layer added
-  (`out/vintage/audio_mix.wav`, measured −14.6 LUFS, −1.8 dBTP before the AAC encode).
+- The vintage cut reuses the main cut's narration + music master (same script/timeline/voice); a procedural
+  paper-foley layer is added (`out/vintage/audio_mix.wav`, measured −14.6 LUFS, −1.8 dBTP before the AAC
+  encode). With `GOOGLE_TTS_API_KEY` now in `.env`, `python build/tts.py` can regenerate the voice if needed.
 - `parts/` and the final MP4 are tracked; scratch audio (`out/vintage/*.wav`, `raw.mp4`) and QA frames are
   git-ignored.
 - The main film (`film/index.html`, `out/ban-co-biet-2026-vi.mp4`) is untouched.
