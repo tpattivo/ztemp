@@ -1,0 +1,4608 @@
+{
+ "title": "Bạn Có Biết? 2026",
+ "duration": 279.608,
+ "speed": 1.5,
+ "beats": [
+  {
+   "id": "B0",
+   "scene": "title",
+   "start": 0.0,
+   "end": 4.5,
+   "text": "",
+   "words": []
+  },
+  {
+   "id": "B1",
+   "scene": "hook",
+   "text": "Bạn có biết? Chúng ta đang sống trong thời đại tăng trưởng theo cấp số nhân.",
+   "words": [
+    {
+     "text": "Bạn",
+     "start": 4.62,
+     "end": 4.82
+    },
+    {
+     "text": "có",
+     "start": 4.82,
+     "end": 4.953
+    },
+    {
+     "text": "biết?",
+     "start": 4.953,
+     "end": 5.219
+    },
+    {
+     "text": "Chúng",
+     "start": 5.219,
+     "end": 5.551
+    },
+    {
+     "text": "ta",
+     "start": 5.551,
+     "end": 5.684
+    },
+    {
+     "text": "đang",
+     "start": 5.684,
+     "end": 5.95
+    },
+    {
+     "text": "sống",
+     "start": 5.95,
+     "end": 6.216
+    },
+    {
+     "text": "trong",
+     "start": 6.216,
+     "end": 6.549
+    },
+    {
+     "text": "thời",
+     "start": 6.549,
+     "end": 6.815
+    },
+    {
+     "text": "đại",
+     "start": 6.815,
+     "end": 7.014
+    },
+    {
+     "text": "tăng",
+     "start": 7.014,
+     "end": 7.28
+    },
+    {
+     "text": "trưởng",
+     "start": 7.28,
+     "end": 7.679
+    },
+    {
+     "text": "theo",
+     "start": 7.679,
+     "end": 7.945
+    },
+    {
+     "text": "cấp",
+     "start": 7.945,
+     "end": 8.145
+    },
+    {
+     "text": "số",
+     "start": 8.145,
+     "end": 8.278
+    },
+    {
+     "text": "nhân.",
+     "start": 8.278,
+     "end": 8.544
+    }
+   ],
+   "start": 4.5,
+   "end": 8.724,
+   "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
+  },
+  {
+   "id": "B2",
+   "scene": "devices",
+   "text": "Năm 1984, thế giới chỉ có khoảng một nghìn thiết bị kết nối mạng. Năm 1992: một triệu. Năm 2008: một tỷ. Còn hôm nay, hơn hai mươi tỷ thiết bị đang kết nối, và gần ba phần tư dân số thế giới đã lên mạng. Nhưng vẫn còn hai phẩy hai tỷ người chưa từng chạm tới internet.",
+   "words": [
+    {
+     "text": "Năm",
+     "start": 9.344,
+     "end": 9.67
+    },
+    {
+     "text": "1984,",
+     "start": 9.67,
+     "end": 9.779
+    },
+    {
+     "text": "thế",
+     "start": 9.779,
+     "end": 10.104
+    },
+    {
+     "text": "giới",
+     "start": 10.104,
+     "end": 10.539
+    },
+    {
+     "text": "chỉ",
+     "start": 10.539,
+     "end": 10.865
+    },
+    {
+     "text": "có",
+     "start": 10.865,
+     "end": 11.082
+    },
+    {
+     "text": "khoảng",
+     "start": 11.082,
+     "end": 11.734
+    },
+    {
+     "text": "một",
+     "start": 11.734,
+     "end": 12.06
+    },
+    {
+     "text": "nghìn",
+     "start": 12.06,
+     "end": 12.603
+    },
+    {
+     "text": "thiết",
+     "start": 12.603,
+     "end": 13.146
+    },
+    {
+     "text": "bị",
+     "start": 13.146,
+     "end": 13.363
+    },
+    {
+     "text": "kết",
+     "start": 13.363,
+     "end": 13.689
+    },
+    {
+     "text": "nối",
+     "start": 13.689,
+     "end": 14.015
+    },
+    {
+     "text": "mạng.",
+     "start": 14.015,
+     "end": 14.45
+    },
+    {
+     "text": "Năm",
+     "start": 14.45,
+     "end": 14.775
+    },
+    {
+     "text": "1992:",
+     "start": 14.775,
+     "end": 14.884
+    },
+    {
+     "text": "một",
+     "start": 14.884,
+     "end": 15.21
+    },
+    {
+     "text": "triệu.",
+     "start": 15.21,
+     "end": 15.753
+    },
+    {
+     "text": "Năm",
+     "start": 15.753,
+     "end": 16.079
+    },
+    {
+     "text": "2008:",
+     "start": 16.079,
+     "end": 16.188
+    },
+    {
+     "text": "một",
+     "start": 16.188,
+     "end": 16.513
+    },
+    {
+     "text": "tỷ.",
+     "start": 16.513,
+     "end": 16.731
+    },
+    {
+     "text": "Còn",
+     "start": 16.731,
+     "end": 17.057
+    },
+    {
+     "text": "hôm",
+     "start": 17.057,
+     "end": 17.382
+    },
+    {
+     "text": "nay,",
+     "start": 17.382,
+     "end": 17.708
+    },
+    {
+     "text": "hơn",
+     "start": 17.708,
+     "end": 18.034
+    },
+    {
+     "text": "hai",
+     "start": 18.034,
+     "end": 18.36
+    },
+    {
+     "text": "mươi",
+     "start": 18.36,
+     "end": 18.795
+    },
+    {
+     "text": "tỷ",
+     "start": 18.795,
+     "end": 19.012
+    },
+    {
+     "text": "thiết",
+     "start": 19.012,
+     "end": 19.555
+    },
+    {
+     "text": "bị",
+     "start": 19.555,
+     "end": 19.772
+    },
+    {
+     "text": "đang",
+     "start": 19.772,
+     "end": 20.207
+    },
+    {
+     "text": "kết",
+     "start": 20.207,
+     "end": 20.533
+    },
+    {
+     "text": "nối,",
+     "start": 20.533,
+     "end": 20.859
+    },
+    {
+     "text": "và",
+     "start": 20.859,
+     "end": 21.076
+    },
+    {
+     "text": "gần",
+     "start": 21.076,
+     "end": 21.402
+    },
+    {
+     "text": "ba",
+     "start": 21.402,
+     "end": 21.619
+    },
+    {
+     "text": "phần",
+     "start": 21.619,
+     "end": 22.054
+    },
+    {
+     "text": "tư",
+     "start": 22.054,
+     "end": 22.271
+    },
+    {
+     "text": "dân",
+     "start": 22.271,
+     "end": 22.597
+    },
+    {
+     "text": "số",
+     "start": 22.597,
+     "end": 22.814
+    },
+    {
+     "text": "thế",
+     "start": 22.814,
+     "end": 23.14
+    },
+    {
+     "text": "giới",
+     "start": 23.14,
+     "end": 23.574
+    },
+    {
+     "text": "đã",
+     "start": 23.574,
+     "end": 23.792
+    },
+    {
+     "text": "lên",
+     "start": 23.792,
+     "end": 24.117
+    },
+    {
+     "text": "mạng.",
+     "start": 24.117,
+     "end": 24.552
+    },
+    {
+     "text": "Nhưng",
+     "start": 24.552,
+     "end": 25.095
+    },
+    {
+     "text": "vẫn",
+     "start": 25.095,
+     "end": 25.421
+    },
+    {
+     "text": "còn",
+     "start": 25.421,
+     "end": 25.747
+    },
+    {
+     "text": "hai",
+     "start": 25.747,
+     "end": 26.073
+    },
+    {
+     "text": "phẩy",
+     "start": 26.073,
+     "end": 26.507
+    },
+    {
+     "text": "hai",
+     "start": 26.507,
+     "end": 26.833
+    },
+    {
+     "text": "tỷ",
+     "start": 26.833,
+     "end": 27.05
+    },
+    {
+     "text": "người",
+     "start": 27.05,
+     "end": 27.594
+    },
+    {
+     "text": "chưa",
+     "start": 27.594,
+     "end": 28.028
+    },
+    {
+     "text": "từng",
+     "start": 28.028,
+     "end": 28.463
+    },
+    {
+     "text": "chạm",
+     "start": 28.463,
+     "end": 28.897
+    },
+    {
+     "text": "tới",
+     "start": 28.897,
+     "end": 29.223
+    },
+    {
+     "text": "internet.",
+     "start": 29.223,
+     "end": 30.092
+    }
+   ],
+   "start": 9.224,
+   "end": 30.272,
+   "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
+  },
+  {
+   "id": "B3",
+   "scene": "adoption",
+   "text": "Hãy nhìn vào tốc độ. Radio cần ba mươi tám năm để đến với năm mươi triệu người. Tivi: mười ba năm. Internet: bốn năm. iPhone: ba năm. ChatGPT chỉ mất hai tháng để có một trăm triệu người dùng. Đến tháng hai năm 2026, con số đó là chín trăm triệu người mỗi tuần. AI tạo sinh đạt tỷ lệ sử dụng năm mươi ba phần trăm dân số chỉ trong ba năm, nhanh hơn bất kỳ công nghệ nào trước đó.",
+   "words": [
+    {
+     "text": "Hãy",
+     "start": 30.892,
+     "end": 31.184
+    },
+    {
+     "text": "nhìn",
+     "start": 31.184,
+     "end": 31.573
+    },
+    {
+     "text": "vào",
+     "start": 31.573,
+     "end": 31.864
+    },
+    {
+     "text": "tốc",
+     "start": 31.864,
+     "end": 32.156
+    },
+    {
+     "text": "độ.",
+     "start": 32.156,
+     "end": 32.351
+    },
+    {
+     "text": "Radio",
+     "start": 32.351,
+     "end": 32.837
+    },
+    {
+     "text": "cần",
+     "start": 32.837,
+     "end": 33.128
+    },
+    {
+     "text": "ba",
+     "start": 33.128,
+     "end": 33.323
+    },
+    {
+     "text": "mươi",
+     "start": 33.323,
+     "end": 33.712
+    },
+    {
+     "text": "tám",
+     "start": 33.712,
+     "end": 34.004
+    },
+    {
+     "text": "năm",
+     "start": 34.004,
+     "end": 34.295
+    },
+    {
+     "text": "để",
+     "start": 34.295,
+     "end": 34.49
+    },
+    {
+     "text": "đến",
+     "start": 34.49,
+     "end": 34.782
+    },
+    {
+     "text": "với",
+     "start": 34.782,
+     "end": 35.073
+    },
+    {
+     "text": "năm",
+     "start": 35.073,
+     "end": 35.365
+    },
+    {
+     "text": "mươi",
+     "start": 35.365,
+     "end": 35.754
+    },
+    {
+     "text": "triệu",
+     "start": 35.754,
+     "end": 36.24
+    },
+    {
+     "text": "người.",
+     "start": 36.24,
+     "end": 36.726
+    },
+    {
+     "text": "Tivi:",
+     "start": 36.726,
+     "end": 37.115
+    },
+    {
+     "text": "mười",
+     "start": 37.115,
+     "end": 37.504
+    },
+    {
+     "text": "ba",
+     "start": 37.504,
+     "end": 37.699
+    },
+    {
+     "text": "năm.",
+     "start": 37.699,
+     "end": 37.99
+    },
+    {
+     "text": "Internet:",
+     "start": 37.99,
+     "end": 38.768
+    },
+    {
+     "text": "bốn",
+     "start": 38.768,
+     "end": 39.06
+    },
+    {
+     "text": "năm.",
+     "start": 39.06,
+     "end": 39.352
+    },
+    {
+     "text": "iPhone:",
+     "start": 39.352,
+     "end": 39.935
+    },
+    {
+     "text": "ba",
+     "start": 39.935,
+     "end": 40.13
+    },
+    {
+     "text": "năm.",
+     "start": 40.13,
+     "end": 40.421
+    },
+    {
+     "text": "ChatGPT",
+     "start": 40.421,
+     "end": 41.102
+    },
+    {
+     "text": "chỉ",
+     "start": 41.102,
+     "end": 41.394
+    },
+    {
+     "text": "mất",
+     "start": 41.394,
+     "end": 41.685
+    },
+    {
+     "text": "hai",
+     "start": 41.685,
+     "end": 41.977
+    },
+    {
+     "text": "tháng",
+     "start": 41.977,
+     "end": 42.463
+    },
+    {
+     "text": "để",
+     "start": 42.463,
+     "end": 42.658
+    },
+    {
+     "text": "có",
+     "start": 42.658,
+     "end": 42.852
+    },
+    {
+     "text": "một",
+     "start": 42.852,
+     "end": 43.144
+    },
+    {
+     "text": "trăm",
+     "start": 43.144,
+     "end": 43.533
+    },
+    {
+     "text": "triệu",
+     "start": 43.533,
+     "end": 44.019
+    },
+    {
+     "text": "người",
+     "start": 44.019,
+     "end": 44.505
+    },
+    {
+     "text": "dùng.",
+     "start": 44.505,
+     "end": 44.894
+    },
+    {
+     "text": "Đến",
+     "start": 44.894,
+     "end": 45.186
+    },
+    {
+     "text": "tháng",
+     "start": 45.186,
+     "end": 45.672
+    },
+    {
+     "text": "hai",
+     "start": 45.672,
+     "end": 45.964
+    },
+    {
+     "text": "năm",
+     "start": 45.964,
+     "end": 46.256
+    },
+    {
+     "text": "2026,",
+     "start": 46.256,
+     "end": 46.353
+    },
+    {
+     "text": "con",
+     "start": 46.353,
+     "end": 46.645
+    },
+    {
+     "text": "số",
+     "start": 46.645,
+     "end": 46.839
+    },
+    {
+     "text": "đó",
+     "start": 46.839,
+     "end": 47.034
+    },
+    {
+     "text": "là",
+     "start": 47.034,
+     "end": 47.228
+    },
+    {
+     "text": "chín",
+     "start": 47.228,
+     "end": 47.617
+    },
+    {
+     "text": "trăm",
+     "start": 47.617,
+     "end": 48.006
+    },
+    {
+     "text": "triệu",
+     "start": 48.006,
+     "end": 48.492
+    },
+    {
+     "text": "người",
+     "start": 48.492,
+     "end": 48.978
+    },
+    {
+     "text": "mỗi",
+     "start": 48.978,
+     "end": 49.27
+    },
+    {
+     "text": "tuần.",
+     "start": 49.27,
+     "end": 49.659
+    },
+    {
+     "text": "AI",
+     "start": 49.659,
+     "end": 49.853
+    },
+    {
+     "text": "tạo",
+     "start": 49.853,
+     "end": 50.145
+    },
+    {
+     "text": "sinh",
+     "start": 50.145,
+     "end": 50.534
+    },
+    {
+     "text": "đạt",
+     "start": 50.534,
+     "end": 50.826
+    },
+    {
+     "text": "tỷ",
+     "start": 50.826,
+     "end": 51.02
+    },
+    {
+     "text": "lệ",
+     "start": 51.02,
+     "end": 51.215
+    },
+    {
+     "text": "sử",
+     "start": 51.215,
+     "end": 51.409
+    },
+    {
+     "text": "dụng",
+     "start": 51.409,
+     "end": 51.798
+    },
+    {
+     "text": "năm",
+     "start": 51.798,
+     "end": 52.09
+    },
+    {
+     "text": "mươi",
+     "start": 52.09,
+     "end": 52.479
+    },
+    {
+     "text": "ba",
+     "start": 52.479,
+     "end": 52.673
+    },
+    {
+     "text": "phần",
+     "start": 52.673,
+     "end": 53.062
+    },
+    {
+     "text": "trăm",
+     "start": 53.062,
+     "end": 53.451
+    },
+    {
+     "text": "dân",
+     "start": 53.451,
+     "end": 53.743
+    },
+    {
+     "text": "số",
+     "start": 53.743,
+     "end": 53.938
+    },
+    {
+     "text": "chỉ",
+     "start": 53.938,
+     "end": 54.229
+    },
+    {
+     "text": "trong",
+     "start": 54.229,
+     "end": 54.715
+    },
+    {
+     "text": "ba",
+     "start": 54.715,
+     "end": 54.91
+    },
+    {
+     "text": "năm,",
+     "start": 54.91,
+     "end": 55.202
+    },
+    {
+     "text": "nhanh",
+     "start": 55.202,
+     "end": 55.688
+    },
+    {
+     "text": "hơn",
+     "start": 55.688,
+     "end": 55.98
+    },
+    {
+     "text": "bất",
+     "start": 55.98,
+     "end": 56.271
+    },
+    {
+     "text": "kỳ",
+     "start": 56.271,
+     "end": 56.466
+    },
+    {
+     "text": "công",
+     "start": 56.466,
+     "end": 56.855
+    },
+    {
+     "text": "nghệ",
+     "start": 56.855,
+     "end": 57.244
+    },
+    {
+     "text": "nào",
+     "start": 57.244,
+     "end": 57.535
+    },
+    {
+     "text": "trước",
+     "start": 57.535,
+     "end": 58.022
+    },
+    {
+     "text": "đó.",
+     "start": 58.022,
+     "end": 58.216
+    }
+   ],
+   "start": 30.772,
+   "end": 58.396,
+   "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
+  },
+  {
+   "id": "B4",
+   "scene": "orgs",
+   "text": "Cứ năm doanh nghiệp, hơn bốn đã dùng AI. Ở Mỹ, tám trên mười học sinh dùng AI cho việc học. Và AI không chỉ viết code.",
+   "words": [
+    {
+     "text": "Cứ",
+     "start": 59.116,
+     "end": 59.299
+    },
+    {
+     "text": "năm",
+     "start": 59.299,
+     "end": 59.573
+    },
+    {
+     "text": "doanh",
+     "start": 59.573,
+     "end": 60.03
+    },
+    {
+     "text": "nghiệp,",
+     "start": 60.03,
+     "end": 60.579
+    },
+    {
+     "text": "hơn",
+     "start": 60.579,
+     "end": 60.854
+    },
+    {
+     "text": "bốn",
+     "start": 60.854,
+     "end": 61.128
+    },
+    {
+     "text": "đã",
+     "start": 61.128,
+     "end": 61.311
+    },
+    {
+     "text": "dùng",
+     "start": 61.311,
+     "end": 61.677
+    },
+    {
+     "text": "AI.",
+     "start": 61.677,
+     "end": 61.859
+    },
+    {
+     "text": "Ở",
+     "start": 61.859,
+     "end": 61.951
+    },
+    {
+     "text": "Mỹ,",
+     "start": 61.951,
+     "end": 62.134
+    },
+    {
+     "text": "tám",
+     "start": 62.134,
+     "end": 62.408
+    },
+    {
+     "text": "trên",
+     "start": 62.408,
+     "end": 62.774
+    },
+    {
+     "text": "mười",
+     "start": 62.774,
+     "end": 63.14
+    },
+    {
+     "text": "học",
+     "start": 63.14,
+     "end": 63.414
+    },
+    {
+     "text": "sinh",
+     "start": 63.414,
+     "end": 63.78
+    },
+    {
+     "text": "dùng",
+     "start": 63.78,
+     "end": 64.146
+    },
+    {
+     "text": "AI",
+     "start": 64.146,
+     "end": 64.329
+    },
+    {
+     "text": "cho",
+     "start": 64.329,
+     "end": 64.603
+    },
+    {
+     "text": "việc",
+     "start": 64.603,
+     "end": 64.969
+    },
+    {
+     "text": "học.",
+     "start": 64.969,
+     "end": 65.243
+    },
+    {
+     "text": "Và",
+     "start": 65.243,
+     "end": 65.426
+    },
+    {
+     "text": "AI",
+     "start": 65.426,
+     "end": 65.609
+    },
+    {
+     "text": "không",
+     "start": 65.609,
+     "end": 66.066
+    },
+    {
+     "text": "chỉ",
+     "start": 66.066,
+     "end": 66.34
+    },
+    {
+     "text": "viết",
+     "start": 66.34,
+     "end": 66.706
+    },
+    {
+     "text": "code.",
+     "start": 66.706,
+     "end": 67.072
+    }
+   ],
+   "start": 58.996,
+   "end": 67.252,
+   "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
+  },
+  {
+   "id": "B4b",
+   "scene": "capabilities",
+   "text": "Các mô hình hàng đầu đã đoạt huy chương vàng Olympic Toán học. Cơ quan Quản lý Thực phẩm và Dược phẩm Mỹ đã phê duyệt hơn hai trăm hai mươi ba thiết bị y tế ứng dụng AI. Khoảng cách năng lực giữa Mỹ và Trung Quốc giờ chỉ còn hai phẩy bảy phần trăm.",
+   "words": [
+    {
+     "text": "Các",
+     "start": 67.872,
+     "end": 68.086
+    },
+    {
+     "text": "mô",
+     "start": 68.086,
+     "end": 68.229
+    },
+    {
+     "text": "hình",
+     "start": 68.229,
+     "end": 68.514
+    },
+    {
+     "text": "hàng",
+     "start": 68.514,
+     "end": 68.799
+    },
+    {
+     "text": "đầu",
+     "start": 68.799,
+     "end": 69.013
+    },
+    {
+     "text": "đã",
+     "start": 69.013,
+     "end": 69.155
+    },
+    {
+     "text": "đoạt",
+     "start": 69.155,
+     "end": 69.441
+    },
+    {
+     "text": "huy",
+     "start": 69.441,
+     "end": 69.655
+    },
+    {
+     "text": "chương",
+     "start": 69.655,
+     "end": 70.082
+    },
+    {
+     "text": "vàng",
+     "start": 70.082,
+     "end": 70.368
+    },
+    {
+     "text": "Olympic",
+     "start": 70.368,
+     "end": 70.867
+    },
+    {
+     "text": "Toán",
+     "start": 70.867,
+     "end": 71.152
+    },
+    {
+     "text": "học.",
+     "start": 71.152,
+     "end": 71.366
+    },
+    {
+     "text": "Cơ",
+     "start": 71.366,
+     "end": 71.509
+    },
+    {
+     "text": "quan",
+     "start": 71.509,
+     "end": 71.794
+    },
+    {
+     "text": "Quản",
+     "start": 71.794,
+     "end": 72.079
+    },
+    {
+     "text": "lý",
+     "start": 72.079,
+     "end": 72.222
+    },
+    {
+     "text": "Thực",
+     "start": 72.222,
+     "end": 72.507
+    },
+    {
+     "text": "phẩm",
+     "start": 72.507,
+     "end": 72.792
+    },
+    {
+     "text": "và",
+     "start": 72.792,
+     "end": 72.935
+    },
+    {
+     "text": "Dược",
+     "start": 72.935,
+     "end": 73.22
+    },
+    {
+     "text": "phẩm",
+     "start": 73.22,
+     "end": 73.505
+    },
+    {
+     "text": "Mỹ",
+     "start": 73.505,
+     "end": 73.648
+    },
+    {
+     "text": "đã",
+     "start": 73.648,
+     "end": 73.79
+    },
+    {
+     "text": "phê",
+     "start": 73.79,
+     "end": 74.004
+    },
+    {
+     "text": "duyệt",
+     "start": 74.004,
+     "end": 74.361
+    },
+    {
+     "text": "hơn",
+     "start": 74.361,
+     "end": 74.575
+    },
+    {
+     "text": "hai",
+     "start": 74.575,
+     "end": 74.789
+    },
+    {
+     "text": "trăm",
+     "start": 74.789,
+     "end": 75.074
+    },
+    {
+     "text": "hai",
+     "start": 75.074,
+     "end": 75.288
+    },
+    {
+     "text": "mươi",
+     "start": 75.288,
+     "end": 75.573
+    },
+    {
+     "text": "ba",
+     "start": 75.573,
+     "end": 75.716
+    },
+    {
+     "text": "thiết",
+     "start": 75.716,
+     "end": 76.072
+    },
+    {
+     "text": "bị",
+     "start": 76.072,
+     "end": 76.215
+    },
+    {
+     "text": "y",
+     "start": 76.215,
+     "end": 76.286
+    },
+    {
+     "text": "tế",
+     "start": 76.286,
+     "end": 76.429
+    },
+    {
+     "text": "ứng",
+     "start": 76.429,
+     "end": 76.643
+    },
+    {
+     "text": "dụng",
+     "start": 76.643,
+     "end": 76.928
+    },
+    {
+     "text": "AI.",
+     "start": 76.928,
+     "end": 77.07
+    },
+    {
+     "text": "Khoảng",
+     "start": 77.07,
+     "end": 77.498
+    },
+    {
+     "text": "cách",
+     "start": 77.498,
+     "end": 77.783
+    },
+    {
+     "text": "năng",
+     "start": 77.783,
+     "end": 78.069
+    },
+    {
+     "text": "lực",
+     "start": 78.069,
+     "end": 78.283
+    },
+    {
+     "text": "giữa",
+     "start": 78.283,
+     "end": 78.568
+    },
+    {
+     "text": "Mỹ",
+     "start": 78.568,
+     "end": 78.71
+    },
+    {
+     "text": "và",
+     "start": 78.71,
+     "end": 78.853
+    },
+    {
+     "text": "Trung",
+     "start": 78.853,
+     "end": 79.21
+    },
+    {
+     "text": "Quốc",
+     "start": 79.21,
+     "end": 79.495
+    },
+    {
+     "text": "giờ",
+     "start": 79.495,
+     "end": 79.709
+    },
+    {
+     "text": "chỉ",
+     "start": 79.709,
+     "end": 79.923
+    },
+    {
+     "text": "còn",
+     "start": 79.923,
+     "end": 80.137
+    },
+    {
+     "text": "hai",
+     "start": 80.137,
+     "end": 80.35
+    },
+    {
+     "text": "phẩy",
+     "start": 80.35,
+     "end": 80.636
+    },
+    {
+     "text": "bảy",
+     "start": 80.636,
+     "end": 80.85
+    },
+    {
+     "text": "phần",
+     "start": 80.85,
+     "end": 81.135
+    },
+    {
+     "text": "trăm.",
+     "start": 81.135,
+     "end": 81.42
+    }
+   ],
+   "start": 67.752,
+   "end": 81.6,
+   "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
+  },
+  {
+   "id": "B5",
+   "scene": "benchmarks",
+   "text": "Năm 2025, AI giải bài kiểm tra lập trình SWE-bench đạt khoảng sáu mươi phần trăm. Một năm sau, gần như tuyệt đối. Tác vụ trên máy tính của các tác nhân AI tăng từ mười hai lên sáu mươi sáu phần trăm. Chi phí suy luận cho một mô hình cỡ GPT-3.5 giảm hơn hai trăm tám mươi lần chỉ trong hai năm. AI đang giỏi hơn, nhanh hơn và rẻ hơn với tốc độ chưa từng có.",
+   "words": [
+    {
+     "text": "Năm",
+     "start": 82.22,
+     "end": 82.51
+    },
+    {
+     "text": "2025,",
+     "start": 82.51,
+     "end": 82.606
+    },
+    {
+     "text": "AI",
+     "start": 82.606,
+     "end": 82.799
+    },
+    {
+     "text": "giải",
+     "start": 82.799,
+     "end": 83.185
+    },
+    {
+     "text": "bài",
+     "start": 83.185,
+     "end": 83.475
+    },
+    {
+     "text": "kiểm",
+     "start": 83.475,
+     "end": 83.861
+    },
+    {
+     "text": "tra",
+     "start": 83.861,
+     "end": 84.15
+    },
+    {
+     "text": "lập",
+     "start": 84.15,
+     "end": 84.44
+    },
+    {
+     "text": "trình",
+     "start": 84.44,
+     "end": 84.922
+    },
+    {
+     "text": "SWE-bench",
+     "start": 84.922,
+     "end": 85.694
+    },
+    {
+     "text": "đạt",
+     "start": 85.694,
+     "end": 85.984
+    },
+    {
+     "text": "khoảng",
+     "start": 85.984,
+     "end": 86.563
+    },
+    {
+     "text": "sáu",
+     "start": 86.563,
+     "end": 86.852
+    },
+    {
+     "text": "mươi",
+     "start": 86.852,
+     "end": 87.238
+    },
+    {
+     "text": "phần",
+     "start": 87.238,
+     "end": 87.624
+    },
+    {
+     "text": "trăm.",
+     "start": 87.624,
+     "end": 88.01
+    },
+    {
+     "text": "Một",
+     "start": 88.01,
+     "end": 88.3
+    },
+    {
+     "text": "năm",
+     "start": 88.3,
+     "end": 88.589
+    },
+    {
+     "text": "sau,",
+     "start": 88.589,
+     "end": 88.879
+    },
+    {
+     "text": "gần",
+     "start": 88.879,
+     "end": 89.168
+    },
+    {
+     "text": "như",
+     "start": 89.168,
+     "end": 89.458
+    },
+    {
+     "text": "tuyệt",
+     "start": 89.458,
+     "end": 89.94
+    },
+    {
+     "text": "đối.",
+     "start": 89.94,
+     "end": 90.23
+    },
+    {
+     "text": "Tác",
+     "start": 90.23,
+     "end": 90.519
+    },
+    {
+     "text": "vụ",
+     "start": 90.519,
+     "end": 90.712
+    },
+    {
+     "text": "trên",
+     "start": 90.712,
+     "end": 91.098
+    },
+    {
+     "text": "máy",
+     "start": 91.098,
+     "end": 91.388
+    },
+    {
+     "text": "tính",
+     "start": 91.388,
+     "end": 91.774
+    },
+    {
+     "text": "của",
+     "start": 91.774,
+     "end": 92.063
+    },
+    {
+     "text": "các",
+     "start": 92.063,
+     "end": 92.353
+    },
+    {
+     "text": "tác",
+     "start": 92.353,
+     "end": 92.642
+    },
+    {
+     "text": "nhân",
+     "start": 92.642,
+     "end": 93.028
+    },
+    {
+     "text": "AI",
+     "start": 93.028,
+     "end": 93.221
+    },
+    {
+     "text": "tăng",
+     "start": 93.221,
+     "end": 93.607
+    },
+    {
+     "text": "từ",
+     "start": 93.607,
+     "end": 93.8
+    },
+    {
+     "text": "mười",
+     "start": 93.8,
+     "end": 94.186
+    },
+    {
+     "text": "hai",
+     "start": 94.186,
+     "end": 94.476
+    },
+    {
+     "text": "lên",
+     "start": 94.476,
+     "end": 94.765
+    },
+    {
+     "text": "sáu",
+     "start": 94.765,
+     "end": 95.055
+    },
+    {
+     "text": "mươi",
+     "start": 95.055,
+     "end": 95.441
+    },
+    {
+     "text": "sáu",
+     "start": 95.441,
+     "end": 95.731
+    },
+    {
+     "text": "phần",
+     "start": 95.731,
+     "end": 96.117
+    },
+    {
+     "text": "trăm.",
+     "start": 96.117,
+     "end": 96.503
+    },
+    {
+     "text": "Chi",
+     "start": 96.503,
+     "end": 96.792
+    },
+    {
+     "text": "phí",
+     "start": 96.792,
+     "end": 97.082
+    },
+    {
+     "text": "suy",
+     "start": 97.082,
+     "end": 97.371
+    },
+    {
+     "text": "luận",
+     "start": 97.371,
+     "end": 97.757
+    },
+    {
+     "text": "cho",
+     "start": 97.757,
+     "end": 98.047
+    },
+    {
+     "text": "một",
+     "start": 98.047,
+     "end": 98.336
+    },
+    {
+     "text": "mô",
+     "start": 98.336,
+     "end": 98.529
+    },
+    {
+     "text": "hình",
+     "start": 98.529,
+     "end": 98.915
+    },
+    {
+     "text": "cỡ",
+     "start": 98.915,
+     "end": 99.108
+    },
+    {
+     "text": "GPT-3.5",
+     "start": 99.108,
+     "end": 99.398
+    },
+    {
+     "text": "giảm",
+     "start": 99.398,
+     "end": 99.784
+    },
+    {
+     "text": "hơn",
+     "start": 99.784,
+     "end": 100.073
+    },
+    {
+     "text": "hai",
+     "start": 100.073,
+     "end": 100.363
+    },
+    {
+     "text": "trăm",
+     "start": 100.363,
+     "end": 100.749
+    },
+    {
+     "text": "tám",
+     "start": 100.749,
+     "end": 101.038
+    },
+    {
+     "text": "mươi",
+     "start": 101.038,
+     "end": 101.424
+    },
+    {
+     "text": "lần",
+     "start": 101.424,
+     "end": 101.714
+    },
+    {
+     "text": "chỉ",
+     "start": 101.714,
+     "end": 102.003
+    },
+    {
+     "text": "trong",
+     "start": 102.003,
+     "end": 102.486
+    },
+    {
+     "text": "hai",
+     "start": 102.486,
+     "end": 102.775
+    },
+    {
+     "text": "năm.",
+     "start": 102.775,
+     "end": 103.065
+    },
+    {
+     "text": "AI",
+     "start": 103.065,
+     "end": 103.258
+    },
+    {
+     "text": "đang",
+     "start": 103.258,
+     "end": 103.644
+    },
+    {
+     "text": "giỏi",
+     "start": 103.644,
+     "end": 104.03
+    },
+    {
+     "text": "hơn,",
+     "start": 104.03,
+     "end": 104.319
+    },
+    {
+     "text": "nhanh",
+     "start": 104.319,
+     "end": 104.802
+    },
+    {
+     "text": "hơn",
+     "start": 104.802,
+     "end": 105.091
+    },
+    {
+     "text": "và",
+     "start": 105.091,
+     "end": 105.284
+    },
+    {
+     "text": "rẻ",
+     "start": 105.284,
+     "end": 105.477
+    },
+    {
+     "text": "hơn",
+     "start": 105.477,
+     "end": 105.767
+    },
+    {
+     "text": "với",
+     "start": 105.767,
+     "end": 106.056
+    },
+    {
+     "text": "tốc",
+     "start": 106.056,
+     "end": 106.346
+    },
+    {
+     "text": "độ",
+     "start": 106.346,
+     "end": 106.539
+    },
+    {
+     "text": "chưa",
+     "start": 106.539,
+     "end": 106.925
+    },
+    {
+     "text": "từng",
+     "start": 106.925,
+     "end": 107.311
+    },
+    {
+     "text": "có.",
+     "start": 107.311,
+     "end": 107.504
+    }
+   ],
+   "start": 82.1,
+   "end": 107.684,
+   "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
+  },
+  {
+   "id": "B5b",
+   "scene": "investment",
+   "text": "Tiền đổ vào AI chưa từng nhiều như vậy. Chỉ riêng năm 2025, đầu tư tư nhân vào AI tại Mỹ đạt hai trăm tám mươi lăm phẩy chín tỷ đô la, gấp hơn hai mươi ba lần Trung Quốc. Gần hai nghìn công ty AI mới được cấp vốn tại Mỹ, nhiều gấp mười lần quốc gia đứng kế tiếp. Một nghiên cứu còn ước tính các công cụ AI tạo sinh mang lại một trăm bảy mươi hai tỷ đô la giá trị cho người tiêu dùng Mỹ mỗi năm.",
+   "words": [
+    {
+     "text": "Tiền",
+     "start": 108.404,
+     "end": 108.73
+    },
+    {
+     "text": "đổ",
+     "start": 108.73,
+     "end": 108.893
+    },
+    {
+     "text": "vào",
+     "start": 108.893,
+     "end": 109.137
+    },
+    {
+     "text": "AI",
+     "start": 109.137,
+     "end": 109.3
+    },
+    {
+     "text": "chưa",
+     "start": 109.3,
+     "end": 109.626
+    },
+    {
+     "text": "từng",
+     "start": 109.626,
+     "end": 109.952
+    },
+    {
+     "text": "nhiều",
+     "start": 109.952,
+     "end": 110.359
+    },
+    {
+     "text": "như",
+     "start": 110.359,
+     "end": 110.603
+    },
+    {
+     "text": "vậy.",
+     "start": 110.603,
+     "end": 110.848
+    },
+    {
+     "text": "Chỉ",
+     "start": 110.848,
+     "end": 111.092
+    },
+    {
+     "text": "riêng",
+     "start": 111.092,
+     "end": 111.5
+    },
+    {
+     "text": "năm",
+     "start": 111.5,
+     "end": 111.744
+    },
+    {
+     "text": "2025,",
+     "start": 111.744,
+     "end": 111.825
+    },
+    {
+     "text": "đầu",
+     "start": 111.825,
+     "end": 112.07
+    },
+    {
+     "text": "tư",
+     "start": 112.07,
+     "end": 112.233
+    },
+    {
+     "text": "tư",
+     "start": 112.233,
+     "end": 112.396
+    },
+    {
+     "text": "nhân",
+     "start": 112.396,
+     "end": 112.721
+    },
+    {
+     "text": "vào",
+     "start": 112.721,
+     "end": 112.966
+    },
+    {
+     "text": "AI",
+     "start": 112.966,
+     "end": 113.129
+    },
+    {
+     "text": "tại",
+     "start": 113.129,
+     "end": 113.373
+    },
+    {
+     "text": "Mỹ",
+     "start": 113.373,
+     "end": 113.536
+    },
+    {
+     "text": "đạt",
+     "start": 113.536,
+     "end": 113.78
+    },
+    {
+     "text": "hai",
+     "start": 113.78,
+     "end": 114.025
+    },
+    {
+     "text": "trăm",
+     "start": 114.025,
+     "end": 114.351
+    },
+    {
+     "text": "tám",
+     "start": 114.351,
+     "end": 114.595
+    },
+    {
+     "text": "mươi",
+     "start": 114.595,
+     "end": 114.921
+    },
+    {
+     "text": "lăm",
+     "start": 114.921,
+     "end": 115.165
+    },
+    {
+     "text": "phẩy",
+     "start": 115.165,
+     "end": 115.491
+    },
+    {
+     "text": "chín",
+     "start": 115.491,
+     "end": 115.817
+    },
+    {
+     "text": "tỷ",
+     "start": 115.817,
+     "end": 115.98
+    },
+    {
+     "text": "đô",
+     "start": 115.98,
+     "end": 116.143
+    },
+    {
+     "text": "la,",
+     "start": 116.143,
+     "end": 116.306
+    },
+    {
+     "text": "gấp",
+     "start": 116.306,
+     "end": 116.55
+    },
+    {
+     "text": "hơn",
+     "start": 116.55,
+     "end": 116.794
+    },
+    {
+     "text": "hai",
+     "start": 116.794,
+     "end": 117.039
+    },
+    {
+     "text": "mươi",
+     "start": 117.039,
+     "end": 117.365
+    },
+    {
+     "text": "ba",
+     "start": 117.365,
+     "end": 117.528
+    },
+    {
+     "text": "lần",
+     "start": 117.528,
+     "end": 117.772
+    },
+    {
+     "text": "Trung",
+     "start": 117.772,
+     "end": 118.179
+    },
+    {
+     "text": "Quốc.",
+     "start": 118.179,
+     "end": 118.505
+    },
+    {
+     "text": "Gần",
+     "start": 118.505,
+     "end": 118.75
+    },
+    {
+     "text": "hai",
+     "start": 118.75,
+     "end": 118.994
+    },
+    {
+     "text": "nghìn",
+     "start": 118.994,
+     "end": 119.401
+    },
+    {
+     "text": "công",
+     "start": 119.401,
+     "end": 119.727
+    },
+    {
+     "text": "ty",
+     "start": 119.727,
+     "end": 119.89
+    },
+    {
+     "text": "AI",
+     "start": 119.89,
+     "end": 120.053
+    },
+    {
+     "text": "mới",
+     "start": 120.053,
+     "end": 120.297
+    },
+    {
+     "text": "được",
+     "start": 120.297,
+     "end": 120.623
+    },
+    {
+     "text": "cấp",
+     "start": 120.623,
+     "end": 120.867
+    },
+    {
+     "text": "vốn",
+     "start": 120.867,
+     "end": 121.112
+    },
+    {
+     "text": "tại",
+     "start": 121.112,
+     "end": 121.356
+    },
+    {
+     "text": "Mỹ,",
+     "start": 121.356,
+     "end": 121.519
+    },
+    {
+     "text": "nhiều",
+     "start": 121.519,
+     "end": 121.926
+    },
+    {
+     "text": "gấp",
+     "start": 121.926,
+     "end": 122.171
+    },
+    {
+     "text": "mười",
+     "start": 122.171,
+     "end": 122.497
+    },
+    {
+     "text": "lần",
+     "start": 122.497,
+     "end": 122.741
+    },
+    {
+     "text": "quốc",
+     "start": 122.741,
+     "end": 123.067
+    },
+    {
+     "text": "gia",
+     "start": 123.067,
+     "end": 123.311
+    },
+    {
+     "text": "đứng",
+     "start": 123.311,
+     "end": 123.637
+    },
+    {
+     "text": "kế",
+     "start": 123.637,
+     "end": 123.8
+    },
+    {
+     "text": "tiếp.",
+     "start": 123.8,
+     "end": 124.126
+    },
+    {
+     "text": "Một",
+     "start": 124.126,
+     "end": 124.37
+    },
+    {
+     "text": "nghiên",
+     "start": 124.37,
+     "end": 124.859
+    },
+    {
+     "text": "cứu",
+     "start": 124.859,
+     "end": 125.103
+    },
+    {
+     "text": "còn",
+     "start": 125.103,
+     "end": 125.348
+    },
+    {
+     "text": "ước",
+     "start": 125.348,
+     "end": 125.592
+    },
+    {
+     "text": "tính",
+     "start": 125.592,
+     "end": 125.918
+    },
+    {
+     "text": "các",
+     "start": 125.918,
+     "end": 126.162
+    },
+    {
+     "text": "công",
+     "start": 126.162,
+     "end": 126.488
+    },
+    {
+     "text": "cụ",
+     "start": 126.488,
+     "end": 126.651
+    },
+    {
+     "text": "AI",
+     "start": 126.651,
+     "end": 126.814
+    },
+    {
+     "text": "tạo",
+     "start": 126.814,
+     "end": 127.059
+    },
+    {
+     "text": "sinh",
+     "start": 127.059,
+     "end": 127.384
+    },
+    {
+     "text": "mang",
+     "start": 127.384,
+     "end": 127.71
+    },
+    {
+     "text": "lại",
+     "start": 127.71,
+     "end": 127.955
+    },
+    {
+     "text": "một",
+     "start": 127.955,
+     "end": 128.199
+    },
+    {
+     "text": "trăm",
+     "start": 128.199,
+     "end": 128.525
+    },
+    {
+     "text": "bảy",
+     "start": 128.525,
+     "end": 128.769
+    },
+    {
+     "text": "mươi",
+     "start": 128.769,
+     "end": 129.095
+    },
+    {
+     "text": "hai",
+     "start": 129.095,
+     "end": 129.339
+    },
+    {
+     "text": "tỷ",
+     "start": 129.339,
+     "end": 129.502
+    },
+    {
+     "text": "đô",
+     "start": 129.502,
+     "end": 129.665
+    },
+    {
+     "text": "la",
+     "start": 129.665,
+     "end": 129.828
+    },
+    {
+     "text": "giá",
+     "start": 129.828,
+     "end": 130.073
+    },
+    {
+     "text": "trị",
+     "start": 130.073,
+     "end": 130.317
+    },
+    {
+     "text": "cho",
+     "start": 130.317,
+     "end": 130.561
+    },
+    {
+     "text": "người",
+     "start": 130.561,
+     "end": 130.969
+    },
+    {
+     "text": "tiêu",
+     "start": 130.969,
+     "end": 131.294
+    },
+    {
+     "text": "dùng",
+     "start": 131.294,
+     "end": 131.62
+    },
+    {
+     "text": "Mỹ",
+     "start": 131.62,
+     "end": 131.783
+    },
+    {
+     "text": "mỗi",
+     "start": 131.783,
+     "end": 132.028
+    },
+    {
+     "text": "năm.",
+     "start": 132.028,
+     "end": 132.272
+    }
+   ],
+   "start": 108.284,
+   "end": 132.452,
+   "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
+  },
+  {
+   "id": "B6",
+   "scene": "limits",
+   "text": "Nhưng AI vẫn có giới hạn. Những mô hình hàng đầu năm 2026 đọc đúng đồng hồ kim chỉ khoảng năm mươi phẩy một phần trăm. Một nửa. AI đã viết được gần như toàn bộ mã nguồn, nhưng vẫn đang học cách xem giờ.",
+   "words": [
+    {
+     "text": "Nhưng",
+     "start": 133.172,
+     "end": 133.625
+    },
+    {
+     "text": "AI",
+     "start": 133.625,
+     "end": 133.806
+    },
+    {
+     "text": "vẫn",
+     "start": 133.806,
+     "end": 134.078
+    },
+    {
+     "text": "có",
+     "start": 134.078,
+     "end": 134.26
+    },
+    {
+     "text": "giới",
+     "start": 134.26,
+     "end": 134.622
+    },
+    {
+     "text": "hạn.",
+     "start": 134.622,
+     "end": 134.894
+    },
+    {
+     "text": "Những",
+     "start": 134.894,
+     "end": 135.347
+    },
+    {
+     "text": "mô",
+     "start": 135.347,
+     "end": 135.529
+    },
+    {
+     "text": "hình",
+     "start": 135.529,
+     "end": 135.891
+    },
+    {
+     "text": "hàng",
+     "start": 135.891,
+     "end": 136.254
+    },
+    {
+     "text": "đầu",
+     "start": 136.254,
+     "end": 136.526
+    },
+    {
+     "text": "năm",
+     "start": 136.526,
+     "end": 136.798
+    },
+    {
+     "text": "2026",
+     "start": 136.798,
+     "end": 136.888
+    },
+    {
+     "text": "đọc",
+     "start": 136.888,
+     "end": 137.16
+    },
+    {
+     "text": "đúng",
+     "start": 137.16,
+     "end": 137.523
+    },
+    {
+     "text": "đồng",
+     "start": 137.523,
+     "end": 137.885
+    },
+    {
+     "text": "hồ",
+     "start": 137.885,
+     "end": 138.067
+    },
+    {
+     "text": "kim",
+     "start": 138.067,
+     "end": 138.338
+    },
+    {
+     "text": "chỉ",
+     "start": 138.338,
+     "end": 138.61
+    },
+    {
+     "text": "khoảng",
+     "start": 138.61,
+     "end": 139.154
+    },
+    {
+     "text": "năm",
+     "start": 139.154,
+     "end": 139.426
+    },
+    {
+     "text": "mươi",
+     "start": 139.426,
+     "end": 139.789
+    },
+    {
+     "text": "phẩy",
+     "start": 139.789,
+     "end": 140.151
+    },
+    {
+     "text": "một",
+     "start": 140.151,
+     "end": 140.423
+    },
+    {
+     "text": "phần",
+     "start": 140.423,
+     "end": 140.786
+    },
+    {
+     "text": "trăm.",
+     "start": 140.786,
+     "end": 141.148
+    },
+    {
+     "text": "Một",
+     "start": 141.148,
+     "end": 141.42
+    },
+    {
+     "text": "nửa.",
+     "start": 141.42,
+     "end": 141.692
+    },
+    {
+     "text": "AI",
+     "start": 141.692,
+     "end": 141.873
+    },
+    {
+     "text": "đã",
+     "start": 141.873,
+     "end": 142.055
+    },
+    {
+     "text": "viết",
+     "start": 142.055,
+     "end": 142.417
+    },
+    {
+     "text": "được",
+     "start": 142.417,
+     "end": 142.78
+    },
+    {
+     "text": "gần",
+     "start": 142.78,
+     "end": 143.052
+    },
+    {
+     "text": "như",
+     "start": 143.052,
+     "end": 143.324
+    },
+    {
+     "text": "toàn",
+     "start": 143.324,
+     "end": 143.686
+    },
+    {
+     "text": "bộ",
+     "start": 143.686,
+     "end": 143.868
+    },
+    {
+     "text": "mã",
+     "start": 143.868,
+     "end": 144.049
+    },
+    {
+     "text": "nguồn,",
+     "start": 144.049,
+     "end": 144.502
+    },
+    {
+     "text": "nhưng",
+     "start": 144.502,
+     "end": 144.955
+    },
+    {
+     "text": "vẫn",
+     "start": 144.955,
+     "end": 145.227
+    },
+    {
+     "text": "đang",
+     "start": 145.227,
+     "end": 145.59
+    },
+    {
+     "text": "học",
+     "start": 145.59,
+     "end": 145.862
+    },
+    {
+     "text": "cách",
+     "start": 145.862,
+     "end": 146.224
+    },
+    {
+     "text": "xem",
+     "start": 146.224,
+     "end": 146.496
+    },
+    {
+     "text": "giờ.",
+     "start": 146.496,
+     "end": 146.768
+    }
+   ],
+   "start": 133.052,
+   "end": 146.948,
+   "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
+  },
+  {
+   "id": "B7",
+   "scene": "waymo",
+   "text": "Và AI không chỉ nằm trong màn hình. Tại Mỹ, Waymo đang vận hành hơn bảy nghìn xe robot, phục vụ hơn chín trăm hai mươi lăm nghìn chuyến mỗi tuần, hơn bảy triệu dặm không người lái mỗi tuần. Riêng năm 2026, gần sáu mươi phần trăm tổng số dặm trong lịch sử công ty được thực hiện.",
+   "words": [
+    {
+     "text": "Và",
+     "start": 147.568,
+     "end": 147.719
+    },
+    {
+     "text": "AI",
+     "start": 147.719,
+     "end": 147.869
+    },
+    {
+     "text": "không",
+     "start": 147.869,
+     "end": 148.245
+    },
+    {
+     "text": "chỉ",
+     "start": 148.245,
+     "end": 148.471
+    },
+    {
+     "text": "nằm",
+     "start": 148.471,
+     "end": 148.697
+    },
+    {
+     "text": "trong",
+     "start": 148.697,
+     "end": 149.073
+    },
+    {
+     "text": "màn",
+     "start": 149.073,
+     "end": 149.299
+    },
+    {
+     "text": "hình.",
+     "start": 149.299,
+     "end": 149.6
+    },
+    {
+     "text": "Tại",
+     "start": 149.6,
+     "end": 149.826
+    },
+    {
+     "text": "Mỹ,",
+     "start": 149.826,
+     "end": 149.976
+    },
+    {
+     "text": "Waymo",
+     "start": 149.976,
+     "end": 150.353
+    },
+    {
+     "text": "đang",
+     "start": 150.353,
+     "end": 150.654
+    },
+    {
+     "text": "vận",
+     "start": 150.654,
+     "end": 150.879
+    },
+    {
+     "text": "hành",
+     "start": 150.879,
+     "end": 151.18
+    },
+    {
+     "text": "hơn",
+     "start": 151.18,
+     "end": 151.406
+    },
+    {
+     "text": "bảy",
+     "start": 151.406,
+     "end": 151.632
+    },
+    {
+     "text": "nghìn",
+     "start": 151.632,
+     "end": 152.008
+    },
+    {
+     "text": "xe",
+     "start": 152.008,
+     "end": 152.159
+    },
+    {
+     "text": "robot,",
+     "start": 152.159,
+     "end": 152.535
+    },
+    {
+     "text": "phục",
+     "start": 152.535,
+     "end": 152.836
+    },
+    {
+     "text": "vụ",
+     "start": 152.836,
+     "end": 152.987
+    },
+    {
+     "text": "hơn",
+     "start": 152.987,
+     "end": 153.212
+    },
+    {
+     "text": "chín",
+     "start": 153.212,
+     "end": 153.513
+    },
+    {
+     "text": "trăm",
+     "start": 153.513,
+     "end": 153.814
+    },
+    {
+     "text": "hai",
+     "start": 153.814,
+     "end": 154.04
+    },
+    {
+     "text": "mươi",
+     "start": 154.04,
+     "end": 154.341
+    },
+    {
+     "text": "lăm",
+     "start": 154.341,
+     "end": 154.567
+    },
+    {
+     "text": "nghìn",
+     "start": 154.567,
+     "end": 154.943
+    },
+    {
+     "text": "chuyến",
+     "start": 154.943,
+     "end": 155.395
+    },
+    {
+     "text": "mỗi",
+     "start": 155.395,
+     "end": 155.621
+    },
+    {
+     "text": "tuần,",
+     "start": 155.621,
+     "end": 155.922
+    },
+    {
+     "text": "hơn",
+     "start": 155.922,
+     "end": 156.147
+    },
+    {
+     "text": "bảy",
+     "start": 156.147,
+     "end": 156.373
+    },
+    {
+     "text": "triệu",
+     "start": 156.373,
+     "end": 156.749
+    },
+    {
+     "text": "dặm",
+     "start": 156.749,
+     "end": 156.975
+    },
+    {
+     "text": "không",
+     "start": 156.975,
+     "end": 157.351
+    },
+    {
+     "text": "người",
+     "start": 157.351,
+     "end": 157.728
+    },
+    {
+     "text": "lái",
+     "start": 157.728,
+     "end": 157.953
+    },
+    {
+     "text": "mỗi",
+     "start": 157.953,
+     "end": 158.179
+    },
+    {
+     "text": "tuần.",
+     "start": 158.179,
+     "end": 158.48
+    },
+    {
+     "text": "Riêng",
+     "start": 158.48,
+     "end": 158.857
+    },
+    {
+     "text": "năm",
+     "start": 158.857,
+     "end": 159.082
+    },
+    {
+     "text": "2026,",
+     "start": 159.082,
+     "end": 159.158
+    },
+    {
+     "text": "gần",
+     "start": 159.158,
+     "end": 159.383
+    },
+    {
+     "text": "sáu",
+     "start": 159.383,
+     "end": 159.609
+    },
+    {
+     "text": "mươi",
+     "start": 159.609,
+     "end": 159.91
+    },
+    {
+     "text": "phần",
+     "start": 159.91,
+     "end": 160.211
+    },
+    {
+     "text": "trăm",
+     "start": 160.211,
+     "end": 160.512
+    },
+    {
+     "text": "tổng",
+     "start": 160.512,
+     "end": 160.813
+    },
+    {
+     "text": "số",
+     "start": 160.813,
+     "end": 160.964
+    },
+    {
+     "text": "dặm",
+     "start": 160.964,
+     "end": 161.19
+    },
+    {
+     "text": "trong",
+     "start": 161.19,
+     "end": 161.566
+    },
+    {
+     "text": "lịch",
+     "start": 161.566,
+     "end": 161.867
+    },
+    {
+     "text": "sử",
+     "start": 161.867,
+     "end": 162.017
+    },
+    {
+     "text": "công",
+     "start": 162.017,
+     "end": 162.318
+    },
+    {
+     "text": "ty",
+     "start": 162.318,
+     "end": 162.469
+    },
+    {
+     "text": "được",
+     "start": 162.469,
+     "end": 162.77
+    },
+    {
+     "text": "thực",
+     "start": 162.77,
+     "end": 163.071
+    },
+    {
+     "text": "hiện.",
+     "start": 163.071,
+     "end": 163.372
+    }
+   ],
+   "start": 147.448,
+   "end": 163.552,
+   "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
+  },
+  {
+   "id": "B8",
+   "scene": "humanoid",
+   "text": "Người máy hình người cũng đã bước vào nhà máy. Figure 02 tham gia sản xuất hơn ba mươi nghìn xe tại BMW. Unitree giao hơn năm nghìn năm trăm robot trong một năm. Ở Bắc Kinh, robot đã giành ba vị trí đầu trong một cuộc bán marathon. Bạn có chạy nổi hai mươi mốt cây số không?",
+   "words": [
+    {
+     "text": "Người",
+     "start": 164.172,
+     "end": 164.53
+    },
+    {
+     "text": "máy",
+     "start": 164.53,
+     "end": 164.745
+    },
+    {
+     "text": "hình",
+     "start": 164.745,
+     "end": 165.031
+    },
+    {
+     "text": "người",
+     "start": 165.031,
+     "end": 165.389
+    },
+    {
+     "text": "cũng",
+     "start": 165.389,
+     "end": 165.676
+    },
+    {
+     "text": "đã",
+     "start": 165.676,
+     "end": 165.819
+    },
+    {
+     "text": "bước",
+     "start": 165.819,
+     "end": 166.105
+    },
+    {
+     "text": "vào",
+     "start": 166.105,
+     "end": 166.32
+    },
+    {
+     "text": "nhà",
+     "start": 166.32,
+     "end": 166.535
+    },
+    {
+     "text": "máy.",
+     "start": 166.535,
+     "end": 166.75
+    },
+    {
+     "text": "Figure",
+     "start": 166.75,
+     "end": 167.179
+    },
+    {
+     "text": "02",
+     "start": 167.179,
+     "end": 167.251
+    },
+    {
+     "text": "tham",
+     "start": 167.251,
+     "end": 167.537
+    },
+    {
+     "text": "gia",
+     "start": 167.537,
+     "end": 167.752
+    },
+    {
+     "text": "sản",
+     "start": 167.752,
+     "end": 167.967
+    },
+    {
+     "text": "xuất",
+     "start": 167.967,
+     "end": 168.253
+    },
+    {
+     "text": "hơn",
+     "start": 168.253,
+     "end": 168.468
+    },
+    {
+     "text": "ba",
+     "start": 168.468,
+     "end": 168.611
+    },
+    {
+     "text": "mươi",
+     "start": 168.611,
+     "end": 168.897
+    },
+    {
+     "text": "nghìn",
+     "start": 168.897,
+     "end": 169.255
+    },
+    {
+     "text": "xe",
+     "start": 169.255,
+     "end": 169.399
+    },
+    {
+     "text": "tại",
+     "start": 169.399,
+     "end": 169.613
+    },
+    {
+     "text": "BMW.",
+     "start": 169.613,
+     "end": 169.828
+    },
+    {
+     "text": "Unitree",
+     "start": 169.828,
+     "end": 170.329
+    },
+    {
+     "text": "giao",
+     "start": 170.329,
+     "end": 170.616
+    },
+    {
+     "text": "hơn",
+     "start": 170.616,
+     "end": 170.831
+    },
+    {
+     "text": "năm",
+     "start": 170.831,
+     "end": 171.045
+    },
+    {
+     "text": "nghìn",
+     "start": 171.045,
+     "end": 171.403
+    },
+    {
+     "text": "năm",
+     "start": 171.403,
+     "end": 171.618
+    },
+    {
+     "text": "trăm",
+     "start": 171.618,
+     "end": 171.905
+    },
+    {
+     "text": "robot",
+     "start": 171.905,
+     "end": 172.263
+    },
+    {
+     "text": "trong",
+     "start": 172.263,
+     "end": 172.621
+    },
+    {
+     "text": "một",
+     "start": 172.621,
+     "end": 172.835
+    },
+    {
+     "text": "năm.",
+     "start": 172.835,
+     "end": 173.05
+    },
+    {
+     "text": "Ở",
+     "start": 173.05,
+     "end": 173.122
+    },
+    {
+     "text": "Bắc",
+     "start": 173.122,
+     "end": 173.337
+    },
+    {
+     "text": "Kinh,",
+     "start": 173.337,
+     "end": 173.623
+    },
+    {
+     "text": "robot",
+     "start": 173.623,
+     "end": 173.981
+    },
+    {
+     "text": "đã",
+     "start": 173.981,
+     "end": 174.124
+    },
+    {
+     "text": "giành",
+     "start": 174.124,
+     "end": 174.482
+    },
+    {
+     "text": "ba",
+     "start": 174.482,
+     "end": 174.625
+    },
+    {
+     "text": "vị",
+     "start": 174.625,
+     "end": 174.769
+    },
+    {
+     "text": "trí",
+     "start": 174.769,
+     "end": 174.983
+    },
+    {
+     "text": "đầu",
+     "start": 174.983,
+     "end": 175.198
+    },
+    {
+     "text": "trong",
+     "start": 175.198,
+     "end": 175.556
+    },
+    {
+     "text": "một",
+     "start": 175.556,
+     "end": 175.771
+    },
+    {
+     "text": "cuộc",
+     "start": 175.771,
+     "end": 176.057
+    },
+    {
+     "text": "bán",
+     "start": 176.057,
+     "end": 176.272
+    },
+    {
+     "text": "marathon.",
+     "start": 176.272,
+     "end": 176.845
+    },
+    {
+     "text": "Bạn",
+     "start": 176.845,
+     "end": 177.06
+    },
+    {
+     "text": "có",
+     "start": 177.06,
+     "end": 177.203
+    },
+    {
+     "text": "chạy",
+     "start": 177.203,
+     "end": 177.489
+    },
+    {
+     "text": "nổi",
+     "start": 177.489,
+     "end": 177.704
+    },
+    {
+     "text": "hai",
+     "start": 177.704,
+     "end": 177.919
+    },
+    {
+     "text": "mươi",
+     "start": 177.919,
+     "end": 178.205
+    },
+    {
+     "text": "mốt",
+     "start": 178.205,
+     "end": 178.42
+    },
+    {
+     "text": "cây",
+     "start": 178.42,
+     "end": 178.635
+    },
+    {
+     "text": "số",
+     "start": 178.635,
+     "end": 178.778
+    },
+    {
+     "text": "không?",
+     "start": 178.778,
+     "end": 179.136
+    }
+   ],
+   "start": 164.052,
+   "end": 179.316,
+   "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
+  },
+  {
+   "id": "B9",
+   "scene": "energy",
+   "text": "Nhưng tất cả sự thông minh đó đều cần điện. Các trung tâm dữ liệu đang tiêu thụ khoảng bốn trăm mười lăm terawatt giờ mỗi năm, gần một phẩy năm phần trăm điện của toàn cầu. Dự báo đến năm 2030, con số này sẽ vượt chín trăm terawatt giờ, hơn gấp đôi.",
+   "words": [
+    {
+     "text": "Nhưng",
+     "start": 180.036,
+     "end": 180.43
+    },
+    {
+     "text": "tất",
+     "start": 180.43,
+     "end": 180.667
+    },
+    {
+     "text": "cả",
+     "start": 180.667,
+     "end": 180.825
+    },
+    {
+     "text": "sự",
+     "start": 180.825,
+     "end": 180.982
+    },
+    {
+     "text": "thông",
+     "start": 180.982,
+     "end": 181.377
+    },
+    {
+     "text": "minh",
+     "start": 181.377,
+     "end": 181.692
+    },
+    {
+     "text": "đó",
+     "start": 181.692,
+     "end": 181.85
+    },
+    {
+     "text": "đều",
+     "start": 181.85,
+     "end": 182.087
+    },
+    {
+     "text": "cần",
+     "start": 182.087,
+     "end": 182.323
+    },
+    {
+     "text": "điện.",
+     "start": 182.323,
+     "end": 182.639
+    },
+    {
+     "text": "Các",
+     "start": 182.639,
+     "end": 182.875
+    },
+    {
+     "text": "trung",
+     "start": 182.875,
+     "end": 183.27
+    },
+    {
+     "text": "tâm",
+     "start": 183.27,
+     "end": 183.506
+    },
+    {
+     "text": "dữ",
+     "start": 183.506,
+     "end": 183.664
+    },
+    {
+     "text": "liệu",
+     "start": 183.664,
+     "end": 183.979
+    },
+    {
+     "text": "đang",
+     "start": 183.979,
+     "end": 184.295
+    },
+    {
+     "text": "tiêu",
+     "start": 184.295,
+     "end": 184.61
+    },
+    {
+     "text": "thụ",
+     "start": 184.61,
+     "end": 184.847
+    },
+    {
+     "text": "khoảng",
+     "start": 184.847,
+     "end": 185.32
+    },
+    {
+     "text": "bốn",
+     "start": 185.32,
+     "end": 185.557
+    },
+    {
+     "text": "trăm",
+     "start": 185.557,
+     "end": 185.872
+    },
+    {
+     "text": "mười",
+     "start": 185.872,
+     "end": 186.188
+    },
+    {
+     "text": "lăm",
+     "start": 186.188,
+     "end": 186.424
+    },
+    {
+     "text": "terawatt",
+     "start": 186.424,
+     "end": 187.055
+    },
+    {
+     "text": "giờ",
+     "start": 187.055,
+     "end": 187.292
+    },
+    {
+     "text": "mỗi",
+     "start": 187.292,
+     "end": 187.528
+    },
+    {
+     "text": "năm,",
+     "start": 187.528,
+     "end": 187.765
+    },
+    {
+     "text": "gần",
+     "start": 187.765,
+     "end": 188.001
+    },
+    {
+     "text": "một",
+     "start": 188.001,
+     "end": 188.238
+    },
+    {
+     "text": "phẩy",
+     "start": 188.238,
+     "end": 188.554
+    },
+    {
+     "text": "năm",
+     "start": 188.554,
+     "end": 188.79
+    },
+    {
+     "text": "phần",
+     "start": 188.79,
+     "end": 189.106
+    },
+    {
+     "text": "trăm",
+     "start": 189.106,
+     "end": 189.421
+    },
+    {
+     "text": "điện",
+     "start": 189.421,
+     "end": 189.737
+    },
+    {
+     "text": "của",
+     "start": 189.737,
+     "end": 189.973
+    },
+    {
+     "text": "toàn",
+     "start": 189.973,
+     "end": 190.289
+    },
+    {
+     "text": "cầu.",
+     "start": 190.289,
+     "end": 190.525
+    },
+    {
+     "text": "Dự",
+     "start": 190.525,
+     "end": 190.683
+    },
+    {
+     "text": "báo",
+     "start": 190.683,
+     "end": 190.92
+    },
+    {
+     "text": "đến",
+     "start": 190.92,
+     "end": 191.156
+    },
+    {
+     "text": "năm",
+     "start": 191.156,
+     "end": 191.393
+    },
+    {
+     "text": "2030,",
+     "start": 191.393,
+     "end": 191.472
+    },
+    {
+     "text": "con",
+     "start": 191.472,
+     "end": 191.708
+    },
+    {
+     "text": "số",
+     "start": 191.708,
+     "end": 191.866
+    },
+    {
+     "text": "này",
+     "start": 191.866,
+     "end": 192.103
+    },
+    {
+     "text": "sẽ",
+     "start": 192.103,
+     "end": 192.26
+    },
+    {
+     "text": "vượt",
+     "start": 192.26,
+     "end": 192.576
+    },
+    {
+     "text": "chín",
+     "start": 192.576,
+     "end": 192.891
+    },
+    {
+     "text": "trăm",
+     "start": 192.891,
+     "end": 193.207
+    },
+    {
+     "text": "terawatt",
+     "start": 193.207,
+     "end": 193.838
+    },
+    {
+     "text": "giờ,",
+     "start": 193.838,
+     "end": 194.074
+    },
+    {
+     "text": "hơn",
+     "start": 194.074,
+     "end": 194.311
+    },
+    {
+     "text": "gấp",
+     "start": 194.311,
+     "end": 194.547
+    },
+    {
+     "text": "đôi.",
+     "start": 194.547,
+     "end": 194.784
+    }
+   ],
+   "start": 179.916,
+   "end": 194.964,
+   "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
+  },
+  {
+   "id": "B10",
+   "scene": "jobs",
+   "text": "Vậy còn việc làm? Diễn đàn Kinh tế Thế giới dự báo đến năm 2030, một trăm bảy mươi triệu việc làm mới sẽ được tạo ra, chín mươi hai triệu việc làm cũ sẽ biến mất, và gần bốn mươi phần trăm kỹ năng sẽ thay đổi. Bảy mươi ba phần trăm chuyên gia tin rằng AI sẽ tác động tích cực. Nhưng chỉ hai mươi ba phần trăm công chúng đồng ý. Khoảng cách giữa hy vọng và nỗi lo là năm mươi điểm.",
+   "words": [
+    {
+     "text": "Vậy",
+     "start": 195.684,
+     "end": 195.917
+    },
+    {
+     "text": "còn",
+     "start": 195.917,
+     "end": 196.15
+    },
+    {
+     "text": "việc",
+     "start": 196.15,
+     "end": 196.461
+    },
+    {
+     "text": "làm?",
+     "start": 196.461,
+     "end": 196.694
+    },
+    {
+     "text": "Diễn",
+     "start": 196.694,
+     "end": 197.005
+    },
+    {
+     "text": "đàn",
+     "start": 197.005,
+     "end": 197.238
+    },
+    {
+     "text": "Kinh",
+     "start": 197.238,
+     "end": 197.549
+    },
+    {
+     "text": "tế",
+     "start": 197.549,
+     "end": 197.704
+    },
+    {
+     "text": "Thế",
+     "start": 197.704,
+     "end": 197.937
+    },
+    {
+     "text": "giới",
+     "start": 197.937,
+     "end": 198.248
+    },
+    {
+     "text": "dự",
+     "start": 198.248,
+     "end": 198.404
+    },
+    {
+     "text": "báo",
+     "start": 198.404,
+     "end": 198.637
+    },
+    {
+     "text": "đến",
+     "start": 198.637,
+     "end": 198.87
+    },
+    {
+     "text": "năm",
+     "start": 198.87,
+     "end": 199.103
+    },
+    {
+     "text": "2030,",
+     "start": 199.103,
+     "end": 199.181
+    },
+    {
+     "text": "một",
+     "start": 199.181,
+     "end": 199.414
+    },
+    {
+     "text": "trăm",
+     "start": 199.414,
+     "end": 199.725
+    },
+    {
+     "text": "bảy",
+     "start": 199.725,
+     "end": 199.958
+    },
+    {
+     "text": "mươi",
+     "start": 199.958,
+     "end": 200.269
+    },
+    {
+     "text": "triệu",
+     "start": 200.269,
+     "end": 200.657
+    },
+    {
+     "text": "việc",
+     "start": 200.657,
+     "end": 200.968
+    },
+    {
+     "text": "làm",
+     "start": 200.968,
+     "end": 201.201
+    },
+    {
+     "text": "mới",
+     "start": 201.201,
+     "end": 201.434
+    },
+    {
+     "text": "sẽ",
+     "start": 201.434,
+     "end": 201.59
+    },
+    {
+     "text": "được",
+     "start": 201.59,
+     "end": 201.9
+    },
+    {
+     "text": "tạo",
+     "start": 201.9,
+     "end": 202.133
+    },
+    {
+     "text": "ra,",
+     "start": 202.133,
+     "end": 202.289
+    },
+    {
+     "text": "chín",
+     "start": 202.289,
+     "end": 202.6
+    },
+    {
+     "text": "mươi",
+     "start": 202.6,
+     "end": 202.91
+    },
+    {
+     "text": "hai",
+     "start": 202.91,
+     "end": 203.144
+    },
+    {
+     "text": "triệu",
+     "start": 203.144,
+     "end": 203.532
+    },
+    {
+     "text": "việc",
+     "start": 203.532,
+     "end": 203.843
+    },
+    {
+     "text": "làm",
+     "start": 203.843,
+     "end": 204.076
+    },
+    {
+     "text": "cũ",
+     "start": 204.076,
+     "end": 204.231
+    },
+    {
+     "text": "sẽ",
+     "start": 204.231,
+     "end": 204.387
+    },
+    {
+     "text": "biến",
+     "start": 204.387,
+     "end": 204.698
+    },
+    {
+     "text": "mất,",
+     "start": 204.698,
+     "end": 204.931
+    },
+    {
+     "text": "và",
+     "start": 204.931,
+     "end": 205.086
+    },
+    {
+     "text": "gần",
+     "start": 205.086,
+     "end": 205.319
+    },
+    {
+     "text": "bốn",
+     "start": 205.319,
+     "end": 205.552
+    },
+    {
+     "text": "mươi",
+     "start": 205.552,
+     "end": 205.863
+    },
+    {
+     "text": "phần",
+     "start": 205.863,
+     "end": 206.174
+    },
+    {
+     "text": "trăm",
+     "start": 206.174,
+     "end": 206.485
+    },
+    {
+     "text": "kỹ",
+     "start": 206.485,
+     "end": 206.64
+    },
+    {
+     "text": "năng",
+     "start": 206.64,
+     "end": 206.951
+    },
+    {
+     "text": "sẽ",
+     "start": 206.951,
+     "end": 207.107
+    },
+    {
+     "text": "thay",
+     "start": 207.107,
+     "end": 207.417
+    },
+    {
+     "text": "đổi.",
+     "start": 207.417,
+     "end": 207.65
+    },
+    {
+     "text": "Bảy",
+     "start": 207.65,
+     "end": 207.884
+    },
+    {
+     "text": "mươi",
+     "start": 207.884,
+     "end": 208.194
+    },
+    {
+     "text": "ba",
+     "start": 208.194,
+     "end": 208.35
+    },
+    {
+     "text": "phần",
+     "start": 208.35,
+     "end": 208.661
+    },
+    {
+     "text": "trăm",
+     "start": 208.661,
+     "end": 208.971
+    },
+    {
+     "text": "chuyên",
+     "start": 208.971,
+     "end": 209.438
+    },
+    {
+     "text": "gia",
+     "start": 209.438,
+     "end": 209.671
+    },
+    {
+     "text": "tin",
+     "start": 209.671,
+     "end": 209.904
+    },
+    {
+     "text": "rằng",
+     "start": 209.904,
+     "end": 210.215
+    },
+    {
+     "text": "AI",
+     "start": 210.215,
+     "end": 210.37
+    },
+    {
+     "text": "sẽ",
+     "start": 210.37,
+     "end": 210.526
+    },
+    {
+     "text": "tác",
+     "start": 210.526,
+     "end": 210.759
+    },
+    {
+     "text": "động",
+     "start": 210.759,
+     "end": 211.069
+    },
+    {
+     "text": "tích",
+     "start": 211.069,
+     "end": 211.38
+    },
+    {
+     "text": "cực.",
+     "start": 211.38,
+     "end": 211.613
+    },
+    {
+     "text": "Nhưng",
+     "start": 211.613,
+     "end": 212.002
+    },
+    {
+     "text": "chỉ",
+     "start": 212.002,
+     "end": 212.235
+    },
+    {
+     "text": "hai",
+     "start": 212.235,
+     "end": 212.468
+    },
+    {
+     "text": "mươi",
+     "start": 212.468,
+     "end": 212.779
+    },
+    {
+     "text": "ba",
+     "start": 212.779,
+     "end": 212.934
+    },
+    {
+     "text": "phần",
+     "start": 212.934,
+     "end": 213.245
+    },
+    {
+     "text": "trăm",
+     "start": 213.245,
+     "end": 213.556
+    },
+    {
+     "text": "công",
+     "start": 213.556,
+     "end": 213.867
+    },
+    {
+     "text": "chúng",
+     "start": 213.867,
+     "end": 214.255
+    },
+    {
+     "text": "đồng",
+     "start": 214.255,
+     "end": 214.566
+    },
+    {
+     "text": "ý.",
+     "start": 214.566,
+     "end": 214.644
+    },
+    {
+     "text": "Khoảng",
+     "start": 214.644,
+     "end": 215.11
+    },
+    {
+     "text": "cách",
+     "start": 215.11,
+     "end": 215.421
+    },
+    {
+     "text": "giữa",
+     "start": 215.421,
+     "end": 215.732
+    },
+    {
+     "text": "hy",
+     "start": 215.732,
+     "end": 215.887
+    },
+    {
+     "text": "vọng",
+     "start": 215.887,
+     "end": 216.198
+    },
+    {
+     "text": "và",
+     "start": 216.198,
+     "end": 216.353
+    },
+    {
+     "text": "nỗi",
+     "start": 216.353,
+     "end": 216.586
+    },
+    {
+     "text": "lo",
+     "start": 216.586,
+     "end": 216.742
+    },
+    {
+     "text": "là",
+     "start": 216.742,
+     "end": 216.897
+    },
+    {
+     "text": "năm",
+     "start": 216.897,
+     "end": 217.13
+    },
+    {
+     "text": "mươi",
+     "start": 217.13,
+     "end": 217.441
+    },
+    {
+     "text": "điểm.",
+     "start": 217.441,
+     "end": 217.752
+    }
+   ],
+   "start": 195.564,
+   "end": 217.932,
+   "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
+  },
+  {
+   "id": "B11",
+   "scene": "live",
+   "text": "Trong lúc video này đang trình chiếu, đã có hàng nghìn giờ video được tải lên YouTube, gần năm trăm chuyến xe robot chở khách trên đường, và hàng triệu câu hỏi được gửi tới các trợ lý AI. Bạn vừa sống qua vài giây của tương lai.",
+   "words": [
+    {
+     "text": "Trong",
+     "start": 218.652,
+     "end": 218.993
+    },
+    {
+     "text": "lúc",
+     "start": 218.993,
+     "end": 219.197
+    },
+    {
+     "text": "video",
+     "start": 219.197,
+     "end": 219.537
+    },
+    {
+     "text": "này",
+     "start": 219.537,
+     "end": 219.742
+    },
+    {
+     "text": "đang",
+     "start": 219.742,
+     "end": 220.014
+    },
+    {
+     "text": "trình",
+     "start": 220.014,
+     "end": 220.355
+    },
+    {
+     "text": "chiếu,",
+     "start": 220.355,
+     "end": 220.695
+    },
+    {
+     "text": "đã",
+     "start": 220.695,
+     "end": 220.832
+    },
+    {
+     "text": "có",
+     "start": 220.832,
+     "end": 220.968
+    },
+    {
+     "text": "hàng",
+     "start": 220.968,
+     "end": 221.24
+    },
+    {
+     "text": "nghìn",
+     "start": 221.24,
+     "end": 221.581
+    },
+    {
+     "text": "giờ",
+     "start": 221.581,
+     "end": 221.785
+    },
+    {
+     "text": "video",
+     "start": 221.785,
+     "end": 222.126
+    },
+    {
+     "text": "được",
+     "start": 222.126,
+     "end": 222.398
+    },
+    {
+     "text": "tải",
+     "start": 222.398,
+     "end": 222.603
+    },
+    {
+     "text": "lên",
+     "start": 222.603,
+     "end": 222.807
+    },
+    {
+     "text": "YouTube,",
+     "start": 222.807,
+     "end": 223.284
+    },
+    {
+     "text": "gần",
+     "start": 223.284,
+     "end": 223.488
+    },
+    {
+     "text": "năm",
+     "start": 223.488,
+     "end": 223.692
+    },
+    {
+     "text": "trăm",
+     "start": 223.692,
+     "end": 223.965
+    },
+    {
+     "text": "chuyến",
+     "start": 223.965,
+     "end": 224.374
+    },
+    {
+     "text": "xe",
+     "start": 224.374,
+     "end": 224.51
+    },
+    {
+     "text": "robot",
+     "start": 224.51,
+     "end": 224.85
+    },
+    {
+     "text": "chở",
+     "start": 224.85,
+     "end": 225.055
+    },
+    {
+     "text": "khách",
+     "start": 225.055,
+     "end": 225.395
+    },
+    {
+     "text": "trên",
+     "start": 225.395,
+     "end": 225.668
+    },
+    {
+     "text": "đường,",
+     "start": 225.668,
+     "end": 226.008
+    },
+    {
+     "text": "và",
+     "start": 226.008,
+     "end": 226.145
+    },
+    {
+     "text": "hàng",
+     "start": 226.145,
+     "end": 226.417
+    },
+    {
+     "text": "triệu",
+     "start": 226.417,
+     "end": 226.758
+    },
+    {
+     "text": "câu",
+     "start": 226.758,
+     "end": 226.962
+    },
+    {
+     "text": "hỏi",
+     "start": 226.962,
+     "end": 227.166
+    },
+    {
+     "text": "được",
+     "start": 227.166,
+     "end": 227.439
+    },
+    {
+     "text": "gửi",
+     "start": 227.439,
+     "end": 227.643
+    },
+    {
+     "text": "tới",
+     "start": 227.643,
+     "end": 227.847
+    },
+    {
+     "text": "các",
+     "start": 227.847,
+     "end": 228.052
+    },
+    {
+     "text": "trợ",
+     "start": 228.052,
+     "end": 228.256
+    },
+    {
+     "text": "lý",
+     "start": 228.256,
+     "end": 228.392
+    },
+    {
+     "text": "AI.",
+     "start": 228.392,
+     "end": 228.528
+    },
+    {
+     "text": "Bạn",
+     "start": 228.528,
+     "end": 228.733
+    },
+    {
+     "text": "vừa",
+     "start": 228.733,
+     "end": 228.937
+    },
+    {
+     "text": "sống",
+     "start": 228.937,
+     "end": 229.21
+    },
+    {
+     "text": "qua",
+     "start": 229.21,
+     "end": 229.414
+    },
+    {
+     "text": "vài",
+     "start": 229.414,
+     "end": 229.618
+    },
+    {
+     "text": "giây",
+     "start": 229.618,
+     "end": 229.891
+    },
+    {
+     "text": "của",
+     "start": 229.891,
+     "end": 230.095
+    },
+    {
+     "text": "tương",
+     "start": 230.095,
+     "end": 230.436
+    },
+    {
+     "text": "lai.",
+     "start": 230.436,
+     "end": 230.64
+    }
+   ],
+   "start": 218.532,
+   "end": 230.82,
+   "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
+  },
+  {
+   "id": "B12",
+   "scene": "meaning",
+   "text": "Vậy tất cả những điều này có ý nghĩa gì? Tốc độ thay đổi sẽ không chậm lại. Công việc của bạn hôm nay sẽ được viết lại. Nhưng bạn không bị bỏ lại phía sau, miễn là bạn tiếp tục học, tiếp tục thích nghi, và học cách làm việc cùng AI. Người dẫn đường của năm 2027 sẽ không phải là người biết nhiều nhất, mà là người học nhanh nhất.",
+   "words": [
+    {
+     "text": "Vậy",
+     "start": 231.54,
+     "end": 231.785
+    },
+    {
+     "text": "tất",
+     "start": 231.785,
+     "end": 232.03
+    },
+    {
+     "text": "cả",
+     "start": 232.03,
+     "end": 232.194
+    },
+    {
+     "text": "những",
+     "start": 232.194,
+     "end": 232.603
+    },
+    {
+     "text": "điều",
+     "start": 232.603,
+     "end": 232.93
+    },
+    {
+     "text": "này",
+     "start": 232.93,
+     "end": 233.175
+    },
+    {
+     "text": "có",
+     "start": 233.175,
+     "end": 233.338
+    },
+    {
+     "text": "ý",
+     "start": 233.338,
+     "end": 233.42
+    },
+    {
+     "text": "nghĩa",
+     "start": 233.42,
+     "end": 233.829
+    },
+    {
+     "text": "gì?",
+     "start": 233.829,
+     "end": 233.992
+    },
+    {
+     "text": "Tốc",
+     "start": 233.992,
+     "end": 234.238
+    },
+    {
+     "text": "độ",
+     "start": 234.238,
+     "end": 234.401
+    },
+    {
+     "text": "thay",
+     "start": 234.401,
+     "end": 234.728
+    },
+    {
+     "text": "đổi",
+     "start": 234.728,
+     "end": 234.973
+    },
+    {
+     "text": "sẽ",
+     "start": 234.973,
+     "end": 235.137
+    },
+    {
+     "text": "không",
+     "start": 235.137,
+     "end": 235.546
+    },
+    {
+     "text": "chậm",
+     "start": 235.546,
+     "end": 235.873
+    },
+    {
+     "text": "lại.",
+     "start": 235.873,
+     "end": 236.118
+    },
+    {
+     "text": "Công",
+     "start": 236.118,
+     "end": 236.445
+    },
+    {
+     "text": "việc",
+     "start": 236.445,
+     "end": 236.772
+    },
+    {
+     "text": "của",
+     "start": 236.772,
+     "end": 237.017
+    },
+    {
+     "text": "bạn",
+     "start": 237.017,
+     "end": 237.262
+    },
+    {
+     "text": "hôm",
+     "start": 237.262,
+     "end": 237.508
+    },
+    {
+     "text": "nay",
+     "start": 237.508,
+     "end": 237.753
+    },
+    {
+     "text": "sẽ",
+     "start": 237.753,
+     "end": 237.916
+    },
+    {
+     "text": "được",
+     "start": 237.916,
+     "end": 238.243
+    },
+    {
+     "text": "viết",
+     "start": 238.243,
+     "end": 238.57
+    },
+    {
+     "text": "lại.",
+     "start": 238.57,
+     "end": 238.815
+    },
+    {
+     "text": "Nhưng",
+     "start": 238.815,
+     "end": 239.224
+    },
+    {
+     "text": "bạn",
+     "start": 239.224,
+     "end": 239.469
+    },
+    {
+     "text": "không",
+     "start": 239.469,
+     "end": 239.878
+    },
+    {
+     "text": "bị",
+     "start": 239.878,
+     "end": 240.042
+    },
+    {
+     "text": "bỏ",
+     "start": 240.042,
+     "end": 240.205
+    },
+    {
+     "text": "lại",
+     "start": 240.205,
+     "end": 240.45
+    },
+    {
+     "text": "phía",
+     "start": 240.45,
+     "end": 240.777
+    },
+    {
+     "text": "sau,",
+     "start": 240.777,
+     "end": 241.023
+    },
+    {
+     "text": "miễn",
+     "start": 241.023,
+     "end": 241.35
+    },
+    {
+     "text": "là",
+     "start": 241.35,
+     "end": 241.513
+    },
+    {
+     "text": "bạn",
+     "start": 241.513,
+     "end": 241.758
+    },
+    {
+     "text": "tiếp",
+     "start": 241.758,
+     "end": 242.085
+    },
+    {
+     "text": "tục",
+     "start": 242.085,
+     "end": 242.331
+    },
+    {
+     "text": "học,",
+     "start": 242.331,
+     "end": 242.576
+    },
+    {
+     "text": "tiếp",
+     "start": 242.576,
+     "end": 242.903
+    },
+    {
+     "text": "tục",
+     "start": 242.903,
+     "end": 243.148
+    },
+    {
+     "text": "thích",
+     "start": 243.148,
+     "end": 243.557
+    },
+    {
+     "text": "nghi,",
+     "start": 243.557,
+     "end": 243.884
+    },
+    {
+     "text": "và",
+     "start": 243.884,
+     "end": 244.047
+    },
+    {
+     "text": "học",
+     "start": 244.047,
+     "end": 244.293
+    },
+    {
+     "text": "cách",
+     "start": 244.293,
+     "end": 244.62
+    },
+    {
+     "text": "làm",
+     "start": 244.62,
+     "end": 244.865
+    },
+    {
+     "text": "việc",
+     "start": 244.865,
+     "end": 245.192
+    },
+    {
+     "text": "cùng",
+     "start": 245.192,
+     "end": 245.519
+    },
+    {
+     "text": "AI.",
+     "start": 245.519,
+     "end": 245.682
+    },
+    {
+     "text": "Người",
+     "start": 245.682,
+     "end": 246.091
+    },
+    {
+     "text": "dẫn",
+     "start": 246.091,
+     "end": 246.336
+    },
+    {
+     "text": "đường",
+     "start": 246.336,
+     "end": 246.745
+    },
+    {
+     "text": "của",
+     "start": 246.745,
+     "end": 246.99
+    },
+    {
+     "text": "năm",
+     "start": 246.99,
+     "end": 247.235
+    },
+    {
+     "text": "2027",
+     "start": 247.235,
+     "end": 247.317
+    },
+    {
+     "text": "sẽ",
+     "start": 247.317,
+     "end": 247.481
+    },
+    {
+     "text": "không",
+     "start": 247.481,
+     "end": 247.889
+    },
+    {
+     "text": "phải",
+     "start": 247.889,
+     "end": 248.216
+    },
+    {
+     "text": "là",
+     "start": 248.216,
+     "end": 248.38
+    },
+    {
+     "text": "người",
+     "start": 248.38,
+     "end": 248.789
+    },
+    {
+     "text": "biết",
+     "start": 248.789,
+     "end": 249.116
+    },
+    {
+     "text": "nhiều",
+     "start": 249.116,
+     "end": 249.524
+    },
+    {
+     "text": "nhất,",
+     "start": 249.524,
+     "end": 249.851
+    },
+    {
+     "text": "mà",
+     "start": 249.851,
+     "end": 250.015
+    },
+    {
+     "text": "là",
+     "start": 250.015,
+     "end": 250.178
+    },
+    {
+     "text": "người",
+     "start": 250.178,
+     "end": 250.587
+    },
+    {
+     "text": "học",
+     "start": 250.587,
+     "end": 250.832
+    },
+    {
+     "text": "nhanh",
+     "start": 250.832,
+     "end": 251.241
+    },
+    {
+     "text": "nhất.",
+     "start": 251.241,
+     "end": 251.568
+    }
+   ],
+   "start": 231.42,
+   "end": 251.748,
+   "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
+  },
+  {
+   "id": "B13",
+   "scene": "question",
+   "text": "Năm 2026 sắp khép lại. Điều duy nhất có thể dự đoán được, là sự thay đổi. Vậy câu hỏi không còn là AI sẽ làm gì. Mà là: chúng ta sẽ làm gì cùng nhau, trong năm mới này?",
+   "words": [
+    {
+     "text": "Năm",
+     "start": 252.468,
+     "end": 252.758
+    },
+    {
+     "text": "2026",
+     "start": 252.758,
+     "end": 252.854
+    },
+    {
+     "text": "sắp",
+     "start": 252.854,
+     "end": 253.144
+    },
+    {
+     "text": "khép",
+     "start": 253.144,
+     "end": 253.53
+    },
+    {
+     "text": "lại.",
+     "start": 253.53,
+     "end": 253.819
+    },
+    {
+     "text": "Điều",
+     "start": 253.819,
+     "end": 254.205
+    },
+    {
+     "text": "duy",
+     "start": 254.205,
+     "end": 254.495
+    },
+    {
+     "text": "nhất",
+     "start": 254.495,
+     "end": 254.881
+    },
+    {
+     "text": "có",
+     "start": 254.881,
+     "end": 255.074
+    },
+    {
+     "text": "thể",
+     "start": 255.074,
+     "end": 255.363
+    },
+    {
+     "text": "dự",
+     "start": 255.363,
+     "end": 255.556
+    },
+    {
+     "text": "đoán",
+     "start": 255.556,
+     "end": 255.942
+    },
+    {
+     "text": "được,",
+     "start": 255.942,
+     "end": 256.328
+    },
+    {
+     "text": "là",
+     "start": 256.328,
+     "end": 256.521
+    },
+    {
+     "text": "sự",
+     "start": 256.521,
+     "end": 256.714
+    },
+    {
+     "text": "thay",
+     "start": 256.714,
+     "end": 257.1
+    },
+    {
+     "text": "đổi.",
+     "start": 257.1,
+     "end": 257.39
+    },
+    {
+     "text": "Vậy",
+     "start": 257.39,
+     "end": 257.679
+    },
+    {
+     "text": "câu",
+     "start": 257.679,
+     "end": 257.969
+    },
+    {
+     "text": "hỏi",
+     "start": 257.969,
+     "end": 258.258
+    },
+    {
+     "text": "không",
+     "start": 258.258,
+     "end": 258.741
+    },
+    {
+     "text": "còn",
+     "start": 258.741,
+     "end": 259.03
+    },
+    {
+     "text": "là",
+     "start": 259.03,
+     "end": 259.223
+    },
+    {
+     "text": "AI",
+     "start": 259.223,
+     "end": 259.416
+    },
+    {
+     "text": "sẽ",
+     "start": 259.416,
+     "end": 259.609
+    },
+    {
+     "text": "làm",
+     "start": 259.609,
+     "end": 259.899
+    },
+    {
+     "text": "gì.",
+     "start": 259.899,
+     "end": 260.092
+    },
+    {
+     "text": "Mà",
+     "start": 260.092,
+     "end": 260.285
+    },
+    {
+     "text": "là:",
+     "start": 260.285,
+     "end": 260.478
+    },
+    {
+     "text": "chúng",
+     "start": 260.478,
+     "end": 260.96
+    },
+    {
+     "text": "ta",
+     "start": 260.96,
+     "end": 261.153
+    },
+    {
+     "text": "sẽ",
+     "start": 261.153,
+     "end": 261.346
+    },
+    {
+     "text": "làm",
+     "start": 261.346,
+     "end": 261.636
+    },
+    {
+     "text": "gì",
+     "start": 261.636,
+     "end": 261.829
+    },
+    {
+     "text": "cùng",
+     "start": 261.829,
+     "end": 262.215
+    },
+    {
+     "text": "nhau,",
+     "start": 262.215,
+     "end": 262.601
+    },
+    {
+     "text": "trong",
+     "start": 262.601,
+     "end": 263.083
+    },
+    {
+     "text": "năm",
+     "start": 263.083,
+     "end": 263.373
+    },
+    {
+     "text": "mới",
+     "start": 263.373,
+     "end": 263.662
+    },
+    {
+     "text": "này?",
+     "start": 263.662,
+     "end": 263.952
+    }
+   ],
+   "start": 252.348,
+   "end": 264.132,
+   "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
+  },
+  {
+   "id": "B14",
+   "scene": "outro",
+   "text": "Chúc mừng năm mới! Evotek. New Year Party 2026.",
+   "words": [
+    {
+     "text": "Chúc",
+     "start": 264.852,
+     "end": 265.467
+    },
+    {
+     "text": "mừng",
+     "start": 265.467,
+     "end": 266.083
+    },
+    {
+     "text": "năm",
+     "start": 266.083,
+     "end": 266.544
+    },
+    {
+     "text": "mới!",
+     "start": 266.544,
+     "end": 267.005
+    },
+    {
+     "text": "Evotek.",
+     "start": 267.005,
+     "end": 267.928
+    },
+    {
+     "text": "New",
+     "start": 267.928,
+     "end": 268.39
+    },
+    {
+     "text": "Year",
+     "start": 268.39,
+     "end": 269.005
+    },
+    {
+     "text": "Party",
+     "start": 269.005,
+     "end": 269.774
+    },
+    {
+     "text": "2026.",
+     "start": 269.774,
+     "end": 269.928
+    }
+   ],
+   "start": 264.732,
+   "end": 270.108,
+   "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
+  },
+  {
+   "id": "B15",
+   "scene": "credits",
+   "text": "",
+   "words": [],
+   "start": 270.608,
+   "end": 279.608
+  }
+ ]
+}

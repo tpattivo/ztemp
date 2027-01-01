@@ -9,25 +9,16 @@ tools/rea-video/eval/
 tools/rea-video/i18n/
 tools/motion-skills/media/
 
-# build scratch
-build/voice/
-out/qa*/
-out/*.png
-out/voice.wav
-out/mix.wav
-source/frames/
-
-# preview renders (480p drafts, never committed)
-out/preview/
-
-# vintage-collage variant scratch
-out/vintage/*.wav
-out/vintage/*.mp4
-out/vintage/*.log
-film-vintage-collage/parts/.tmp/
+# generated media & caches (stages contract outputs; never tracked)
+stages/01_script/cache/
+stages/01_script/output/voice.wav
+stages/02_audio/output/*.wav
+stages/03_render/output/*
+!stages/03_render/output/check.md
+__pycache__/
+*.pyc
 
 # local
 out/*.raw.mp4
 out/*.raw.mp4.*
-out/music.wav
 out/qa*.json
