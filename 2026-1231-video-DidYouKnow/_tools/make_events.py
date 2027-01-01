@@ -1,16 +1,25 @@
-"""Build stages/01_script/output/events.json from the timeline (one whoosh per beat, except B0).
+"""Build run/<id>/01_script/events.json from the run timeline (one whoosh per beat, except B0).
 
-Run from the workspace root:  python _tools/make_events.py
+Run from the workspace root:  python _tools/make_events.py [--run <id>]
 """
-import json, os
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "stages", "01_script", "output")
+import sys
+import json
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import runlib
 
-def main():
-    tl = json.load(open(os.path.join(OUT, "timeline.json"), encoding="utf-8"))
-    ev = [{"t": round(b["start"] + 0.02, 2), "sfx": "whoosh", "gain": 0.42} for b in tl["beats"] if b["id"] != "B0"]
-    json.dump(ev, open(os.path.join(OUT, "events.json"), "w", encoding="utf-8"), indent=1)
-    print("events ->", os.path.join("stages", "01_script", "output", "events.json"), f"({len(ev)} events)")
+
+def main(argv=None):
+    run_id, _rest = runlib.pop_run_arg(list(argv or []))
+    rid = runlib.resolve_run(run_id)
+    out_dir = runlib.paths(rid)["01_script"]
+    tl = runlib.load_json(os.path.join(out_dir, "timeline.json"))
+    ev = [{"t": round(b["start"] + 0.02, 2), "sfx": "whoosh", "gain": 0.42}
+          for b in tl["beats"] if b["id"] != "B0"]
+    dst = os.path.join(out_dir, "events.json")
+    json.dump(ev, open(dst, "w", encoding="utf-8"), indent=1)
+    print("events ->", os.path.relpath(dst, runlib.ROOT), f"({len(ev)} events)")
+
 
 if __name__ == "__main__":
     main()

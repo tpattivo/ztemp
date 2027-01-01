@@ -1,0 +1,20 @@
+{
+ "id": "<YYMMDD-short-desc>",
+ "description": "<what this run is: language, speed, style/cuts>",
+ "created": "YYYY-MM-DD",
+ "lang": "vi-VN",
+ "voice": "vi-VN-Chirp3-HD-Callirrhoe",
+ "voice_fallback": "vi-VN-Neural2-A",
+ "tts_engine": "google",
+ "edge_voice": "vi-VN-HoaiMyNeural",
+ "rate": "1.0",
+ "speed": 1.5,
+ "target_duration_s": 186.4,
+ "music": {"bpm": 120, "bgm_gain": 0.62, "duck_db": -6.5},
+ "cuts": ["main"],
+ "output": {"width": 1920, "height": 1080, "fps": 30},
+ "preview": {"natural_fps": 12, "scale": 0.444},
+ "subtitle_name": "did-you-know-2026.vi.srt",
+ "deliverables": {"main": "ban-co-biet-2026-vi.mp4"},
+ "posters": {"main": "poster.jpg"}
+}

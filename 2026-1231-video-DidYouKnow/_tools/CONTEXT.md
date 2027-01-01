@@ -1,17 +1,19 @@
 # _tools — scripts the stages call
 
 One job: hold the workspace's own runnable scripts; run every command from the workspace root.
+Every script accepts `--run <id>` (or `RUN_ID`); with a single run under `run/` it defaults to that run.
 
 | Script | Called by | Does |
 |---|---|---|
-| `tts.py` | `01_script` | Google TTS per beat → `stages/01_script/output/{timeline.json, voice.wav, did-you-know-2026.vi.srt}`, cache in `stages/01_script/cache/voice/`, usage ledger |
-| `tts_quota.py` | `setup` / `01_script` | verifies the key in `setup/.env`, counts vi-VN voices, runs a 10-char synthesis probe, prints the ledger |
-| `make_events.py` | `01_script` | builds `stages/01_script/output/events.json` (whoosh cue per beat except B0) |
-| `sync_timeline.py` | `03_render` | copies canonical timeline beside both cut pages (`stages/03_render/references/{main,vintage-collage}/timeline.json`) |
-| `music.py` | `02_audio` | procedural 120 BPM BGM → `stages/02_audio/output/music.wav` |
-| `foley_vintage.py` | `02_audio` | paper foley for the vintage cut (1.5× clock) → `stages/02_audio/output/foley.wav` |
-| `snap.mjs` | `03_render` | QA stills, main cut → `stages/03_render/output/qa/` |
-| `snap-vintage.mjs` | `03_render` | QA stills, vintage cut → `stages/03_render/output/qa-vintage/` |
+| `runlib.py` | all tools / stage shell setup | resolves a run (`run/<id>/run.json`, `script.json`), prints derived values (`--speed`, `--timeline-duration`, `--capture-fps`, `--preview-fps`, `--deliverable <cut>`, `--poster <cut>`, …), resolves ffmpeg/ffprobe portably (`--ffmpeg`, `--ffmpeg-dir`) |
+| `tts.py` | `01_script` | TTS per beat → `run/<id>/01_script/{timeline.json, voice.wav, <subtitle_name>.srt}`, cache in `run/<id>/01_script/cache/voice/`, usage ledger |
+| `tts_quota.py` | `setup` / `01_script` | verifies the key in `setup/.env`, counts voices for the run's language, runs a synthesis probe, prints the run ledger |
+| `make_events.py` | `01_script` | builds `run/<id>/01_script/events.json` (whoosh cue per beat except B0) |
+| `sync_timeline.py` | `03_render` | copies the run timeline beside each cut page listed in `run.json` (`stages/03_render/references/<cut>/timeline.json`) |
+| `music.py` | `02_audio` | procedural BGM for the run timeline → `run/<id>/02_audio/music.wav` |
+| `foley_vintage.py` | `02_audio` | paper foley for the vintage cut (final clock) → `run/<id>/02_audio/foley.wav` |
+| `snap.mjs` | `03_render` | QA stills, main cut → `run/<id>/03_render/qa/` |
+| `snap-vintage.mjs` | `03_render` | QA stills, vintage cut → `run/<id>/03_render/qa-vintage/` |
 | `links.py` | walk test | checks every relative markdown link and contract Inputs path; exit 1 on any broken |
 | `index.py` | optional | generates `_index.md` from markdown frontmatter if a shelf grows |
 

@@ -2,22 +2,21 @@
 
 Procedural only (numpy): paper slides for the seam wipes, pats/slaps under ransom letters and
 dropped plates, a flutter under the confetti, a thump under the closing seal. Timed from
-stages/01_script/output/timeline.json on the natural clock, then written on the final 1.5x clock
-(so it lines up with base_main.wav, extracted from the main cut's 1.5x master).
+the run timeline (run/<id>/01_script/timeline.json) on the natural clock, then written on the
+final sped-up clock (so it lines up with base_main.wav, extracted from the main cut's final master).
 
-Run: python _tools/foley_vintage.py  -> stages/02_audio/output/foley.wav (48 kHz stereo)
+Run: python _tools/foley_vintage.py [--run <id>]  -> run/<id>/02_audio/foley.wav (48 kHz stereo)
 """
-import json, math, os, re, wave
+import sys
+import json, math, os, re, sys, wave
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import runlib
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-TL = json.load(open(os.path.join(ROOT, "stages", "01_script", "output", "timeline.json"), encoding="utf-8"))
+ROOT = runlib.ROOT
 SR = 48000
-SPEED = TL.get("speed", 1.5)
-DUR_FINAL = TL["duration"] / SPEED
-N = int((DUR_FINAL + 0.6) * SR)
-RNG = np.random.default_rng(2026)
+TL = SPEED = DUR_FINAL = N = None
+BUF_L = BUF_R = None
 
 
 def norm(s):
@@ -77,8 +76,17 @@ def synth(kind, seed=0):
     return np.zeros(1, np.float32)
 
 
-BUF_L = np.zeros(N, np.float32)
-BUF_R = np.zeros(N, np.float32)
+def setup(run_id=None):
+    """Load the run timeline and allocate buffers (called from main)."""
+    global TL, SPEED, DUR_FINAL, N, BUF_L, BUF_R
+    rid, p, run_cfg, _script = runlib.load_run(run_id)
+    TL = json.load(open(os.path.join(p["01_script"], "timeline.json"), encoding="utf-8"))
+    SPEED = float(TL.get("speed", run_cfg.get("speed", 1.0)))
+    DUR_FINAL = TL["duration"] / SPEED
+    N = int((DUR_FINAL + 0.6) * SR)
+    BUF_L = np.zeros(N, np.float32)
+    BUF_R = np.zeros(N, np.float32)
+    return p
 
 
 def add(nat_t, kind, gain=1.0, pan=0.0, seed=0):
@@ -100,6 +108,8 @@ def beat(bid):
 
 def main():
     global BUF_L, BUF_R
+    run_id, _rest = runlib.pop_run_arg(sys.argv[1:])
+    p = setup(run_id)
     beats = TL["beats"]
     # 1) seam wipes + entry rustle for every beat after the title
     for k, b in enumerate(beats):
@@ -191,7 +201,7 @@ def main():
         BUF_L *= k; BUF_R *= k
     out = np.stack([BUF_L, BUF_R], axis=1)
     pcm = np.clip(out * 32767, -32768, 32767).astype(np.int16)
-    path = os.path.join(ROOT, "stages", "02_audio", "output", "foley.wav")
+    path = os.path.join(p["02_audio"], "foley.wav")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with wave.open(path, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())

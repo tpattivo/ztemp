@@ -1,9 +1,5 @@
 {
  "title": "Bạn Có Biết? 2026",
- "lang": "vi-VN",
- "voice": "vi-VN-Chirp3-HD-Callirrhoe",
- "voice_fallback": "vi-VN-Neural2-A",
- "rate": "1.0",
  "intro_hold": 4.5,
  "outro_hold": 9.0,
  "beats": [
@@ -115,8 +111,5 @@
    "text": "",
    "gap": 0
   }
- ],
- "tts_engine": "google",
- "edge_voice": "vi-VN-HoaiMyNeural",
- "speed": 1.5
+ ]
 }

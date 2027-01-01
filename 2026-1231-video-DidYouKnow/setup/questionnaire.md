@@ -1,20 +1,20 @@
 # Factory questionnaire — filled
 
-The answers configure the factory once; rules derived from them live in
-[`../_shared/video-rules.md`](../_shared/video-rules.md) and [`../_shared/sources.md`](../_shared/sources.md).
+The answers here configure the factory once (machine/tooling decisions). Standing film rules live in
+[`../_shared/video-rules.md`](../_shared/video-rules.md). Everything that changes from run to run —
+language, voice/accent, TTS engine, speed, target duration, cuts, music levels, output specs, deliverable
+names - lives only in each run's `run/<id>/run.json` (see [`../run/CONTEXT.md`](../run/CONTEXT.md) and the
+skeleton in [`../_templates/run/run.json`](../_templates/run/run.json)).
 
 | Question | Answer |
 |---|---|
-| What is the repeating unit of work? | A render run of **Bạn Có Biết? 2026** from one script/timeline: script & voice → audio → render both cuts → deliver at 1.5×. |
-| What language is the film? | Vietnamese (narration and all on-screen copy); Northern Vietnamese accent. |
-| Which voice? | Google Cloud TTS `vi-VN-Chirp3-HD-Callirrhoe`; fallback `vi-VN-Neural2-A`, then edge-tts `vi-VN-HoaiMyNeural`. Key in `setup/.env` (`GOOGLE_TTS_API_KEY`). |
-| What playback speed? | **1.5×** final; timeline stored on the natural-speed clock. |
-| What music? | Procedural 120 BPM BGM (Am–F–C–G: pad, arp, bass, kick, hat, clap) mixed at `--bgm-gain 0.62 --duck-db -6.5`; vintage cut adds paper foley. |
-| What cuts? | **main** (bold paper/dark alternation, red `#D62B1F`) and **Vintage Engraving Collage** (old paper, copperplate engravings, ransom/typewriter slips). Both share script, timeline, facts, sources. |
-| What leaves the workspace? | `out/ban-co-biet-2026-vi.mp4`, `out/ban-co-biet-2026-vi-vintage-collage.mp4`, `out/poster.jpg`, `out/poster-vintage-collage.jpg`; subtitles `stages/01_script/output/did-you-know-2026.vi.srt`. |
-| Where do facts and figures come from? | Public sources in [`../_shared/sources.md`](../_shared/sources.md); every fact slide displays its source in the footer strip. |
-| What "done" looks like? | 1920×1080, 30 fps, ~3:06, H.264 + AAC, ≈−14 LUFS / ≤−1 dBTP; preview-first checked; credits line present; no "Lấy cảm hứng từ". |
-| Who else touches this? | Evotek party organisers (consume the MP4s/posters); agents (read `AGENTS.md` → stage contracts). |
-| Preview-first decision (2027-01-01) | Render a 480p preview (`--scale 0.444 --fps 12`) first; render 1080p only after it passes. |
-| Media & key decisions (2027-01-01) | `*.mp4` git-ignored (deliverables on disk only); `.env` tracked in git at `setup/.env`; skills project-only in `.agents/skills/`, engines vendored under `tools/`. |
-| Restructure decision (2027-01-01) | ICM Pipeline layout applied via `icm-architect`; `out/`, `tools/`, `.agents/skills/` kept at root on purpose (see `../CONTEXT.md`). |
+| What is the repeating unit of work? | One **run** = a folder `run/<YYMMDD-short-desc>/` executing the pipeline `01_script → 02_audio → 03_render → 04_deliver` from its own `run.json` + `script.json` + `sources.md`. Multiple runs/versions coexist. |
+| What stays the same every run? | Standing rules in [`../_shared/video-rules.md`](../_shared/video-rules.md): visuals 100% code-drawn; every fact slide shows its source; credit wording (no "Lấy cảm hứng từ"); music bed audible; preview-first rendering; stage contracts + cut references under `stages/`. |
+| What changes per run? | Parameters in `run/<id>/run.json`: language, voice/accent, TTS engine, playback speed, target duration, chosen cuts, music mix levels, output width/height/fps, preview settings, subtitle and deliverable names. Script copy and fact ledger are per-run files too (`script.json`, `sources.md`). |
+| Where does the TTS key live? | Tracked `setup/.env` (`GOOGLE_TTS_API_KEY`); never print it in logs/docs. Machine tool paths (optional `FFMPEG_BIN`) go in untracked `setup/.env.local`. |
+| Where do facts and figures come from? | Each run's ledger `run/<id>/sources.md`; every fact slide displays its source. |
+| What "done" looks like? | Stage checks pass in order; final MP4s/posters in `run/<id>/out/` meet `run.json` output specs, H.264 + AAC, ≈−14 LUFS / ≤−1 dBTP; preview-first checked; credits rule respected. |
+| Who else touches this? | Evotek party organisers (consume the MP4s/posters); agents (read `AGENTS.md` → `run/CONTEXT.md` → stage contracts). |
+| Preview-first decision (2027-01-01) | Render a 480p preview first (settings from `run.json` `preview`); render full resolution only after it passes. |
+| Media & key decisions (2027-01-01) | `*.mp4` git-ignored; `.env` tracked at `setup/.env`; `.env.local` ignored; skills project-only in `.agents/skills/`, engines vendored under `tools/`. |
+| Restructure decision (2027-01-01) | ICM Pipeline + per-run shelf: `stages/` holds factory contracts, `run/` holds products, `tools/` and `.agents/skills/` stay at root on purpose (see `../CONTEXT.md`). |

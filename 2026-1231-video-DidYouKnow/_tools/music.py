@@ -2,9 +2,10 @@
 """Procedural upbeat background music for the film (120 BPM, Am-F-C-G).
 
 Layers: warm pad, 8th-note pluck arpeggio, sub bass, kick, hi-hat, clap.
-Drum energy follows stages/01_script/output/timeline.json: lighter on title / reflection / credits.
+Drum energy follows the run timeline (run/<id>/01_script/timeline.json): lighter on title / reflection / credits.
 Pure numpy synthesis (scipy-free), deterministic, no samples or licensing headaches.
 """
+import sys
 import json
 import math
 import os
@@ -12,7 +13,10 @@ import wave
 
 import numpy as np
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import runlib
+
+ROOT = runlib.ROOT
 SR = 48000
 BPM = 120.0
 BEAT = 60.0 / BPM        # 0.5 s
@@ -66,8 +70,10 @@ def moving_average(x, w):
     return (cs[w:] - cs[:-w]) / w
 
 
-def main():
-    tl = json.load(open(os.path.join(ROOT, "stages", "01_script", "output", "timeline.json"), encoding="utf-8"))
+def main(argv=None):
+    run_id, _rest = runlib.pop_run_arg(list(argv if argv is not None else __import__("sys").argv[1:]))
+    rid, p, run_cfg, _script = runlib.load_run(run_id)
+    tl = json.load(open(os.path.join(p["01_script"], "timeline.json"), encoding="utf-8"))
     duration = float(tl["duration"])
     total_n = int(math.ceil(duration / BAR) * BAR * SR)
     left = np.zeros(total_n)
@@ -185,8 +191,7 @@ def main():
     st = st / peak * 0.82
     out = np.clip(st * 32767, -32767, 32767).astype(np.int16)
 
-    path = os.path.join(ROOT, "stages", "02_audio", "output", "music.wav")
-    os.makedirs(os.path.dirname(path), exist_ok=True)
+    path = os.path.join(p["02_audio"], "music.wav")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with wave.open(path, "wb") as wf:
         wf.setnchannels(2)

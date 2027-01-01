@@ -4,10 +4,13 @@
 Primary engine : Google Cloud Text-to-Speech (northern Vietnamese voice, e.g. vi-VN-Chirp3-HD-Callirrhoe)
 Fallback       : edge-tts (vi-VN-HoaiMyNeural) -> gTTS
 The Google API key is read from setup/.env (GOOGLE_TTS_API_KEY=...).
-Paths: script stages/01_script/script.json -> output timeline.json, voice.wav, SRT; cache stages/01_script/cache/voice/.
-Final playback speed is `speed` (default 1.5): timeline.json keeps the natural-speed clock used by
+Paths (per run): run/<id>/script.json + run.json -> run/<id>/01_script/{timeline.json, voice.wav,
+subtitle SRT, tts_usage.json}; cache run/<id>/01_script/cache/voice/.
+Run id comes from --run <id>, RUN_ID, or the single run under run/.
+Final playback speed is run.json `speed`: timeline.json keeps the natural-speed clock used by
 the scene renderer; the SRT is written already scaled to the sped-up video.
 """
+import sys
 import asyncio
 import base64
 import json
@@ -18,40 +21,22 @@ import urllib.error
 import urllib.request
 import wave
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FILM = os.path.join(ROOT, "stages", "01_script")
-OUT = os.path.join(FILM, "output")
-VDIR = os.path.join(FILM, "cache", "voice")
-os.makedirs(VDIR, exist_ok=True)
-os.makedirs(OUT, exist_ok=True)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import runlib
+
+ROOT = runlib.ROOT
 SR = 48000
+GOOGLE_KEY = runlib.load_env().get("GOOGLE_TTS_API_KEY")
 
 
-def load_env():
-    path = os.path.join(ROOT, "setup", ".env")
-    if not os.path.exists(path):
-        return {}
-    env = {}
-    for line in open(path, encoding="utf-8"):
-        line = line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        k, v = line.split("=", 1)
-        env[k.strip()] = v.strip()
-    return env
-
-
-GOOGLE_KEY = load_env().get("GOOGLE_TTS_API_KEY")
-
-
-def synth_google(text, voice, speaking_rate, mp3_path):
+def synth_google(text, voice, lang, speaking_rate, mp3_path):
     """Google Cloud TTS v1. No word boundaries are returned, so word times are estimated later
     proportionally to word length (good enough for sentence-synced kinetic typography)."""
     if not GOOGLE_KEY:
-        raise RuntimeError("GOOGLE_TTS_API_KEY missing in .env")
+        raise RuntimeError("GOOGLE_TTS_API_KEY missing in setup/.env")
     body = {
         "input": {"text": text},
-        "voice": {"languageCode": "vi-VN", "name": voice},
+        "voice": {"languageCode": lang, "name": voice},
         "audioConfig": {"audioEncoding": "MP3", "speakingRate": float(speaking_rate), "pitch": 0.0, "volumeGainDb": 0.0},
     }
     req = urllib.request.Request(
@@ -98,10 +83,11 @@ async def synth_edge(text, voice, rate, mp3_path):
     return words
 
 
-def synth_beat(beat, cfg):
-    mp3 = os.path.join(VDIR, beat["id"] + ".mp3")
-    meta_path = os.path.join(VDIR, beat["id"] + ".json")
-    engine_sig = f"{cfg.get('tts_engine', 'google')}:{cfg['voice']}:{cfg['rate']}"
+def synth_beat(beat, cfg, vdir):
+    mp3 = os.path.join(vdir, beat["id"] + ".mp3")
+    meta_path = os.path.join(vdir, beat["id"] + ".json")
+    lang = cfg.get("lang", "vi-VN")
+    engine_sig = f"{cfg.get('tts_engine', 'google')}:{cfg['voice']}:{cfg.get('rate', '1.0')}:{lang}"
     if os.path.exists(meta_path) and os.path.exists(mp3) and os.path.getsize(mp3) > 1000:
         info = json.load(open(meta_path, encoding="utf-8"))
         if info.get("sig") == engine_sig:
@@ -109,16 +95,21 @@ def synth_beat(beat, cfg):
     words = None
     used = None
     if cfg.get("tts_engine", "google") == "google":
-        for voice in [cfg["voice"], cfg.get("voice_fallback", "vi-VN-Neural2-A")]:
+        for voice in [cfg["voice"], cfg.get("voice_fallback")]:
+            if not voice:
+                continue
             try:
-                words = synth_google(beat["text"], voice, cfg.get("rate", "1.0"), mp3)
+                words = synth_google(beat["text"], voice, lang, cfg.get("rate", "1.0"), mp3)
                 used = "google-tts:" + voice
                 break
             except Exception as e:
                 print(f"  google retry {beat['id']} {voice}: {str(e)[:120]}", flush=True)
     if used is None:
         for attempt in range(6):
-            voice = cfg.get("edge_voice", "vi-VN-HoaiMyNeural") if attempt % 2 == 0 else "vi-VN-NamMinhNeural"
+            if attempt % 2 == 0:
+                voice = cfg.get("edge_voice") or "vi-VN-HoaiMyNeural"
+            else:
+                voice = cfg.get("edge_voice_alt") or "vi-VN-NamMinhNeural"
             try:
                 words = asyncio.run(synth_edge(beat["text"], voice, cfg.get("edge_rate", "+0%"), mp3))
                 used = "edge-tts:" + voice
@@ -128,15 +119,15 @@ def synth_beat(beat, cfg):
                 time.sleep(1.5)
     if used is None:
         from gtts import gTTS
-        gTTS(beat["text"], lang="vi").save(mp3)
+        gTTS(beat["text"], lang=lang.split("-")[0]).save(mp3)
         used = "gtts"
         words = []
     info = {"id": beat["id"], "engine": used, "sig": engine_sig, "mp3": mp3, "words": words, "fresh": True}
     json.dump(info, open(meta_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return info
 
-def bump_usage(chars):
-    path = os.path.join(OUT, "tts_usage.json")
+def bump_usage(out_dir, chars):
+    path = os.path.join(out_dir, "tts_usage.json")
     usage = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"runs": 0, "chars": 0, "by_engine": {}}
     if not usage.get("_run_marked"):
         usage["runs"] += 1
@@ -146,7 +137,7 @@ def bump_usage(chars):
 
 
 def to_wav(mp3, wav):
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-ar", str(SR), "-ac", "2",
+    subprocess.run([runlib.find_ffmpeg(), "-y", "-loglevel", "error", "-i", mp3, "-ar", str(SR), "-ac", "2",
                     "-af", "aresample=async=1:first_pts=0", wav], check=True)
 
 
@@ -178,9 +169,13 @@ def estimate_word_times(text, dur):
 
 
 def main():
-    cfg = json.load(open(os.path.join(FILM, "script.json"), encoding="utf-8"))
+    run_id, _rest = runlib.pop_run_arg(sys.argv[1:])
+    rid, p, run_cfg, cfg = runlib.load_run(run_id)
+    out_dir, vdir = p["01_script"], p["voice_cache"]
+    os.makedirs(out_dir, exist_ok=True)
+    os.makedirs(vdir, exist_ok=True)
     beats = cfg["beats"]
-    speed = float(cfg.get("speed", 1.0))
+    speed = float(run_cfg.get("speed", 1.0))
     timeline = []
     b0 = beats[0]
     timeline.append({"id": b0["id"], "scene": b0["scene"], "start": 0.0, "end": float(cfg["intro_hold"]),
@@ -190,11 +185,11 @@ def main():
         entry = {"id": beat["id"], "scene": beat["scene"], "text": beat["text"], "words": []}
         if beat["text"]:
             print("TTS", beat["id"], flush=True)
-            info = synth_beat(beat, cfg)
+            info = synth_beat(beat, run_cfg, vdir)
             if info.get("fresh"):
-                bump_usage(len(beat["text"]))
+                bump_usage(out_dir, len(beat["text"]))
                 info["fresh"] = False
-            wav = os.path.join(VDIR, beat["id"] + ".wav")
+            wav = os.path.join(vdir, beat["id"] + ".wav")
             to_wav(info["mp3"], wav)
             dur = wav_duration(wav)
             start = cursor
@@ -217,7 +212,7 @@ def main():
     total = cursor
 
     # combined voice track (natural speed)
-    voice_wav = os.path.join(OUT, "voice.wav")
+    voice_wav = os.path.join(out_dir, "voice.wav")
     with wave.open(voice_wav, "wb") as out:
         out.setnchannels(2)
         out.setsampwidth(2)
@@ -241,7 +236,7 @@ def main():
         "speed": speed,
         "beats": [{k: v for k, v in e.items() if k != "wav"} for e in timeline],
     }
-    json.dump(out_tl, open(os.path.join(OUT, "timeline.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(out_tl, open(os.path.join(out_dir, "timeline.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     # SRT captions already scaled to final (sped-up) playback
     def ts(s):
@@ -271,7 +266,8 @@ def main():
         lines.append(f"{ts(t0)} --> {ts(t1)}")
         lines.append(" ".join(w["text"] for w in c))
         lines.append("")
-    open(os.path.join(OUT, "did-you-know-2026.vi.srt"), "w", encoding="utf-8", newline="\n").write("\n".join(lines))
+    srt_name = run_cfg.get("subtitle_name") or f"subtitles.{str(run_cfg.get('lang', 'und')).split('-')[0]}.srt"
+    open(os.path.join(out_dir, srt_name), "w", encoding="utf-8", newline="\n").write("\n".join(lines))
 
     engines = {}
     for e in timeline:

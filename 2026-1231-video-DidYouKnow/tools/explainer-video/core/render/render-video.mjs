@@ -143,7 +143,7 @@ export async function renderExplainer({
       );
 
       await new Promise((resolve, reject) => {
-        const ff = spawn("ffmpeg", ffArgs, { stdio: ["pipe", "ignore", "pipe"] });
+        const ff = spawn(process.env.FFMPEG_BIN || "ffmpeg", ffArgs, { stdio: ["pipe", "ignore", "pipe"] });
         let errLog = "";
         ff.stderr.on("data", (d) => (errLog += d.toString()));
         ff.on("error", reject);
@@ -171,7 +171,7 @@ export async function renderExplainer({
       });
 
       if (audioPath && fs.existsSync(audioPath)) {
-        execFileSync("ffmpeg", [
+        execFileSync(process.env.FFMPEG_BIN || "ffmpeg", [
           "-y",
           "-i",
           tmpSilent,

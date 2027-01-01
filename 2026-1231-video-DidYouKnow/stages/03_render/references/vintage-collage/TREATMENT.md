@@ -1,8 +1,8 @@
 # TREATMENT — Bạn Có Biết? 2026 · Vintage Engraving Collage
 
 Style: `vintage-collage` (Vintage Engraving Collage / 复古版画拼贴) from the Lemo-Opuscar library
-(`tools/lemo-opuscar/styles/vintage-collage/STYLE.md`). Same Vietnamese narration, script and timeline as the
-main cut (`stages/03_render/references/main/index.html`); this is a visual re-cut, not a new story.
+(`tools/lemo-opuscar/styles/vintage-collage/STYLE.md`). Within a run, this cut uses the same narration, script and
+timeline as the main cut (`stages/03_render/references/main/index.html`); it is a visual re-cut, not a new story.
 
 ## Why this style fits
 
@@ -39,12 +39,11 @@ teal / mustard, paper shadows and hinges instead of flat vector UI.
   across every beat boundary).
 - **Type:** Playfair Display (OFL, Vietnamese) for letterpress headings and numerals; IBM Plex Mono (OFL,
   Vietnamese) for typewriter slips, labels and source footers. All type sits on its own torn paper slip.
-- **Sound:** the main cut's narration and procedural score master are reused (same Vietnamese voice, same
-  1.5× clock); a new procedural paper-foley layer (`_tools/foley_vintage.py`) adds seam slides, pats/slaps under
-  ransom letters and dropped plates, confetti flutter and the seal thump.
-- **Sources:** unchanged — every fact slide keeps its source in the footer strip (`SOURCE` map identical to
-  the main cut (`stages/03_render/references/main/index.html`)); credits keep the line "Làm mới cho năm 2026 bởi Evotek · Lời bình tiếng Việt, hình ảnh
-  vẽ 100% bằng code". No "Lấy cảm hứng từ" line.
+- **Sound:** the main cut's narration and procedural score master are reused (same voice, same clock as the
+  run's `speed`); a new procedural paper-foley layer (`_tools/foley_vintage.py`) adds seam slides, pats/slaps
+  under ransom letters and dropped plates, confetti flutter and the seal thump.
+- **Sources:** unchanged — every fact slide shows its source (footer strip; `SOURCE` map matches the main cut
+  and the run's `sources.md`); credits keep the credit line from `_shared/video-rules.md`. No "Lấy cảm hứng từ" line.
 - **Everything is drawn by code:** no public-domain scans, no stock images, no AI images. The "found prints"
   are computed engravings baked by `bake.py` (numpy + Pillow), matching the project rule that visuals are
   100% code-drawn.

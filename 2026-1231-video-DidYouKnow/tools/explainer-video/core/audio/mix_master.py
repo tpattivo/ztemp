@@ -25,7 +25,7 @@ def read_wav_stereo(path: str) -> np.ndarray:
         norm_wav = tf.name
     try:
         subprocess.run([
-            "ffmpeg", "-y", "-i", path, "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", norm_wav
+            os.environ.get("FFMPEG_BIN", "ffmpeg"), "-y", "-i", path, "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", norm_wav
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         with wave.open(norm_wav, "rb") as wf:
             raw = wf.readframes(wf.getnframes())
@@ -127,7 +127,7 @@ def build_master_mix(
         write_wav_stereo(pre_wav, master)
         os.makedirs(os.path.dirname(os.path.abspath(out_wav)), exist_ok=True)
         subprocess.run([
-            "ffmpeg",
+            os.environ.get("FFMPEG_BIN", "ffmpeg"),
             "-y",
             "-i",
             pre_wav,

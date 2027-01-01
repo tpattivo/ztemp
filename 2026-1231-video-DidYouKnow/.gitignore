@@ -9,16 +9,22 @@ tools/rea-video/eval/
 tools/rea-video/i18n/
 tools/motion-skills/media/
 
-# generated media & caches (stages contract outputs; never tracked)
-stages/01_script/cache/
-stages/01_script/output/voice.wav
-stages/02_audio/output/*.wav
-stages/03_render/output/*
-!stages/03_render/output/check.md
+# machine-specific setup (key stays in tracked setup/.env)
+setup/.env.local
+
+# generated media & caches inside run/<id>/ (contracts, timeline, SRT, events, usage,
+# check.md, posters, sources.md are tracked)
+run/*/01_script/cache/
+run/*/01_script/voice.wav
+run/*/02_audio/*.wav
+run/*/03_render/qa/
+run/*/03_render/qa-vintage/
+run/*/03_render/preview/
+run/*/out/*.raw.mp4
+run/*/out/*.raw.mp4.*
+run/*/out/qa*.json
 __pycache__/
 *.pyc
 
-# local
-out/*.raw.mp4
-out/*.raw.mp4.*
-out/qa*.json
+# agent tooling scratch
+.zcode/

@@ -1,0 +1,40 @@
+{
+ "id": "261231-vi-1p5x-main-vintage",
+ "description": "Bạn Có Biết? 2026 — tiếng Việt, 1,5×, hai bản: main + Vintage Engraving Collage",
+ "created": "2026-12-31",
+ "lang": "vi-VN",
+ "voice": "vi-VN-Chirp3-HD-Callirrhoe",
+ "voice_fallback": "vi-VN-Neural2-A",
+ "tts_engine": "google",
+ "edge_voice": "vi-VN-HoaiMyNeural",
+ "rate": "1.0",
+ "speed": 1.5,
+ "target_duration_s": 186.4,
+ "music": {
+  "bpm": 120,
+  "bgm_gain": 0.62,
+  "duck_db": -6.5
+ },
+ "cuts": [
+  "main",
+  "vintage-collage"
+ ],
+ "output": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "preview": {
+  "natural_fps": 12,
+  "scale": 0.444
+ },
+ "subtitle_name": "did-you-know-2026.vi.srt",
+ "deliverables": {
+  "main": "ban-co-biet-2026-vi.mp4",
+  "vintage-collage": "ban-co-biet-2026-vi-vintage-collage.mp4"
+ },
+ "posters": {
+  "main": "poster.jpg",
+  "vintage-collage": "poster-vintage-collage.jpg"
+ }
+}

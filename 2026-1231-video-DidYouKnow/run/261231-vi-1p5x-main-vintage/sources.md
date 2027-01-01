@@ -3,7 +3,7 @@
 Tất cả số liệu trên màn hình được lấy từ các nguồn công khai dưới đây (truy cập 31/12/2026).
 Đây là video trình chiếu cho tiệc cuối năm; một số con số là ước lượng có chủ đích và được ghi rõ là ước lượng.
 
-> Bản **Vintage Engraving Collage** (`out/ban-co-biet-2026-vi-vintage-collage.mp4`) dùng đúng kịch bản, số liệu và
+> Bản **Vintage Engraving Collage** (`run/261231-vi-1p5x-main-vintage/out/ban-co-biet-2026-vi-vintage-collage.mp4`) dùng đúng kịch bản, số liệu và
 > nguồn của bản chính — không thêm/bớt con số nào; thanh nguồn từng slide ở chân trang giống hệt bảng dưới đây.
 
 | Beat | Số liệu | Nguồn |
