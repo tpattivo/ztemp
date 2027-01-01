@@ -33,18 +33,22 @@ live only in `run/<id>/run.json`; contracts and scripts read them from there ins
 
 ## Preview-first rendering (mandatory)
 
-- **Never start a full-resolution render before a 480p preview has been checked.** Cheapest check first:
-  QA stills per beat (`node _tools/snap.mjs --run "$RUN" --frac 0.72`, vintage equivalent), then the 480p
-  preview, then only the full master.
+- **Default stop is 480p.** Every render produces a 480p preview for a **human** to review; a person
+  watches it, not an agent. `03_render` ends at the 480p previews + `check.md` (`pass` from the human
+  review); do NOT render full-resolution raws or finals in the same pass.
+- **1080p/full-resolution only on explicit human instruction** — e.g. the user says "render 1080p",
+  "ok, final", "render bản full". A preview `pass` alone is NOT permission for the full master; an earlier
+  approval does not carry over to a new run or a new render.
+- Cheapest check first: QA stills per beat (`node _tools/snap.mjs --run "$RUN" --frac 0.72`, vintage
+  equivalent), then the 480p preview, then (after human go-ahead) the full master.
 - Preview raster/fps and final specs are computed from `run/<id>/run.json` by `_tools/runlib.py`
   (`--preview-scale`, `--preview-capture-fps`, `--preview-fps`, `--capture-fps`, `--speed`). Exact commands:
   `stages/03_render/CONTEXT.md`.
 - **Why it is safe:** the timeline is resolution-independent and the page always lays out at its base
   size; `--scale` only changes the output raster and `--fps` only changes capture density. Every pose/timing
   is computed from `t`, so preview and full master have identical timing, copy and layout.
-- **Only when the preview looks right** (no text overflow/overlap, source footer legible, sync on the
-  narration, transitions clean) render the full master. Fix wrong beats at preview speed, not by throwing
-  another long 1080p render at it.
+- **Only when the human has reviewed the preview and explicitly asked for the full resolution** render the
+  full master. Fix wrong beats at preview speed, not by throwing another long 1080p render at it.
 
 ## Verification defaults
 

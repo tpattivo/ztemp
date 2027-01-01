@@ -22,7 +22,9 @@ Run from the workspace root; `RUN=<run-id>` is the folder under `run/` (see `../
 1. Confirm the key and quota: `python -I _tools/tts_quota.py --run "$RUN"` (expects `setup/.env`; reports
    valid probe and available voices for the run's language).
 2. Edit `run/$RUN/script.json` (copy per beat, holds) and `run/$RUN/run.json` (`lang`, `voice`,
-   `voice_fallback`, `tts_engine`, `edge_voice`, `rate`, `speed`, `subtitle_name`). Any changed number must
+   `voice_fallback`, `tts_engine`, `edge_voice`, `rate`, `speed`, `subtitle_name`, optional `pronounce`).
+   `pronounce` maps display tokens to TTS-only respellings (`{"AI": "Ây Ai"}`): the audio says the respelling,
+   while subtitles and on-screen words keep the display token (`AI`) and its timings. Any changed number must
    already be sourced in `run/$RUN/sources.md`.
 3. `python -I _tools/tts.py --run "$RUN"` → writes `run/$RUN/01_script/timeline.json`,
    `voice.wav`, `<subtitle_name>.srt`, updates `tts_usage.json`; clips cache in

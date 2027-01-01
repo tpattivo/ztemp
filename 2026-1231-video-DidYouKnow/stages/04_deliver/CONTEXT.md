@@ -1,6 +1,7 @@
 # 04_deliver — speed-up, mux, posters, delivery
 
 One job: turn a run's raw masters and audio into final MP4s (at the run's speed/spec), posters and a final probe.
+Start only after the human has reviewed the 480p preview and explicitly asked for the full-resolution version.
 
 ## Inputs
 

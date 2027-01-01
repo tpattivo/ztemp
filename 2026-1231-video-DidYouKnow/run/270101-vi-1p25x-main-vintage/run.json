@@ -1,15 +1,18 @@
 {
- "id": "261231-vi-1p5x-main-vintage",
- "description": "Bạn Có Biết? 2026 — tiếng Việt, 1,5×, hai bản: main + Vintage Engraving Collage",
- "created": "2026-12-31",
+ "id": "270101-vi-1p25x-main-vintage",
+ "description": "Bạn Có Biết? 2026 — tiếng Việt, 1,25×, hai bản: main + Vintage Engraving Collage",
+ "created": "2027-01-01",
  "lang": "vi-VN",
  "voice": "vi-VN-Chirp3-HD-Callirrhoe",
  "voice_fallback": "vi-VN-Neural2-A",
  "tts_engine": "google",
  "edge_voice": "vi-VN-HoaiMyNeural",
  "rate": "1.0",
- "speed": 1.5,
- "target_duration_s": 186.4,
+ "speed": 1.25,
+ "target_duration_s": 221.9,
+ "pronounce": {
+  "AI": "Ây Ai"
+ },
  "music": {
   "bpm": 120,
   "bgm_gain": 0.62,

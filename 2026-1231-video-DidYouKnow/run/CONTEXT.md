@@ -7,13 +7,13 @@ outputs). Runs are independent and can coexist — a vintage cut at 1.5× today,
 ## Naming
 
 `<YYMMDD>-<short-desc>`, unique, lowercase with hyphens — e.g. `260101-vintage-collage`,
-`261231-vi-1p5x-main-vintage`. The name is the run id used by `--run <id>`.
+`270101-vi-1p25x-main-vintage`. The name is the run id used by `--run <id>`.
 
 ## Anatomy of a run
 
 | Path | Role |
 |---|---|
-| `run.json` | **One home for run parameters:** `lang`, `voice` / `voice_fallback`, `tts_engine` / `rate`, `speed`, `target_duration_s`, `music` (`bgm_gain`, `duck_db`), `cuts`, `output` (`width`, `height`, `fps`), `preview` (`natural_fps`, `scale`), `subtitle_name`, `deliverables`, `posters` |
+| `run.json` | **One home for run parameters:** `lang`, `voice` / `voice_fallback`, `tts_engine` / `rate`, `speed`, `target_duration_s`, `pronounce` (TTS-only respellings such as `{"AI": "Ây Ai"}`; display copy untouched), `music` (`bgm_gain`, `duck_db`), `cuts`, `output` (`width`, `height`, `fps`), `preview` (`natural_fps`, `scale`), `subtitle_name`, `deliverables`, `posters` |
 | `script.json` | content only: `title`, `intro_hold`, `outro_hold`, `beats` (Vietnamese/other language copy, scene, gap) |
 | `sources.md` | fact ↔ public source ledger for every number on screen |
 | `01_script/` | stage 1 outputs: `timeline.json`, `events.json`, `<subtitle_name>.srt`, `tts_usage.json`, `check.md` (+ ignored `voice.wav`, `cache/`) |

@@ -1,6 +1,7 @@
 # 03_render — render the run's cuts (preview first)
 
-One job: turn a run's timeline and audio into QA stills, 480p previews and (only after a pass) full raw masters.
+One job: turn a run's timeline and audio into QA stills and 480p previews for human review; full raw masters
+only when a human has explicitly asked for full resolution after watching the preview.
 
 ## Inputs
 
@@ -58,8 +59,10 @@ Run from the workspace root; `RUN=<run-id>`, `R=run/$RUN`. Only render the cuts 
      -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart \
      -shortest "$R/03_render/preview/vintage.preview.mp4"
    ```
-5. Only after `$R/03_render/check.md` says `pass` for the previews — render the full raws (natural clock;
-   capture fps = `output.fps / speed`):
+5. **STOP HERE unless the human explicitly asked for the full resolution** ("render 1080p", "ok final",
+   "render bản full"). A preview that looks right is not permission; end the pass by handing the 480p
+   previews (`$R/03_render/preview/`) to the human and reporting. Only after that explicit go-ahead — render
+   the full raws (natural clock; capture fps = `output.fps / speed`):
 
    ```bash
    CFPS=$(python -I _tools/runlib.py --run "$RUN" --capture-fps)
@@ -80,7 +83,8 @@ Run from the workspace root; `RUN=<run-id>`, `R=run/$RUN`. Only render the cuts 
 
 ## Check
 
-A person watches the 480p previews end to end: no text overflow/overlap, source on every fact beat legible,
+A **human** watches the 480p previews end to end: no text overflow/overlap, source on every fact beat legible,
 transitions clean, narration in sync, credits line intact. Write `run/<id>/03_render/check.md` — first line
-`pass` (or `fail: <why>`), then which preview/stills were checked. Only a `pass` lets `04_deliver` start, and
-a `pass` on the previews is what unlocks the full-resolution raw renders above.
+`pass` (or `fail: <why>`), then which preview/stills were checked. A `pass` only means the 480p previews are
+ready for review; it does **not** unlock the full-resolution raw renders or `04_deliver` — those wait for the
+human's explicit instruction to render full resolution.

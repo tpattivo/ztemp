@@ -8,7 +8,7 @@ parameters (`run.json`), script, fact ledger and outputs. The pipeline itself is
 |---|---|---|
 | `stages/01_script` | script → timeline, voice, events, SRT | `run/<id>/01_script/` |
 | `stages/02_audio` | score, foley, main mix, vintage audio mix | `run/<id>/02_audio/` |
-| `stages/03_render` | sync timeline → QA stills → 480p previews → raw masters | `run/<id>/03_render/` |
+| `stages/03_render` | sync timeline → QA stills → 480p previews *(+ raw masters only on human request)* | `run/<id>/03_render/` |
 | `stages/04_deliver` | speed-up, mux audio, posters, final checks | `run/<id>/out/`, `run/<id>/04_deliver/check.md` |
 
 Each stage's own `CONTEXT.md` holds its exact inputs, commands, outputs and check; commands take

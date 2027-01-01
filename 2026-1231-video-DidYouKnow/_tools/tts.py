@@ -13,8 +13,10 @@ the scene renderer; the SRT is written already scaled to the sped-up video.
 import sys
 import asyncio
 import base64
+import hashlib
 import json
 import os
+import re
 import subprocess
 import time
 import urllib.error
@@ -83,11 +85,43 @@ async def synth_edge(text, voice, rate, mp3_path):
     return words
 
 
+def apply_pronounce(text, pronounce):
+    """Apply run.json `pronounce` respellings ({display: spoken}) to the TTS input only.
+
+    Returns (spoken_text, spans): spans[i] = (first, end) token index in spoken_text for display token i,
+    so the display copy (`AI`) keeps its timings and subtitles/kinetic text stay unchanged."""
+    if not pronounce:
+        return text, None
+    tokens = text.split()
+    spoken, spans = [], []
+    for tok in tokens:
+        out = tok
+        for k, v in pronounce.items():
+            out = re.sub(r"(?<!\w)" + re.escape(k) + r"(?!\w)", v, out)
+        parts = out.split()
+        spans.append((len(spoken), len(spoken) + len(parts)))
+        spoken.extend(parts)
+    return " ".join(spoken), spans
+
+
+def fold_words(display_tokens, spoken_words, spans):
+    """Map spoken-token timings back onto the display tokens."""
+    out = []
+    for tok, (a, b) in zip(display_tokens, spans):
+        if b <= a:
+            continue
+        out.append({"text": tok, "start": spoken_words[a]["start"], "end": spoken_words[b - 1]["end"]})
+    return out
+
+
 def synth_beat(beat, cfg, vdir):
     mp3 = os.path.join(vdir, beat["id"] + ".mp3")
     meta_path = os.path.join(vdir, beat["id"] + ".json")
     lang = cfg.get("lang", "vi-VN")
-    engine_sig = f"{cfg.get('tts_engine', 'google')}:{cfg['voice']}:{cfg.get('rate', '1.0')}:{lang}"
+    pronounce = cfg.get("pronounce") or {}
+    psig = hashlib.sha1(json.dumps(pronounce, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:8]
+    spoken_text, _ = apply_pronounce(beat["text"], pronounce)
+    engine_sig = f"{cfg.get('tts_engine', 'google')}:{cfg['voice']}:{cfg.get('rate', '1.0')}:{lang}:{psig}"
     if os.path.exists(meta_path) and os.path.exists(mp3) and os.path.getsize(mp3) > 1000:
         info = json.load(open(meta_path, encoding="utf-8"))
         if info.get("sig") == engine_sig:
@@ -99,7 +133,7 @@ def synth_beat(beat, cfg, vdir):
             if not voice:
                 continue
             try:
-                words = synth_google(beat["text"], voice, lang, cfg.get("rate", "1.0"), mp3)
+                words = synth_google(spoken_text, voice, lang, cfg.get("rate", "1.0"), mp3)
                 used = "google-tts:" + voice
                 break
             except Exception as e:
@@ -111,7 +145,7 @@ def synth_beat(beat, cfg, vdir):
             else:
                 voice = cfg.get("edge_voice_alt") or "vi-VN-NamMinhNeural"
             try:
-                words = asyncio.run(synth_edge(beat["text"], voice, cfg.get("edge_rate", "+0%"), mp3))
+                words = asyncio.run(synth_edge(spoken_text, voice, cfg.get("edge_rate", "+0%"), mp3))
                 used = "edge-tts:" + voice
                 break
             except Exception as e:
@@ -119,7 +153,7 @@ def synth_beat(beat, cfg, vdir):
                 time.sleep(1.5)
     if used is None:
         from gtts import gTTS
-        gTTS(beat["text"], lang=lang.split("-")[0]).save(mp3)
+        gTTS(spoken_text, lang=lang.split("-")[0]).save(mp3)
         used = "gtts"
         words = []
     info = {"id": beat["id"], "engine": used, "sig": engine_sig, "mp3": mp3, "words": words, "fresh": True}
@@ -197,9 +231,15 @@ def main():
             entry["end"] = round(start + dur, 3)
             entry["wav"] = wav
             entry["engine"] = info.get("engine")
+            pronounce = run_cfg.get("pronounce") or {}
+            spoken_text, spans = apply_pronounce(beat["text"], pronounce)
+            display_tokens = beat["text"].split()
+            spoken_tokens = spoken_text.split()
             words = info["words"]
-            if not words:
-                words = estimate_word_times(beat["text"], dur)
+            if not words or len(words) != len(spoken_tokens):
+                words = estimate_word_times(spoken_text, dur)
+            if spans:
+                words = fold_words(display_tokens, words, spans)
             entry["words"] = [{"text": w["text"], "start": round(start + w["start"], 3),
                                "end": round(start + w["end"], 3)} for w in words]
             cursor = entry["end"] + float(beat.get("gap", 0.6))

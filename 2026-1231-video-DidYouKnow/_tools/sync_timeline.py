@@ -13,7 +13,7 @@ import runlib
 
 
 def main(argv=None):
-    run_id, _rest = runlib.pop_run_arg(list(argv or []))
+    run_id, _rest = runlib.pop_run_arg(list(sys.argv[1:] if argv is None else argv))
     rid, p, run, _script = runlib.load_run(run_id)
     src = os.path.join(p["01_script"], "timeline.json")
     if not os.path.exists(src):

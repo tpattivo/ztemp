@@ -15,6 +15,6 @@ skeleton in [`../_templates/run/run.json`](../_templates/run/run.json)).
 | Where do facts and figures come from? | Each run's ledger `run/<id>/sources.md`; every fact slide displays its source. |
 | What "done" looks like? | Stage checks pass in order; final MP4s/posters in `run/<id>/out/` meet `run.json` output specs, H.264 + AAC, ≈−14 LUFS / ≤−1 dBTP; preview-first checked; credits rule respected. |
 | Who else touches this? | Evotek party organisers (consume the MP4s/posters); agents (read `AGENTS.md` → `run/CONTEXT.md` → stage contracts). |
-| Preview-first decision (2027-01-01) | Render a 480p preview first (settings from `run.json` `preview`); render full resolution only after it passes. |
+| Preview-first decision (2027-01-01, clarified 2027-01-01) | Every render outputs a 480p preview (settings from `run.json` `preview`) for a **human** to review; the pass stops there. Full resolution (1080p) is rendered only when the human explicitly says so after watching the preview — an agent cannot approve it itself. |
 | Media & key decisions (2027-01-01) | `*.mp4` git-ignored; `.env` tracked at `setup/.env`; `.env.local` ignored; skills project-only in `.agents/skills/`, engines vendored under `tools/`. |
 | Restructure decision (2027-01-01) | ICM Pipeline + per-run shelf: `stages/` holds factory contracts, `run/` holds products, `tools/` and `.agents/skills/` stay at root on purpose (see `../CONTEXT.md`). |

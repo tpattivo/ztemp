@@ -5,7 +5,7 @@ Every run lives in `run/<YYMMDD-short-desc>/` and owns `run.json` (its parameter
 voice, speed, cuts, output specs) plus `script.json`, `sources.md` and its stage folders.
 
 Run from the workspace root:
-    python -I _tools/runlib.py --run 261231-vi-1p5x-main-vintage --speed
+    python -I _tools/runlib.py --run 270101-vi-1p25x-main-vintage --speed
     python -I _tools/runlib.py --ffmpeg-dir
 
 ffmpeg/ffprobe resolve portably: environment variable FFMPEG_BIN / FFPROBE_BIN, then the same

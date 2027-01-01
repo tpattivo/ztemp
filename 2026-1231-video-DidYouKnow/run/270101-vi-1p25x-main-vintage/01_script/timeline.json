@@ -1,7 +1,7 @@
 {
  "title": "Bạn Có Biết? 2026",
- "duration": 279.608,
- "speed": 1.5,
+ "duration": 277.4,
+ "speed": 1.25,
  "beats": [
   {
    "id": "B0",
@@ -19,86 +19,86 @@
     {
      "text": "Bạn",
      "start": 4.62,
-     "end": 4.82
+     "end": 4.807
     },
     {
      "text": "có",
-     "start": 4.82,
-     "end": 4.953
+     "start": 4.807,
+     "end": 4.932
     },
     {
      "text": "biết?",
-     "start": 4.953,
-     "end": 5.219
+     "start": 4.932,
+     "end": 5.182
     },
     {
      "text": "Chúng",
-     "start": 5.219,
-     "end": 5.551
+     "start": 5.182,
+     "end": 5.494
     },
     {
      "text": "ta",
-     "start": 5.551,
-     "end": 5.684
+     "start": 5.494,
+     "end": 5.619
     },
     {
      "text": "đang",
-     "start": 5.684,
-     "end": 5.95
+     "start": 5.619,
+     "end": 5.868
     },
     {
      "text": "sống",
-     "start": 5.95,
-     "end": 6.216
+     "start": 5.868,
+     "end": 6.118
     },
     {
      "text": "trong",
-     "start": 6.216,
-     "end": 6.549
+     "start": 6.118,
+     "end": 6.431
     },
     {
      "text": "thời",
-     "start": 6.549,
-     "end": 6.815
+     "start": 6.431,
+     "end": 6.68
     },
     {
      "text": "đại",
-     "start": 6.815,
-     "end": 7.014
+     "start": 6.68,
+     "end": 6.868
     },
     {
      "text": "tăng",
-     "start": 7.014,
-     "end": 7.28
+     "start": 6.868,
+     "end": 7.117
     },
     {
      "text": "trưởng",
-     "start": 7.28,
-     "end": 7.679
+     "start": 7.117,
+     "end": 7.492
     },
     {
      "text": "theo",
-     "start": 7.679,
-     "end": 7.945
+     "start": 7.492,
+     "end": 7.742
     },
     {
      "text": "cấp",
-     "start": 7.945,
-     "end": 8.145
+     "start": 7.742,
+     "end": 7.929
     },
     {
      "text": "số",
-     "start": 8.145,
-     "end": 8.278
+     "start": 7.929,
+     "end": 8.054
     },
     {
      "text": "nhân.",
-     "start": 8.278,
-     "end": 8.544
+     "start": 8.054,
+     "end": 8.304
     }
    ],
    "start": 4.5,
-   "end": 8.724,
+   "end": 8.484,
    "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
   },
   {
@@ -108,302 +108,302 @@
    "words": [
     {
      "text": "Năm",
-     "start": 9.344,
-     "end": 9.67
+     "start": 9.104,
+     "end": 9.409
     },
     {
      "text": "1984,",
-     "start": 9.67,
-     "end": 9.779
+     "start": 9.409,
+     "end": 9.51
     },
     {
      "text": "thế",
-     "start": 9.779,
-     "end": 10.104
+     "start": 9.51,
+     "end": 9.815
     },
     {
      "text": "giới",
-     "start": 10.104,
-     "end": 10.539
+     "start": 9.815,
+     "end": 10.222
     },
     {
      "text": "chỉ",
-     "start": 10.539,
-     "end": 10.865
+     "start": 10.222,
+     "end": 10.526
     },
     {
      "text": "có",
-     "start": 10.865,
-     "end": 11.082
+     "start": 10.526,
+     "end": 10.729
     },
     {
      "text": "khoảng",
-     "start": 11.082,
-     "end": 11.734
+     "start": 10.729,
+     "end": 11.339
     },
     {
      "text": "một",
-     "start": 11.734,
-     "end": 12.06
+     "start": 11.339,
+     "end": 11.644
     },
     {
      "text": "nghìn",
-     "start": 12.06,
-     "end": 12.603
+     "start": 11.644,
+     "end": 12.152
     },
     {
      "text": "thiết",
-     "start": 12.603,
-     "end": 13.146
+     "start": 12.152,
+     "end": 12.66
     },
     {
      "text": "bị",
-     "start": 13.146,
-     "end": 13.363
+     "start": 12.66,
+     "end": 12.863
     },
     {
      "text": "kết",
-     "start": 13.363,
-     "end": 13.689
+     "start": 12.863,
+     "end": 13.168
     },
     {
      "text": "nối",
-     "start": 13.689,
-     "end": 14.015
+     "start": 13.168,
+     "end": 13.472
     },
     {
      "text": "mạng.",
-     "start": 14.015,
-     "end": 14.45
+     "start": 13.472,
+     "end": 13.879
     },
     {
      "text": "Năm",
-     "start": 14.45,
-     "end": 14.775
+     "start": 13.879,
+     "end": 14.184
     },
     {
      "text": "1992:",
-     "start": 14.775,
-     "end": 14.884
+     "start": 14.184,
+     "end": 14.285
     },
     {
      "text": "một",
-     "start": 14.884,
-     "end": 15.21
+     "start": 14.285,
+     "end": 14.59
     },
     {
      "text": "triệu.",
-     "start": 15.21,
-     "end": 15.753
+     "start": 14.59,
+     "end": 15.098
     },
     {
      "text": "Năm",
-     "start": 15.753,
-     "end": 16.079
+     "start": 15.098,
+     "end": 15.403
     },
     {
      "text": "2008:",
-     "start": 16.079,
-     "end": 16.188
+     "start": 15.403,
+     "end": 15.504
     },
     {
      "text": "một",
-     "start": 16.188,
-     "end": 16.513
+     "start": 15.504,
+     "end": 15.809
     },
     {
      "text": "tỷ.",
-     "start": 16.513,
-     "end": 16.731
+     "start": 15.809,
+     "end": 16.012
     },
     {
      "text": "Còn",
-     "start": 16.731,
-     "end": 17.057
+     "start": 16.012,
+     "end": 16.317
     },
     {
      "text": "hôm",
-     "start": 17.057,
-     "end": 17.382
+     "start": 16.317,
+     "end": 16.622
     },
     {
      "text": "nay,",
-     "start": 17.382,
-     "end": 17.708
+     "start": 16.622,
+     "end": 16.927
     },
     {
      "text": "hơn",
-     "start": 17.708,
-     "end": 18.034
+     "start": 16.927,
+     "end": 17.231
     },
     {
      "text": "hai",
-     "start": 18.034,
-     "end": 18.36
+     "start": 17.231,
+     "end": 17.536
     },
     {
      "text": "mươi",
-     "start": 18.36,
-     "end": 18.795
+     "start": 17.536,
+     "end": 17.942
     },
     {
      "text": "tỷ",
-     "start": 18.795,
-     "end": 19.012
+     "start": 17.942,
+     "end": 18.146
     },
     {
      "text": "thiết",
-     "start": 19.012,
-     "end": 19.555
+     "start": 18.146,
+     "end": 18.654
     },
     {
      "text": "bị",
-     "start": 19.555,
-     "end": 19.772
+     "start": 18.654,
+     "end": 18.857
     },
     {
      "text": "đang",
-     "start": 19.772,
-     "end": 20.207
+     "start": 18.857,
+     "end": 19.263
     },
     {
      "text": "kết",
-     "start": 20.207,
-     "end": 20.533
+     "start": 19.263,
+     "end": 19.568
     },
     {
      "text": "nối,",
-     "start": 20.533,
-     "end": 20.859
+     "start": 19.568,
+     "end": 19.873
     },
     {
      "text": "và",
-     "start": 20.859,
-     "end": 21.076
+     "start": 19.873,
+     "end": 20.076
     },
     {
      "text": "gần",
-     "start": 21.076,
-     "end": 21.402
+     "start": 20.076,
+     "end": 20.381
     },
     {
      "text": "ba",
-     "start": 21.402,
-     "end": 21.619
+     "start": 20.381,
+     "end": 20.584
     },
     {
      "text": "phần",
-     "start": 21.619,
-     "end": 22.054
+     "start": 20.584,
+     "end": 20.99
     },
     {
      "text": "tư",
-     "start": 22.054,
-     "end": 22.271
+     "start": 20.99,
+     "end": 21.193
     },
     {
      "text": "dân",
-     "start": 22.271,
-     "end": 22.597
+     "start": 21.193,
+     "end": 21.498
     },
     {
      "text": "số",
-     "start": 22.597,
-     "end": 22.814
+     "start": 21.498,
+     "end": 21.701
     },
     {
      "text": "thế",
-     "start": 22.814,
-     "end": 23.14
+     "start": 21.701,
+     "end": 22.006
     },
     {
      "text": "giới",
-     "start": 23.14,
-     "end": 23.574
+     "start": 22.006,
+     "end": 22.413
     },
     {
      "text": "đã",
-     "start": 23.574,
-     "end": 23.792
+     "start": 22.413,
+     "end": 22.616
     },
     {
      "text": "lên",
-     "start": 23.792,
-     "end": 24.117
+     "start": 22.616,
+     "end": 22.92
     },
     {
      "text": "mạng.",
-     "start": 24.117,
-     "end": 24.552
+     "start": 22.92,
+     "end": 23.327
     },
     {
      "text": "Nhưng",
-     "start": 24.552,
-     "end": 25.095
+     "start": 23.327,
+     "end": 23.835
     },
     {
      "text": "vẫn",
-     "start": 25.095,
-     "end": 25.421
+     "start": 23.835,
+     "end": 24.14
     },
     {
      "text": "còn",
-     "start": 25.421,
-     "end": 25.747
+     "start": 24.14,
+     "end": 24.444
     },
     {
      "text": "hai",
-     "start": 25.747,
-     "end": 26.073
+     "start": 24.444,
+     "end": 24.749
     },
     {
      "text": "phẩy",
-     "start": 26.073,
-     "end": 26.507
+     "start": 24.749,
+     "end": 25.155
     },
     {
      "text": "hai",
-     "start": 26.507,
-     "end": 26.833
+     "start": 25.155,
+     "end": 25.46
     },
     {
      "text": "tỷ",
-     "start": 26.833,
-     "end": 27.05
+     "start": 25.46,
+     "end": 25.663
     },
     {
      "text": "người",
-     "start": 27.05,
-     "end": 27.594
+     "start": 25.663,
+     "end": 26.171
     },
     {
      "text": "chưa",
-     "start": 27.594,
-     "end": 28.028
+     "start": 26.171,
+     "end": 26.578
     },
     {
      "text": "từng",
-     "start": 28.028,
-     "end": 28.463
+     "start": 26.578,
+     "end": 26.984
     },
     {
      "text": "chạm",
-     "start": 28.463,
-     "end": 28.897
+     "start": 26.984,
+     "end": 27.39
     },
     {
      "text": "tới",
-     "start": 28.897,
-     "end": 29.223
+     "start": 27.39,
+     "end": 27.695
     },
     {
      "text": "internet.",
-     "start": 29.223,
-     "end": 30.092
+     "start": 27.695,
+     "end": 28.508
     }
    ],
-   "start": 9.224,
-   "end": 30.272,
+   "start": 8.984,
+   "end": 28.688,
    "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
   },
   {
@@ -413,422 +413,422 @@
    "words": [
     {
      "text": "Hãy",
-     "start": 30.892,
-     "end": 31.184
+     "start": 29.308,
+     "end": 29.596
     },
     {
      "text": "nhìn",
-     "start": 31.184,
-     "end": 31.573
+     "start": 29.596,
+     "end": 29.981
     },
     {
      "text": "vào",
-     "start": 31.573,
-     "end": 31.864
+     "start": 29.981,
+     "end": 30.269
     },
     {
      "text": "tốc",
-     "start": 31.864,
-     "end": 32.156
+     "start": 30.269,
+     "end": 30.558
     },
     {
      "text": "độ.",
-     "start": 32.156,
-     "end": 32.351
+     "start": 30.558,
+     "end": 30.75
     },
     {
      "text": "Radio",
-     "start": 32.351,
-     "end": 32.837
+     "start": 30.75,
+     "end": 31.231
     },
     {
      "text": "cần",
-     "start": 32.837,
-     "end": 33.128
+     "start": 31.231,
+     "end": 31.519
     },
     {
      "text": "ba",
-     "start": 33.128,
-     "end": 33.323
+     "start": 31.519,
+     "end": 31.711
     },
     {
      "text": "mươi",
-     "start": 33.323,
-     "end": 33.712
+     "start": 31.711,
+     "end": 32.096
     },
     {
      "text": "tám",
-     "start": 33.712,
-     "end": 34.004
+     "start": 32.096,
+     "end": 32.384
     },
     {
      "text": "năm",
-     "start": 34.004,
-     "end": 34.295
+     "start": 32.384,
+     "end": 32.672
     },
     {
      "text": "để",
-     "start": 34.295,
-     "end": 34.49
+     "start": 32.672,
+     "end": 32.865
     },
     {
      "text": "đến",
-     "start": 34.49,
-     "end": 34.782
+     "start": 32.865,
+     "end": 33.153
     },
     {
      "text": "với",
-     "start": 34.782,
-     "end": 35.073
+     "start": 33.153,
+     "end": 33.441
     },
     {
      "text": "năm",
-     "start": 35.073,
-     "end": 35.365
+     "start": 33.441,
+     "end": 33.73
     },
     {
      "text": "mươi",
-     "start": 35.365,
-     "end": 35.754
+     "start": 33.73,
+     "end": 34.114
     },
     {
      "text": "triệu",
-     "start": 35.754,
-     "end": 36.24
+     "start": 34.114,
+     "end": 34.595
     },
     {
      "text": "người.",
-     "start": 36.24,
-     "end": 36.726
+     "start": 34.595,
+     "end": 35.076
     },
     {
      "text": "Tivi:",
-     "start": 36.726,
-     "end": 37.115
+     "start": 35.076,
+     "end": 35.46
     },
     {
      "text": "mười",
-     "start": 37.115,
-     "end": 37.504
+     "start": 35.46,
+     "end": 35.845
     },
     {
      "text": "ba",
-     "start": 37.504,
-     "end": 37.699
+     "start": 35.845,
+     "end": 36.037
     },
     {
      "text": "năm.",
-     "start": 37.699,
-     "end": 37.99
+     "start": 36.037,
+     "end": 36.325
     },
     {
      "text": "Internet:",
-     "start": 37.99,
-     "end": 38.768
+     "start": 36.325,
+     "end": 37.094
     },
     {
      "text": "bốn",
-     "start": 38.768,
-     "end": 39.06
+     "start": 37.094,
+     "end": 37.383
     },
     {
      "text": "năm.",
-     "start": 39.06,
-     "end": 39.352
+     "start": 37.383,
+     "end": 37.671
     },
     {
      "text": "iPhone:",
-     "start": 39.352,
-     "end": 39.935
+     "start": 37.671,
+     "end": 38.248
     },
     {
      "text": "ba",
-     "start": 39.935,
-     "end": 40.13
+     "start": 38.248,
+     "end": 38.44
     },
     {
      "text": "năm.",
-     "start": 40.13,
-     "end": 40.421
+     "start": 38.44,
+     "end": 38.728
     },
     {
      "text": "ChatGPT",
-     "start": 40.421,
-     "end": 41.102
+     "start": 38.728,
+     "end": 39.401
     },
     {
      "text": "chỉ",
-     "start": 41.102,
-     "end": 41.394
+     "start": 39.401,
+     "end": 39.69
     },
     {
      "text": "mất",
-     "start": 41.394,
-     "end": 41.685
+     "start": 39.69,
+     "end": 39.978
     },
     {
      "text": "hai",
-     "start": 41.685,
-     "end": 41.977
+     "start": 39.978,
+     "end": 40.267
     },
     {
      "text": "tháng",
-     "start": 41.977,
-     "end": 42.463
+     "start": 40.267,
+     "end": 40.747
     },
     {
      "text": "để",
-     "start": 42.463,
-     "end": 42.658
+     "start": 40.747,
+     "end": 40.939
     },
     {
      "text": "có",
-     "start": 42.658,
-     "end": 42.852
+     "start": 40.939,
+     "end": 41.132
     },
     {
      "text": "một",
-     "start": 42.852,
-     "end": 43.144
+     "start": 41.132,
+     "end": 41.42
     },
     {
      "text": "trăm",
-     "start": 43.144,
-     "end": 43.533
+     "start": 41.42,
+     "end": 41.805
     },
     {
      "text": "triệu",
-     "start": 43.533,
-     "end": 44.019
+     "start": 41.805,
+     "end": 42.285
     },
     {
      "text": "người",
-     "start": 44.019,
-     "end": 44.505
+     "start": 42.285,
+     "end": 42.766
     },
     {
      "text": "dùng.",
-     "start": 44.505,
-     "end": 44.894
+     "start": 42.766,
+     "end": 43.15
     },
     {
      "text": "Đến",
-     "start": 44.894,
-     "end": 45.186
+     "start": 43.15,
+     "end": 43.439
     },
     {
      "text": "tháng",
-     "start": 45.186,
-     "end": 45.672
+     "start": 43.439,
+     "end": 43.919
     },
     {
      "text": "hai",
-     "start": 45.672,
-     "end": 45.964
+     "start": 43.919,
+     "end": 44.208
     },
     {
      "text": "năm",
-     "start": 45.964,
-     "end": 46.256
+     "start": 44.208,
+     "end": 44.496
     },
     {
      "text": "2026,",
-     "start": 46.256,
-     "end": 46.353
+     "start": 44.496,
+     "end": 44.592
     },
     {
      "text": "con",
-     "start": 46.353,
-     "end": 46.645
+     "start": 44.592,
+     "end": 44.881
     },
     {
      "text": "số",
-     "start": 46.645,
-     "end": 46.839
+     "start": 44.881,
+     "end": 45.073
     },
     {
      "text": "đó",
-     "start": 46.839,
-     "end": 47.034
+     "start": 45.073,
+     "end": 45.265
     },
     {
      "text": "là",
-     "start": 47.034,
-     "end": 47.228
+     "start": 45.265,
+     "end": 45.457
     },
     {
      "text": "chín",
-     "start": 47.228,
-     "end": 47.617
+     "start": 45.457,
+     "end": 45.842
     },
     {
      "text": "trăm",
-     "start": 47.617,
-     "end": 48.006
+     "start": 45.842,
+     "end": 46.226
     },
     {
      "text": "triệu",
-     "start": 48.006,
-     "end": 48.492
+     "start": 46.226,
+     "end": 46.707
     },
     {
      "text": "người",
-     "start": 48.492,
-     "end": 48.978
+     "start": 46.707,
+     "end": 47.188
     },
     {
      "text": "mỗi",
-     "start": 48.978,
-     "end": 49.27
+     "start": 47.188,
+     "end": 47.476
     },
     {
      "text": "tuần.",
-     "start": 49.27,
-     "end": 49.659
+     "start": 47.476,
+     "end": 47.861
     },
     {
      "text": "AI",
-     "start": 49.659,
-     "end": 49.853
+     "start": 47.861,
+     "end": 48.245
     },
     {
      "text": "tạo",
-     "start": 49.853,
-     "end": 50.145
+     "start": 48.245,
+     "end": 48.533
     },
     {
      "text": "sinh",
-     "start": 50.145,
-     "end": 50.534
+     "start": 48.533,
+     "end": 48.918
     },
     {
      "text": "đạt",
-     "start": 50.534,
-     "end": 50.826
+     "start": 48.918,
+     "end": 49.206
     },
     {
      "text": "tỷ",
-     "start": 50.826,
-     "end": 51.02
+     "start": 49.206,
+     "end": 49.399
     },
     {
      "text": "lệ",
-     "start": 51.02,
-     "end": 51.215
+     "start": 49.399,
+     "end": 49.591
     },
     {
      "text": "sử",
-     "start": 51.215,
-     "end": 51.409
+     "start": 49.591,
+     "end": 49.783
     },
     {
      "text": "dụng",
-     "start": 51.409,
-     "end": 51.798
+     "start": 49.783,
+     "end": 50.168
     },
     {
      "text": "năm",
-     "start": 51.798,
-     "end": 52.09
+     "start": 50.168,
+     "end": 50.456
     },
     {
      "text": "mươi",
-     "start": 52.09,
-     "end": 52.479
+     "start": 50.456,
+     "end": 50.84
     },
     {
      "text": "ba",
-     "start": 52.479,
-     "end": 52.673
+     "start": 50.84,
+     "end": 51.033
     },
     {
      "text": "phần",
-     "start": 52.673,
-     "end": 53.062
+     "start": 51.033,
+     "end": 51.417
     },
     {
      "text": "trăm",
-     "start": 53.062,
-     "end": 53.451
+     "start": 51.417,
+     "end": 51.802
     },
     {
      "text": "dân",
-     "start": 53.451,
-     "end": 53.743
+     "start": 51.802,
+     "end": 52.09
     },
     {
      "text": "số",
-     "start": 53.743,
-     "end": 53.938
+     "start": 52.09,
+     "end": 52.282
     },
     {
      "text": "chỉ",
-     "start": 53.938,
-     "end": 54.229
+     "start": 52.282,
+     "end": 52.571
     },
     {
      "text": "trong",
-     "start": 54.229,
-     "end": 54.715
+     "start": 52.571,
+     "end": 53.051
     },
     {
      "text": "ba",
-     "start": 54.715,
-     "end": 54.91
+     "start": 53.051,
+     "end": 53.244
     },
     {
      "text": "năm,",
-     "start": 54.91,
-     "end": 55.202
+     "start": 53.244,
+     "end": 53.532
     },
     {
      "text": "nhanh",
-     "start": 55.202,
-     "end": 55.688
+     "start": 53.532,
+     "end": 54.013
     },
     {
      "text": "hơn",
-     "start": 55.688,
-     "end": 55.98
+     "start": 54.013,
+     "end": 54.301
     },
     {
      "text": "bất",
-     "start": 55.98,
-     "end": 56.271
+     "start": 54.301,
+     "end": 54.589
     },
     {
      "text": "kỳ",
-     "start": 56.271,
-     "end": 56.466
+     "start": 54.589,
+     "end": 54.782
     },
     {
      "text": "công",
-     "start": 56.466,
-     "end": 56.855
+     "start": 54.782,
+     "end": 55.166
     },
     {
      "text": "nghệ",
-     "start": 56.855,
-     "end": 57.244
+     "start": 55.166,
+     "end": 55.551
     },
     {
      "text": "nào",
-     "start": 57.244,
-     "end": 57.535
+     "start": 55.551,
+     "end": 55.839
     },
     {
      "text": "trước",
-     "start": 57.535,
-     "end": 58.022
+     "start": 55.839,
+     "end": 56.32
     },
     {
      "text": "đó.",
-     "start": 58.022,
-     "end": 58.216
+     "start": 56.32,
+     "end": 56.512
     }
    ],
-   "start": 30.772,
-   "end": 58.396,
+   "start": 29.188,
+   "end": 56.692,
    "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
   },
   {
@@ -838,142 +838,142 @@
    "words": [
     {
      "text": "Cứ",
-     "start": 59.116,
-     "end": 59.299
+     "start": 57.412,
+     "end": 57.591
     },
     {
      "text": "năm",
-     "start": 59.299,
-     "end": 59.573
+     "start": 57.591,
+     "end": 57.859
     },
     {
      "text": "doanh",
-     "start": 59.573,
-     "end": 60.03
+     "start": 57.859,
+     "end": 58.306
     },
     {
      "text": "nghiệp,",
-     "start": 60.03,
-     "end": 60.579
+     "start": 58.306,
+     "end": 58.843
     },
     {
      "text": "hơn",
-     "start": 60.579,
-     "end": 60.854
+     "start": 58.843,
+     "end": 59.111
     },
     {
      "text": "bốn",
-     "start": 60.854,
-     "end": 61.128
+     "start": 59.111,
+     "end": 59.379
     },
     {
      "text": "đã",
-     "start": 61.128,
-     "end": 61.311
+     "start": 59.379,
+     "end": 59.558
     },
     {
      "text": "dùng",
-     "start": 61.311,
-     "end": 61.677
+     "start": 59.558,
+     "end": 59.916
     },
     {
      "text": "AI.",
-     "start": 61.677,
-     "end": 61.859
+     "start": 59.916,
+     "end": 60.273
     },
     {
      "text": "Ở",
-     "start": 61.859,
-     "end": 61.951
+     "start": 60.273,
+     "end": 60.363
     },
     {
      "text": "Mỹ,",
-     "start": 61.951,
-     "end": 62.134
+     "start": 60.363,
+     "end": 60.542
     },
     {
      "text": "tám",
-     "start": 62.134,
-     "end": 62.408
+     "start": 60.542,
+     "end": 60.81
     },
     {
      "text": "trên",
-     "start": 62.408,
-     "end": 62.774
+     "start": 60.81,
+     "end": 61.168
     },
     {
      "text": "mười",
-     "start": 62.774,
-     "end": 63.14
+     "start": 61.168,
+     "end": 61.525
     },
     {
      "text": "học",
-     "start": 63.14,
-     "end": 63.414
+     "start": 61.525,
+     "end": 61.794
     },
     {
      "text": "sinh",
-     "start": 63.414,
-     "end": 63.78
+     "start": 61.794,
+     "end": 62.151
     },
     {
      "text": "dùng",
-     "start": 63.78,
-     "end": 64.146
+     "start": 62.151,
+     "end": 62.509
     },
     {
      "text": "AI",
-     "start": 64.146,
-     "end": 64.329
+     "start": 62.509,
+     "end": 62.867
     },
     {
      "text": "cho",
-     "start": 64.329,
-     "end": 64.603
+     "start": 62.867,
+     "end": 63.135
     },
     {
      "text": "việc",
-     "start": 64.603,
-     "end": 64.969
+     "start": 63.135,
+     "end": 63.493
     },
     {
      "text": "học.",
-     "start": 64.969,
-     "end": 65.243
+     "start": 63.493,
+     "end": 63.761
     },
     {
      "text": "Và",
-     "start": 65.243,
-     "end": 65.426
+     "start": 63.761,
+     "end": 63.94
     },
     {
      "text": "AI",
-     "start": 65.426,
-     "end": 65.609
+     "start": 63.94,
+     "end": 64.297
     },
     {
      "text": "không",
-     "start": 65.609,
-     "end": 66.066
+     "start": 64.297,
+     "end": 64.744
     },
     {
      "text": "chỉ",
-     "start": 66.066,
-     "end": 66.34
+     "start": 64.744,
+     "end": 65.013
     },
     {
      "text": "viết",
-     "start": 66.34,
-     "end": 66.706
+     "start": 65.013,
+     "end": 65.37
     },
     {
      "text": "code.",
-     "start": 66.706,
-     "end": 67.072
+     "start": 65.37,
+     "end": 65.728
     }
    ],
-   "start": 58.996,
-   "end": 67.252,
+   "start": 57.292,
+   "end": 65.908,
    "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
   },
   {
@@ -983,287 +983,287 @@
    "words": [
     {
      "text": "Các",
-     "start": 67.872,
-     "end": 68.086
+     "start": 66.528,
+     "end": 66.739
     },
     {
      "text": "mô",
-     "start": 68.086,
-     "end": 68.229
+     "start": 66.739,
+     "end": 66.88
     },
     {
      "text": "hình",
-     "start": 68.229,
-     "end": 68.514
+     "start": 66.88,
+     "end": 67.162
     },
     {
      "text": "hàng",
-     "start": 68.514,
-     "end": 68.799
+     "start": 67.162,
+     "end": 67.444
     },
     {
      "text": "đầu",
-     "start": 68.799,
-     "end": 69.013
+     "start": 67.444,
+     "end": 67.655
     },
     {
      "text": "đã",
-     "start": 69.013,
-     "end": 69.155
+     "start": 67.655,
+     "end": 67.796
     },
     {
      "text": "đoạt",
-     "start": 69.155,
-     "end": 69.441
+     "start": 67.796,
+     "end": 68.078
     },
     {
      "text": "huy",
-     "start": 69.441,
-     "end": 69.655
+     "start": 68.078,
+     "end": 68.289
     },
     {
      "text": "chương",
-     "start": 69.655,
-     "end": 70.082
+     "start": 68.289,
+     "end": 68.712
     },
     {
      "text": "vàng",
-     "start": 70.082,
-     "end": 70.368
+     "start": 68.712,
+     "end": 68.993
     },
     {
      "text": "Olympic",
-     "start": 70.368,
-     "end": 70.867
+     "start": 68.993,
+     "end": 69.486
     },
     {
      "text": "Toán",
-     "start": 70.867,
-     "end": 71.152
+     "start": 69.486,
+     "end": 69.768
     },
     {
      "text": "học.",
-     "start": 71.152,
-     "end": 71.366
+     "start": 69.768,
+     "end": 69.979
     },
     {
      "text": "Cơ",
-     "start": 71.366,
-     "end": 71.509
+     "start": 69.979,
+     "end": 70.12
     },
     {
      "text": "quan",
-     "start": 71.509,
-     "end": 71.794
+     "start": 70.12,
+     "end": 70.402
     },
     {
      "text": "Quản",
-     "start": 71.794,
-     "end": 72.079
+     "start": 70.402,
+     "end": 70.684
     },
     {
      "text": "lý",
-     "start": 72.079,
-     "end": 72.222
+     "start": 70.684,
+     "end": 70.825
     },
     {
      "text": "Thực",
-     "start": 72.222,
-     "end": 72.507
+     "start": 70.825,
+     "end": 71.106
     },
     {
      "text": "phẩm",
-     "start": 72.507,
-     "end": 72.792
+     "start": 71.106,
+     "end": 71.388
     },
     {
      "text": "và",
-     "start": 72.792,
-     "end": 72.935
+     "start": 71.388,
+     "end": 71.529
     },
     {
      "text": "Dược",
-     "start": 72.935,
-     "end": 73.22
+     "start": 71.529,
+     "end": 71.811
     },
     {
      "text": "phẩm",
-     "start": 73.22,
-     "end": 73.505
+     "start": 71.811,
+     "end": 72.093
     },
     {
      "text": "Mỹ",
-     "start": 73.505,
-     "end": 73.648
+     "start": 72.093,
+     "end": 72.233
     },
     {
      "text": "đã",
-     "start": 73.648,
-     "end": 73.79
+     "start": 72.233,
+     "end": 72.374
     },
     {
      "text": "phê",
-     "start": 73.79,
-     "end": 74.004
+     "start": 72.374,
+     "end": 72.586
     },
     {
      "text": "duyệt",
-     "start": 74.004,
-     "end": 74.361
+     "start": 72.586,
+     "end": 72.938
     },
     {
      "text": "hơn",
-     "start": 74.361,
-     "end": 74.575
+     "start": 72.938,
+     "end": 73.149
     },
     {
      "text": "hai",
-     "start": 74.575,
-     "end": 74.789
+     "start": 73.149,
+     "end": 73.36
     },
     {
      "text": "trăm",
-     "start": 74.789,
-     "end": 75.074
+     "start": 73.36,
+     "end": 73.642
     },
     {
      "text": "hai",
-     "start": 75.074,
-     "end": 75.288
+     "start": 73.642,
+     "end": 73.854
     },
     {
      "text": "mươi",
-     "start": 75.288,
-     "end": 75.573
+     "start": 73.854,
+     "end": 74.135
     },
     {
      "text": "ba",
-     "start": 75.573,
-     "end": 75.716
+     "start": 74.135,
+     "end": 74.276
     },
     {
      "text": "thiết",
-     "start": 75.716,
-     "end": 76.072
+     "start": 74.276,
+     "end": 74.628
     },
     {
      "text": "bị",
-     "start": 76.072,
-     "end": 76.215
+     "start": 74.628,
+     "end": 74.769
     },
     {
      "text": "y",
-     "start": 76.215,
-     "end": 76.286
+     "start": 74.769,
+     "end": 74.84
     },
     {
      "text": "tế",
-     "start": 76.286,
-     "end": 76.429
+     "start": 74.84,
+     "end": 74.98
     },
     {
      "text": "ứng",
-     "start": 76.429,
-     "end": 76.643
+     "start": 74.98,
+     "end": 75.192
     },
     {
      "text": "dụng",
-     "start": 76.643,
-     "end": 76.928
+     "start": 75.192,
+     "end": 75.474
     },
     {
      "text": "AI.",
-     "start": 76.928,
-     "end": 77.07
+     "start": 75.474,
+     "end": 75.755
     },
     {
      "text": "Khoảng",
-     "start": 77.07,
-     "end": 77.498
+     "start": 75.755,
+     "end": 76.178
     },
     {
      "text": "cách",
-     "start": 77.498,
-     "end": 77.783
+     "start": 76.178,
+     "end": 76.46
     },
     {
      "text": "năng",
-     "start": 77.783,
-     "end": 78.069
+     "start": 76.46,
+     "end": 76.741
     },
     {
      "text": "lực",
-     "start": 78.069,
-     "end": 78.283
+     "start": 76.741,
+     "end": 76.953
     },
     {
      "text": "giữa",
-     "start": 78.283,
-     "end": 78.568
+     "start": 76.953,
+     "end": 77.235
     },
     {
      "text": "Mỹ",
-     "start": 78.568,
-     "end": 78.71
+     "start": 77.235,
+     "end": 77.375
     },
     {
      "text": "và",
-     "start": 78.71,
-     "end": 78.853
+     "start": 77.375,
+     "end": 77.516
     },
     {
      "text": "Trung",
-     "start": 78.853,
-     "end": 79.21
+     "start": 77.516,
+     "end": 77.868
     },
     {
      "text": "Quốc",
-     "start": 79.21,
-     "end": 79.495
+     "start": 77.868,
+     "end": 78.15
     },
     {
      "text": "giờ",
-     "start": 79.495,
-     "end": 79.709
+     "start": 78.15,
+     "end": 78.362
     },
     {
      "text": "chỉ",
-     "start": 79.709,
-     "end": 79.923
+     "start": 78.362,
+     "end": 78.573
     },
     {
      "text": "còn",
-     "start": 79.923,
-     "end": 80.137
+     "start": 78.573,
+     "end": 78.784
     },
     {
      "text": "hai",
-     "start": 80.137,
-     "end": 80.35
+     "start": 78.784,
+     "end": 78.995
     },
     {
      "text": "phẩy",
-     "start": 80.35,
-     "end": 80.636
+     "start": 78.995,
+     "end": 79.277
     },
     {
      "text": "bảy",
-     "start": 80.636,
-     "end": 80.85
+     "start": 79.277,
+     "end": 79.489
     },
     {
      "text": "phần",
-     "start": 80.85,
-     "end": 81.135
+     "start": 79.489,
+     "end": 79.77
     },
     {
      "text": "trăm.",
-     "start": 81.135,
-     "end": 81.42
+     "start": 79.77,
+     "end": 80.052
     }
    ],
-   "start": 67.752,
-   "end": 81.6,
+   "start": 66.408,
+   "end": 80.232,
    "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
   },
   {
@@ -1273,402 +1273,402 @@
    "words": [
     {
      "text": "Năm",
-     "start": 82.22,
-     "end": 82.51
+     "start": 80.852,
+     "end": 81.12
     },
     {
      "text": "2025,",
-     "start": 82.51,
-     "end": 82.606
+     "start": 81.12,
+     "end": 81.209
     },
     {
      "text": "AI",
-     "start": 82.606,
-     "end": 82.799
+     "start": 81.209,
+     "end": 81.566
     },
     {
      "text": "giải",
-     "start": 82.799,
-     "end": 83.185
+     "start": 81.566,
+     "end": 81.923
     },
     {
      "text": "bài",
-     "start": 83.185,
-     "end": 83.475
+     "start": 81.923,
+     "end": 82.191
     },
     {
      "text": "kiểm",
-     "start": 83.475,
-     "end": 83.861
+     "start": 82.191,
+     "end": 82.548
     },
     {
      "text": "tra",
-     "start": 83.861,
-     "end": 84.15
+     "start": 82.548,
+     "end": 82.815
     },
     {
      "text": "lập",
-     "start": 84.15,
-     "end": 84.44
+     "start": 82.815,
+     "end": 83.083
     },
     {
      "text": "trình",
-     "start": 84.44,
-     "end": 84.922
+     "start": 83.083,
+     "end": 83.529
     },
     {
      "text": "SWE-bench",
-     "start": 84.922,
-     "end": 85.694
+     "start": 83.529,
+     "end": 84.243
     },
     {
      "text": "đạt",
-     "start": 85.694,
-     "end": 85.984
+     "start": 84.243,
+     "end": 84.511
     },
     {
      "text": "khoảng",
-     "start": 85.984,
-     "end": 86.563
+     "start": 84.511,
+     "end": 85.046
     },
     {
      "text": "sáu",
-     "start": 86.563,
-     "end": 86.852
+     "start": 85.046,
+     "end": 85.314
     },
     {
      "text": "mươi",
-     "start": 86.852,
-     "end": 87.238
+     "start": 85.314,
+     "end": 85.671
     },
     {
      "text": "phần",
-     "start": 87.238,
-     "end": 87.624
+     "start": 85.671,
+     "end": 86.028
     },
     {
      "text": "trăm.",
-     "start": 87.624,
-     "end": 88.01
+     "start": 86.028,
+     "end": 86.385
     },
     {
      "text": "Một",
-     "start": 88.01,
-     "end": 88.3
+     "start": 86.385,
+     "end": 86.653
     },
     {
      "text": "năm",
-     "start": 88.3,
-     "end": 88.589
+     "start": 86.653,
+     "end": 86.92
     },
     {
      "text": "sau,",
-     "start": 88.589,
-     "end": 88.879
+     "start": 86.92,
+     "end": 87.188
     },
     {
      "text": "gần",
-     "start": 88.879,
-     "end": 89.168
+     "start": 87.188,
+     "end": 87.456
     },
     {
      "text": "như",
-     "start": 89.168,
-     "end": 89.458
+     "start": 87.456,
+     "end": 87.723
     },
     {
      "text": "tuyệt",
-     "start": 89.458,
-     "end": 89.94
+     "start": 87.723,
+     "end": 88.17
     },
     {
      "text": "đối.",
-     "start": 89.94,
-     "end": 90.23
+     "start": 88.17,
+     "end": 88.437
     },
     {
      "text": "Tác",
-     "start": 90.23,
-     "end": 90.519
+     "start": 88.437,
+     "end": 88.705
     },
     {
      "text": "vụ",
-     "start": 90.519,
-     "end": 90.712
+     "start": 88.705,
+     "end": 88.883
     },
     {
      "text": "trên",
-     "start": 90.712,
-     "end": 91.098
+     "start": 88.883,
+     "end": 89.24
     },
     {
      "text": "máy",
-     "start": 91.098,
-     "end": 91.388
+     "start": 89.24,
+     "end": 89.508
     },
     {
      "text": "tính",
-     "start": 91.388,
-     "end": 91.774
+     "start": 89.508,
+     "end": 89.865
     },
     {
      "text": "của",
-     "start": 91.774,
-     "end": 92.063
+     "start": 89.865,
+     "end": 90.133
     },
     {
      "text": "các",
-     "start": 92.063,
-     "end": 92.353
+     "start": 90.133,
+     "end": 90.401
     },
     {
      "text": "tác",
-     "start": 92.353,
-     "end": 92.642
+     "start": 90.401,
+     "end": 90.668
     },
     {
      "text": "nhân",
-     "start": 92.642,
-     "end": 93.028
+     "start": 90.668,
+     "end": 91.025
     },
     {
      "text": "AI",
-     "start": 93.028,
-     "end": 93.221
+     "start": 91.025,
+     "end": 91.382
     },
     {
      "text": "tăng",
-     "start": 93.221,
-     "end": 93.607
+     "start": 91.382,
+     "end": 91.739
     },
     {
      "text": "từ",
-     "start": 93.607,
-     "end": 93.8
+     "start": 91.739,
+     "end": 91.918
     },
     {
      "text": "mười",
-     "start": 93.8,
-     "end": 94.186
+     "start": 91.918,
+     "end": 92.275
     },
     {
      "text": "hai",
-     "start": 94.186,
-     "end": 94.476
+     "start": 92.275,
+     "end": 92.542
     },
     {
      "text": "lên",
-     "start": 94.476,
-     "end": 94.765
+     "start": 92.542,
+     "end": 92.81
     },
     {
      "text": "sáu",
-     "start": 94.765,
-     "end": 95.055
+     "start": 92.81,
+     "end": 93.078
     },
     {
      "text": "mươi",
-     "start": 95.055,
-     "end": 95.441
+     "start": 93.078,
+     "end": 93.435
     },
     {
      "text": "sáu",
-     "start": 95.441,
-     "end": 95.731
+     "start": 93.435,
+     "end": 93.702
     },
     {
      "text": "phần",
-     "start": 95.731,
-     "end": 96.117
+     "start": 93.702,
+     "end": 94.059
     },
     {
      "text": "trăm.",
-     "start": 96.117,
-     "end": 96.503
+     "start": 94.059,
+     "end": 94.416
     },
     {
      "text": "Chi",
-     "start": 96.503,
-     "end": 96.792
+     "start": 94.416,
+     "end": 94.684
     },
     {
      "text": "phí",
-     "start": 96.792,
-     "end": 97.082
+     "start": 94.684,
+     "end": 94.952
     },
     {
      "text": "suy",
-     "start": 97.082,
-     "end": 97.371
+     "start": 94.952,
+     "end": 95.219
     },
     {
      "text": "luận",
-     "start": 97.371,
-     "end": 97.757
+     "start": 95.219,
+     "end": 95.576
     },
     {
      "text": "cho",
-     "start": 97.757,
-     "end": 98.047
+     "start": 95.576,
+     "end": 95.844
     },
     {
      "text": "một",
-     "start": 98.047,
-     "end": 98.336
+     "start": 95.844,
+     "end": 96.112
     },
     {
      "text": "mô",
-     "start": 98.336,
-     "end": 98.529
+     "start": 96.112,
+     "end": 96.29
     },
     {
      "text": "hình",
-     "start": 98.529,
-     "end": 98.915
+     "start": 96.29,
+     "end": 96.647
     },
     {
      "text": "cỡ",
-     "start": 98.915,
-     "end": 99.108
+     "start": 96.647,
+     "end": 96.826
     },
     {
      "text": "GPT-3.5",
-     "start": 99.108,
-     "end": 99.398
+     "start": 96.826,
+     "end": 97.093
     },
     {
      "text": "giảm",
-     "start": 99.398,
-     "end": 99.784
+     "start": 97.093,
+     "end": 97.45
     },
     {
      "text": "hơn",
-     "start": 99.784,
-     "end": 100.073
+     "start": 97.45,
+     "end": 97.718
     },
     {
      "text": "hai",
-     "start": 100.073,
-     "end": 100.363
+     "start": 97.718,
+     "end": 97.986
     },
     {
      "text": "trăm",
-     "start": 100.363,
-     "end": 100.749
+     "start": 97.986,
+     "end": 98.343
     },
     {
      "text": "tám",
-     "start": 100.749,
-     "end": 101.038
+     "start": 98.343,
+     "end": 98.611
     },
     {
      "text": "mươi",
-     "start": 101.038,
-     "end": 101.424
+     "start": 98.611,
+     "end": 98.967
     },
     {
      "text": "lần",
-     "start": 101.424,
-     "end": 101.714
+     "start": 98.967,
+     "end": 99.235
     },
     {
      "text": "chỉ",
-     "start": 101.714,
-     "end": 102.003
+     "start": 99.235,
+     "end": 99.503
     },
     {
      "text": "trong",
-     "start": 102.003,
-     "end": 102.486
+     "start": 99.503,
+     "end": 99.949
     },
     {
      "text": "hai",
-     "start": 102.486,
-     "end": 102.775
+     "start": 99.949,
+     "end": 100.217
     },
     {
      "text": "năm.",
-     "start": 102.775,
-     "end": 103.065
+     "start": 100.217,
+     "end": 100.485
     },
     {
      "text": "AI",
-     "start": 103.065,
-     "end": 103.258
+     "start": 100.485,
+     "end": 100.841
     },
     {
      "text": "đang",
-     "start": 103.258,
-     "end": 103.644
+     "start": 100.841,
+     "end": 101.198
     },
     {
      "text": "giỏi",
-     "start": 103.644,
-     "end": 104.03
+     "start": 101.198,
+     "end": 101.555
     },
     {
      "text": "hơn,",
-     "start": 104.03,
-     "end": 104.319
+     "start": 101.555,
+     "end": 101.823
     },
     {
      "text": "nhanh",
-     "start": 104.319,
-     "end": 104.802
+     "start": 101.823,
+     "end": 102.269
     },
     {
      "text": "hơn",
-     "start": 104.802,
-     "end": 105.091
+     "start": 102.269,
+     "end": 102.537
     },
     {
      "text": "và",
-     "start": 105.091,
-     "end": 105.284
+     "start": 102.537,
+     "end": 102.716
     },
     {
      "text": "rẻ",
-     "start": 105.284,
-     "end": 105.477
+     "start": 102.716,
+     "end": 102.894
     },
     {
      "text": "hơn",
-     "start": 105.477,
-     "end": 105.767
+     "start": 102.894,
+     "end": 103.162
     },
     {
      "text": "với",
-     "start": 105.767,
-     "end": 106.056
+     "start": 103.162,
+     "end": 103.429
     },
     {
      "text": "tốc",
-     "start": 106.056,
-     "end": 106.346
+     "start": 103.429,
+     "end": 103.697
     },
     {
      "text": "độ",
-     "start": 106.346,
-     "end": 106.539
+     "start": 103.697,
+     "end": 103.876
     },
     {
      "text": "chưa",
-     "start": 106.539,
-     "end": 106.925
+     "start": 103.876,
+     "end": 104.233
     },
     {
      "text": "từng",
-     "start": 106.925,
-     "end": 107.311
+     "start": 104.233,
+     "end": 104.59
     },
     {
      "text": "có.",
-     "start": 107.311,
-     "end": 107.504
+     "start": 104.59,
+     "end": 104.768
     }
    ],
-   "start": 82.1,
-   "end": 107.684,
+   "start": 80.732,
+   "end": 104.948,
    "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
   },
   {
@@ -1678,467 +1678,467 @@
    "words": [
     {
      "text": "Tiền",
-     "start": 108.404,
-     "end": 108.73
+     "start": 105.668,
+     "end": 105.969
     },
     {
      "text": "đổ",
-     "start": 108.73,
-     "end": 108.893
+     "start": 105.969,
+     "end": 106.12
     },
     {
      "text": "vào",
-     "start": 108.893,
-     "end": 109.137
+     "start": 106.12,
+     "end": 106.346
     },
     {
      "text": "AI",
-     "start": 109.137,
-     "end": 109.3
+     "start": 106.346,
+     "end": 106.647
     },
     {
      "text": "chưa",
-     "start": 109.3,
-     "end": 109.626
+     "start": 106.647,
+     "end": 106.948
     },
     {
      "text": "từng",
-     "start": 109.626,
-     "end": 109.952
+     "start": 106.948,
+     "end": 107.249
     },
     {
      "text": "nhiều",
-     "start": 109.952,
-     "end": 110.359
+     "start": 107.249,
+     "end": 107.626
     },
     {
      "text": "như",
-     "start": 110.359,
-     "end": 110.603
+     "start": 107.626,
+     "end": 107.852
     },
     {
      "text": "vậy.",
-     "start": 110.603,
-     "end": 110.848
+     "start": 107.852,
+     "end": 108.078
     },
     {
      "text": "Chỉ",
-     "start": 110.848,
-     "end": 111.092
+     "start": 108.078,
+     "end": 108.304
     },
     {
      "text": "riêng",
-     "start": 111.092,
-     "end": 111.5
+     "start": 108.304,
+     "end": 108.68
     },
     {
      "text": "năm",
-     "start": 111.5,
-     "end": 111.744
+     "start": 108.68,
+     "end": 108.906
     },
     {
      "text": "2025,",
-     "start": 111.744,
-     "end": 111.825
+     "start": 108.906,
+     "end": 108.982
     },
     {
      "text": "đầu",
-     "start": 111.825,
-     "end": 112.07
+     "start": 108.982,
+     "end": 109.208
     },
     {
      "text": "tư",
-     "start": 112.07,
-     "end": 112.233
+     "start": 109.208,
+     "end": 109.358
     },
     {
      "text": "tư",
-     "start": 112.233,
-     "end": 112.396
+     "start": 109.358,
+     "end": 109.509
     },
     {
      "text": "nhân",
-     "start": 112.396,
-     "end": 112.721
+     "start": 109.509,
+     "end": 109.81
     },
     {
      "text": "vào",
-     "start": 112.721,
-     "end": 112.966
+     "start": 109.81,
+     "end": 110.036
     },
     {
      "text": "AI",
-     "start": 112.966,
-     "end": 113.129
+     "start": 110.036,
+     "end": 110.337
     },
     {
      "text": "tại",
-     "start": 113.129,
-     "end": 113.373
+     "start": 110.337,
+     "end": 110.563
     },
     {
      "text": "Mỹ",
-     "start": 113.373,
-     "end": 113.536
+     "start": 110.563,
+     "end": 110.714
     },
     {
      "text": "đạt",
-     "start": 113.536,
-     "end": 113.78
+     "start": 110.714,
+     "end": 110.94
     },
     {
      "text": "hai",
-     "start": 113.78,
-     "end": 114.025
+     "start": 110.94,
+     "end": 111.166
     },
     {
      "text": "trăm",
-     "start": 114.025,
-     "end": 114.351
+     "start": 111.166,
+     "end": 111.467
     },
     {
      "text": "tám",
-     "start": 114.351,
-     "end": 114.595
+     "start": 111.467,
+     "end": 111.693
     },
     {
      "text": "mươi",
-     "start": 114.595,
-     "end": 114.921
+     "start": 111.693,
+     "end": 111.994
     },
     {
      "text": "lăm",
-     "start": 114.921,
-     "end": 115.165
+     "start": 111.994,
+     "end": 112.22
     },
     {
      "text": "phẩy",
-     "start": 115.165,
-     "end": 115.491
+     "start": 112.22,
+     "end": 112.521
     },
     {
      "text": "chín",
-     "start": 115.491,
-     "end": 115.817
+     "start": 112.521,
+     "end": 112.822
     },
     {
      "text": "tỷ",
-     "start": 115.817,
-     "end": 115.98
+     "start": 112.822,
+     "end": 112.973
     },
     {
      "text": "đô",
-     "start": 115.98,
-     "end": 116.143
+     "start": 112.973,
+     "end": 113.124
     },
     {
      "text": "la,",
-     "start": 116.143,
-     "end": 116.306
+     "start": 113.124,
+     "end": 113.274
     },
     {
      "text": "gấp",
-     "start": 116.306,
-     "end": 116.55
+     "start": 113.274,
+     "end": 113.5
     },
     {
      "text": "hơn",
-     "start": 116.55,
-     "end": 116.794
+     "start": 113.5,
+     "end": 113.726
     },
     {
      "text": "hai",
-     "start": 116.794,
-     "end": 117.039
+     "start": 113.726,
+     "end": 113.952
     },
     {
      "text": "mươi",
-     "start": 117.039,
-     "end": 117.365
+     "start": 113.952,
+     "end": 114.253
     },
     {
      "text": "ba",
-     "start": 117.365,
-     "end": 117.528
+     "start": 114.253,
+     "end": 114.404
     },
     {
      "text": "lần",
-     "start": 117.528,
-     "end": 117.772
+     "start": 114.404,
+     "end": 114.63
     },
     {
      "text": "Trung",
-     "start": 117.772,
-     "end": 118.179
+     "start": 114.63,
+     "end": 115.006
     },
     {
      "text": "Quốc.",
-     "start": 118.179,
-     "end": 118.505
+     "start": 115.006,
+     "end": 115.308
     },
     {
      "text": "Gần",
-     "start": 118.505,
-     "end": 118.75
+     "start": 115.308,
+     "end": 115.533
     },
     {
      "text": "hai",
-     "start": 118.75,
-     "end": 118.994
+     "start": 115.533,
+     "end": 115.759
     },
     {
      "text": "nghìn",
-     "start": 118.994,
-     "end": 119.401
+     "start": 115.759,
+     "end": 116.136
     },
     {
      "text": "công",
-     "start": 119.401,
-     "end": 119.727
+     "start": 116.136,
+     "end": 116.437
     },
     {
      "text": "ty",
-     "start": 119.727,
-     "end": 119.89
+     "start": 116.437,
+     "end": 116.588
     },
     {
      "text": "AI",
-     "start": 119.89,
-     "end": 120.053
+     "start": 116.588,
+     "end": 116.889
     },
     {
      "text": "mới",
-     "start": 120.053,
-     "end": 120.297
+     "start": 116.889,
+     "end": 117.115
     },
     {
      "text": "được",
-     "start": 120.297,
-     "end": 120.623
+     "start": 117.115,
+     "end": 117.416
     },
     {
      "text": "cấp",
-     "start": 120.623,
-     "end": 120.867
+     "start": 117.416,
+     "end": 117.642
     },
     {
      "text": "vốn",
-     "start": 120.867,
-     "end": 121.112
+     "start": 117.642,
+     "end": 117.868
     },
     {
      "text": "tại",
-     "start": 121.112,
-     "end": 121.356
+     "start": 117.868,
+     "end": 118.094
     },
     {
      "text": "Mỹ,",
-     "start": 121.356,
-     "end": 121.519
+     "start": 118.094,
+     "end": 118.245
     },
     {
      "text": "nhiều",
-     "start": 121.519,
-     "end": 121.926
+     "start": 118.245,
+     "end": 118.621
     },
     {
      "text": "gấp",
-     "start": 121.926,
-     "end": 122.171
+     "start": 118.621,
+     "end": 118.847
     },
     {
      "text": "mười",
-     "start": 122.171,
-     "end": 122.497
+     "start": 118.847,
+     "end": 119.148
     },
     {
      "text": "lần",
-     "start": 122.497,
-     "end": 122.741
+     "start": 119.148,
+     "end": 119.374
     },
     {
      "text": "quốc",
-     "start": 122.741,
-     "end": 123.067
+     "start": 119.374,
+     "end": 119.675
     },
     {
      "text": "gia",
-     "start": 123.067,
-     "end": 123.311
+     "start": 119.675,
+     "end": 119.901
     },
     {
      "text": "đứng",
-     "start": 123.311,
-     "end": 123.637
+     "start": 119.901,
+     "end": 120.203
     },
     {
      "text": "kế",
-     "start": 123.637,
-     "end": 123.8
+     "start": 120.203,
+     "end": 120.353
     },
     {
      "text": "tiếp.",
-     "start": 123.8,
-     "end": 124.126
+     "start": 120.353,
+     "end": 120.654
     },
     {
      "text": "Một",
-     "start": 124.126,
-     "end": 124.37
+     "start": 120.654,
+     "end": 120.88
     },
     {
      "text": "nghiên",
-     "start": 124.37,
-     "end": 124.859
+     "start": 120.88,
+     "end": 121.332
     },
     {
      "text": "cứu",
-     "start": 124.859,
-     "end": 125.103
+     "start": 121.332,
+     "end": 121.558
     },
     {
      "text": "còn",
-     "start": 125.103,
-     "end": 125.348
+     "start": 121.558,
+     "end": 121.784
     },
     {
      "text": "ước",
-     "start": 125.348,
-     "end": 125.592
+     "start": 121.784,
+     "end": 122.01
     },
     {
      "text": "tính",
-     "start": 125.592,
-     "end": 125.918
+     "start": 122.01,
+     "end": 122.311
     },
     {
      "text": "các",
-     "start": 125.918,
-     "end": 126.162
+     "start": 122.311,
+     "end": 122.537
     },
     {
      "text": "công",
-     "start": 126.162,
-     "end": 126.488
+     "start": 122.537,
+     "end": 122.838
     },
     {
      "text": "cụ",
-     "start": 126.488,
-     "end": 126.651
+     "start": 122.838,
+     "end": 122.989
     },
     {
      "text": "AI",
-     "start": 126.651,
-     "end": 126.814
+     "start": 122.989,
+     "end": 123.29
     },
     {
      "text": "tạo",
-     "start": 126.814,
-     "end": 127.059
+     "start": 123.29,
+     "end": 123.516
     },
     {
      "text": "sinh",
-     "start": 127.059,
-     "end": 127.384
+     "start": 123.516,
+     "end": 123.817
     },
     {
      "text": "mang",
-     "start": 127.384,
-     "end": 127.71
+     "start": 123.817,
+     "end": 124.119
     },
     {
      "text": "lại",
-     "start": 127.71,
-     "end": 127.955
+     "start": 124.119,
+     "end": 124.345
     },
     {
      "text": "một",
-     "start": 127.955,
-     "end": 128.199
+     "start": 124.345,
+     "end": 124.571
     },
     {
      "text": "trăm",
-     "start": 128.199,
-     "end": 128.525
+     "start": 124.571,
+     "end": 124.872
     },
     {
      "text": "bảy",
-     "start": 128.525,
-     "end": 128.769
+     "start": 124.872,
+     "end": 125.098
     },
     {
      "text": "mươi",
-     "start": 128.769,
-     "end": 129.095
+     "start": 125.098,
+     "end": 125.399
     },
     {
      "text": "hai",
-     "start": 129.095,
-     "end": 129.339
+     "start": 125.399,
+     "end": 125.625
     },
     {
      "text": "tỷ",
-     "start": 129.339,
-     "end": 129.502
+     "start": 125.625,
+     "end": 125.775
     },
     {
      "text": "đô",
-     "start": 129.502,
-     "end": 129.665
+     "start": 125.775,
+     "end": 125.926
     },
     {
      "text": "la",
-     "start": 129.665,
-     "end": 129.828
+     "start": 125.926,
+     "end": 126.077
     },
     {
      "text": "giá",
-     "start": 129.828,
-     "end": 130.073
+     "start": 126.077,
+     "end": 126.303
     },
     {
      "text": "trị",
-     "start": 130.073,
-     "end": 130.317
+     "start": 126.303,
+     "end": 126.529
     },
     {
      "text": "cho",
-     "start": 130.317,
-     "end": 130.561
+     "start": 126.529,
+     "end": 126.755
     },
     {
      "text": "người",
-     "start": 130.561,
-     "end": 130.969
+     "start": 126.755,
+     "end": 127.131
     },
     {
      "text": "tiêu",
-     "start": 130.969,
-     "end": 131.294
+     "start": 127.131,
+     "end": 127.432
     },
     {
      "text": "dùng",
-     "start": 131.294,
-     "end": 131.62
+     "start": 127.432,
+     "end": 127.734
     },
     {
      "text": "Mỹ",
-     "start": 131.62,
-     "end": 131.783
+     "start": 127.734,
+     "end": 127.884
     },
     {
      "text": "mỗi",
-     "start": 131.783,
-     "end": 132.028
+     "start": 127.884,
+     "end": 128.11
     },
     {
      "text": "năm.",
-     "start": 132.028,
-     "end": 132.272
+     "start": 128.11,
+     "end": 128.336
     }
    ],
-   "start": 108.284,
-   "end": 132.452,
+   "start": 105.548,
+   "end": 128.516,
    "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
   },
   {
@@ -2148,232 +2148,232 @@
    "words": [
     {
      "text": "Nhưng",
-     "start": 133.172,
-     "end": 133.625
+     "start": 129.236,
+     "end": 129.693
     },
     {
      "text": "AI",
-     "start": 133.625,
-     "end": 133.806
+     "start": 129.693,
+     "end": 130.059
     },
     {
      "text": "vẫn",
-     "start": 133.806,
-     "end": 134.078
+     "start": 130.059,
+     "end": 130.333
     },
     {
      "text": "có",
-     "start": 134.078,
-     "end": 134.26
+     "start": 130.333,
+     "end": 130.516
     },
     {
      "text": "giới",
-     "start": 134.26,
-     "end": 134.622
+     "start": 130.516,
+     "end": 130.881
     },
     {
      "text": "hạn.",
-     "start": 134.622,
-     "end": 134.894
+     "start": 130.881,
+     "end": 131.155
     },
     {
      "text": "Những",
-     "start": 134.894,
-     "end": 135.347
+     "start": 131.155,
+     "end": 131.612
     },
     {
      "text": "mô",
-     "start": 135.347,
-     "end": 135.529
+     "start": 131.612,
+     "end": 131.795
     },
     {
      "text": "hình",
-     "start": 135.529,
-     "end": 135.891
+     "start": 131.795,
+     "end": 132.161
     },
     {
      "text": "hàng",
-     "start": 135.891,
-     "end": 136.254
+     "start": 132.161,
+     "end": 132.526
     },
     {
      "text": "đầu",
-     "start": 136.254,
-     "end": 136.526
+     "start": 132.526,
+     "end": 132.801
     },
     {
      "text": "năm",
-     "start": 136.526,
-     "end": 136.798
+     "start": 132.801,
+     "end": 133.075
     },
     {
      "text": "2026",
-     "start": 136.798,
-     "end": 136.888
+     "start": 133.075,
+     "end": 133.166
     },
     {
      "text": "đọc",
-     "start": 136.888,
-     "end": 137.16
+     "start": 133.166,
+     "end": 133.441
     },
     {
      "text": "đúng",
-     "start": 137.16,
-     "end": 137.523
+     "start": 133.441,
+     "end": 133.806
     },
     {
      "text": "đồng",
-     "start": 137.523,
-     "end": 137.885
+     "start": 133.806,
+     "end": 134.172
     },
     {
      "text": "hồ",
-     "start": 137.885,
-     "end": 138.067
+     "start": 134.172,
+     "end": 134.355
     },
     {
      "text": "kim",
-     "start": 138.067,
-     "end": 138.338
+     "start": 134.355,
+     "end": 134.629
     },
     {
      "text": "chỉ",
-     "start": 138.338,
-     "end": 138.61
+     "start": 134.629,
+     "end": 134.903
     },
     {
      "text": "khoảng",
-     "start": 138.61,
-     "end": 139.154
+     "start": 134.903,
+     "end": 135.451
     },
     {
      "text": "năm",
-     "start": 139.154,
-     "end": 139.426
+     "start": 135.451,
+     "end": 135.726
     },
     {
      "text": "mươi",
-     "start": 139.426,
-     "end": 139.789
+     "start": 135.726,
+     "end": 136.091
     },
     {
      "text": "phẩy",
-     "start": 139.789,
-     "end": 140.151
+     "start": 136.091,
+     "end": 136.457
     },
     {
      "text": "một",
-     "start": 140.151,
-     "end": 140.423
+     "start": 136.457,
+     "end": 136.731
     },
     {
      "text": "phần",
-     "start": 140.423,
-     "end": 140.786
+     "start": 136.731,
+     "end": 137.097
     },
     {
      "text": "trăm.",
-     "start": 140.786,
-     "end": 141.148
+     "start": 137.097,
+     "end": 137.462
     },
     {
      "text": "Một",
-     "start": 141.148,
-     "end": 141.42
+     "start": 137.462,
+     "end": 137.736
     },
     {
      "text": "nửa.",
-     "start": 141.42,
-     "end": 141.692
+     "start": 137.736,
+     "end": 138.011
     },
     {
      "text": "AI",
-     "start": 141.692,
-     "end": 141.873
+     "start": 138.011,
+     "end": 138.376
     },
     {
      "text": "đã",
-     "start": 141.873,
-     "end": 142.055
+     "start": 138.376,
+     "end": 138.559
     },
     {
      "text": "viết",
-     "start": 142.055,
-     "end": 142.417
+     "start": 138.559,
+     "end": 138.925
     },
     {
      "text": "được",
-     "start": 142.417,
-     "end": 142.78
+     "start": 138.925,
+     "end": 139.29
     },
     {
      "text": "gần",
-     "start": 142.78,
-     "end": 143.052
+     "start": 139.29,
+     "end": 139.564
     },
     {
      "text": "như",
-     "start": 143.052,
-     "end": 143.324
+     "start": 139.564,
+     "end": 139.839
     },
     {
      "text": "toàn",
-     "start": 143.324,
-     "end": 143.686
+     "start": 139.839,
+     "end": 140.204
     },
     {
      "text": "bộ",
-     "start": 143.686,
-     "end": 143.868
+     "start": 140.204,
+     "end": 140.387
     },
     {
      "text": "mã",
-     "start": 143.868,
-     "end": 144.049
+     "start": 140.387,
+     "end": 140.57
     },
     {
      "text": "nguồn,",
-     "start": 144.049,
-     "end": 144.502
+     "start": 140.57,
+     "end": 141.027
     },
     {
      "text": "nhưng",
-     "start": 144.502,
-     "end": 144.955
+     "start": 141.027,
+     "end": 141.484
     },
     {
      "text": "vẫn",
-     "start": 144.955,
-     "end": 145.227
+     "start": 141.484,
+     "end": 141.758
     },
     {
      "text": "đang",
-     "start": 145.227,
-     "end": 145.59
+     "start": 141.758,
+     "end": 142.124
     },
     {
      "text": "học",
-     "start": 145.59,
-     "end": 145.862
+     "start": 142.124,
+     "end": 142.398
     },
     {
      "text": "cách",
-     "start": 145.862,
-     "end": 146.224
+     "start": 142.398,
+     "end": 142.764
     },
     {
      "text": "xem",
-     "start": 146.224,
-     "end": 146.496
+     "start": 142.764,
+     "end": 143.038
     },
     {
      "text": "giờ.",
-     "start": 146.496,
-     "end": 146.768
+     "start": 143.038,
+     "end": 143.312
     }
    ],
-   "start": 133.052,
-   "end": 146.948,
+   "start": 129.116,
+   "end": 143.492,
    "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
   },
   {
@@ -2383,302 +2383,302 @@
    "words": [
     {
      "text": "Và",
-     "start": 147.568,
-     "end": 147.719
+     "start": 144.112,
+     "end": 144.265
     },
     {
      "text": "AI",
-     "start": 147.719,
-     "end": 147.869
+     "start": 144.265,
+     "end": 144.57
     },
     {
      "text": "không",
-     "start": 147.869,
-     "end": 148.245
+     "start": 144.57,
+     "end": 144.952
     },
     {
      "text": "chỉ",
-     "start": 148.245,
-     "end": 148.471
+     "start": 144.952,
+     "end": 145.181
     },
     {
      "text": "nằm",
-     "start": 148.471,
-     "end": 148.697
+     "start": 145.181,
+     "end": 145.41
     },
     {
      "text": "trong",
-     "start": 148.697,
-     "end": 149.073
+     "start": 145.41,
+     "end": 145.792
     },
     {
      "text": "màn",
-     "start": 149.073,
-     "end": 149.299
+     "start": 145.792,
+     "end": 146.021
     },
     {
      "text": "hình.",
-     "start": 149.299,
-     "end": 149.6
+     "start": 146.021,
+     "end": 146.326
     },
     {
      "text": "Tại",
-     "start": 149.6,
-     "end": 149.826
+     "start": 146.326,
+     "end": 146.555
     },
     {
      "text": "Mỹ,",
-     "start": 149.826,
-     "end": 149.976
+     "start": 146.555,
+     "end": 146.708
     },
     {
      "text": "Waymo",
-     "start": 149.976,
-     "end": 150.353
+     "start": 146.708,
+     "end": 147.09
     },
     {
      "text": "đang",
-     "start": 150.353,
-     "end": 150.654
+     "start": 147.09,
+     "end": 147.395
     },
     {
      "text": "vận",
-     "start": 150.654,
-     "end": 150.879
+     "start": 147.395,
+     "end": 147.624
     },
     {
      "text": "hành",
-     "start": 150.879,
-     "end": 151.18
+     "start": 147.624,
+     "end": 147.93
     },
     {
      "text": "hơn",
-     "start": 151.18,
-     "end": 151.406
+     "start": 147.93,
+     "end": 148.159
     },
     {
      "text": "bảy",
-     "start": 151.406,
-     "end": 151.632
+     "start": 148.159,
+     "end": 148.388
     },
     {
      "text": "nghìn",
-     "start": 151.632,
-     "end": 152.008
+     "start": 148.388,
+     "end": 148.77
     },
     {
      "text": "xe",
-     "start": 152.008,
-     "end": 152.159
+     "start": 148.77,
+     "end": 148.923
     },
     {
      "text": "robot,",
-     "start": 152.159,
-     "end": 152.535
+     "start": 148.923,
+     "end": 149.304
     },
     {
      "text": "phục",
-     "start": 152.535,
-     "end": 152.836
+     "start": 149.304,
+     "end": 149.61
     },
     {
      "text": "vụ",
-     "start": 152.836,
-     "end": 152.987
+     "start": 149.61,
+     "end": 149.763
     },
     {
      "text": "hơn",
-     "start": 152.987,
-     "end": 153.212
+     "start": 149.763,
+     "end": 149.992
     },
     {
      "text": "chín",
-     "start": 153.212,
-     "end": 153.513
+     "start": 149.992,
+     "end": 150.297
     },
     {
      "text": "trăm",
-     "start": 153.513,
-     "end": 153.814
+     "start": 150.297,
+     "end": 150.602
     },
     {
      "text": "hai",
-     "start": 153.814,
-     "end": 154.04
+     "start": 150.602,
+     "end": 150.832
     },
     {
      "text": "mươi",
-     "start": 154.04,
-     "end": 154.341
+     "start": 150.832,
+     "end": 151.137
     },
     {
      "text": "lăm",
-     "start": 154.341,
-     "end": 154.567
+     "start": 151.137,
+     "end": 151.366
     },
     {
      "text": "nghìn",
-     "start": 154.567,
-     "end": 154.943
+     "start": 151.366,
+     "end": 151.748
     },
     {
      "text": "chuyến",
-     "start": 154.943,
-     "end": 155.395
+     "start": 151.748,
+     "end": 152.206
     },
     {
      "text": "mỗi",
-     "start": 155.395,
-     "end": 155.621
+     "start": 152.206,
+     "end": 152.435
     },
     {
      "text": "tuần,",
-     "start": 155.621,
-     "end": 155.922
+     "start": 152.435,
+     "end": 152.741
     },
     {
      "text": "hơn",
-     "start": 155.922,
-     "end": 156.147
+     "start": 152.741,
+     "end": 152.97
     },
     {
      "text": "bảy",
-     "start": 156.147,
-     "end": 156.373
+     "start": 152.97,
+     "end": 153.199
     },
     {
      "text": "triệu",
-     "start": 156.373,
-     "end": 156.749
+     "start": 153.199,
+     "end": 153.58
     },
     {
      "text": "dặm",
-     "start": 156.749,
-     "end": 156.975
+     "start": 153.58,
+     "end": 153.81
     },
     {
      "text": "không",
-     "start": 156.975,
-     "end": 157.351
+     "start": 153.81,
+     "end": 154.191
     },
     {
      "text": "người",
-     "start": 157.351,
-     "end": 157.728
+     "start": 154.191,
+     "end": 154.573
     },
     {
      "text": "lái",
-     "start": 157.728,
-     "end": 157.953
+     "start": 154.573,
+     "end": 154.802
     },
     {
      "text": "mỗi",
-     "start": 157.953,
-     "end": 158.179
+     "start": 154.802,
+     "end": 155.031
     },
     {
      "text": "tuần.",
-     "start": 158.179,
-     "end": 158.48
+     "start": 155.031,
+     "end": 155.337
     },
     {
      "text": "Riêng",
-     "start": 158.48,
-     "end": 158.857
+     "start": 155.337,
+     "end": 155.718
     },
     {
      "text": "năm",
-     "start": 158.857,
-     "end": 159.082
+     "start": 155.718,
+     "end": 155.948
     },
     {
      "text": "2026,",
-     "start": 159.082,
-     "end": 159.158
+     "start": 155.948,
+     "end": 156.024
     },
     {
      "text": "gần",
-     "start": 159.158,
-     "end": 159.383
+     "start": 156.024,
+     "end": 156.253
     },
     {
      "text": "sáu",
-     "start": 159.383,
-     "end": 159.609
+     "start": 156.253,
+     "end": 156.482
     },
     {
      "text": "mươi",
-     "start": 159.609,
-     "end": 159.91
+     "start": 156.482,
+     "end": 156.788
     },
     {
      "text": "phần",
-     "start": 159.91,
-     "end": 160.211
+     "start": 156.788,
+     "end": 157.093
     },
     {
      "text": "trăm",
-     "start": 160.211,
-     "end": 160.512
+     "start": 157.093,
+     "end": 157.398
     },
     {
      "text": "tổng",
-     "start": 160.512,
-     "end": 160.813
+     "start": 157.398,
+     "end": 157.704
     },
     {
      "text": "số",
-     "start": 160.813,
-     "end": 160.964
+     "start": 157.704,
+     "end": 157.857
     },
     {
      "text": "dặm",
-     "start": 160.964,
-     "end": 161.19
+     "start": 157.857,
+     "end": 158.086
     },
     {
      "text": "trong",
-     "start": 161.19,
-     "end": 161.566
+     "start": 158.086,
+     "end": 158.467
     },
     {
      "text": "lịch",
-     "start": 161.566,
-     "end": 161.867
+     "start": 158.467,
+     "end": 158.773
     },
     {
      "text": "sử",
-     "start": 161.867,
-     "end": 162.017
+     "start": 158.773,
+     "end": 158.926
     },
     {
      "text": "công",
-     "start": 162.017,
-     "end": 162.318
+     "start": 158.926,
+     "end": 159.231
     },
     {
      "text": "ty",
-     "start": 162.318,
-     "end": 162.469
+     "start": 159.231,
+     "end": 159.384
     },
     {
      "text": "được",
-     "start": 162.469,
-     "end": 162.77
+     "start": 159.384,
+     "end": 159.689
     },
     {
      "text": "thực",
-     "start": 162.77,
-     "end": 163.071
+     "start": 159.689,
+     "end": 159.995
     },
     {
      "text": "hiện.",
-     "start": 163.071,
-     "end": 163.372
+     "start": 159.995,
+     "end": 160.3
     }
    ],
-   "start": 147.448,
-   "end": 163.552,
+   "start": 143.992,
+   "end": 160.48,
    "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
   },
   {
@@ -2688,302 +2688,302 @@
    "words": [
     {
      "text": "Người",
-     "start": 164.172,
-     "end": 164.53
+     "start": 161.1,
+     "end": 161.526
     },
     {
      "text": "máy",
-     "start": 164.53,
-     "end": 164.745
+     "start": 161.526,
+     "end": 161.781
     },
     {
      "text": "hình",
-     "start": 164.745,
-     "end": 165.031
+     "start": 161.781,
+     "end": 162.122
     },
     {
      "text": "người",
-     "start": 165.031,
-     "end": 165.389
+     "start": 162.122,
+     "end": 162.548
     },
     {
      "text": "cũng",
-     "start": 165.389,
-     "end": 165.676
+     "start": 162.548,
+     "end": 162.888
     },
     {
      "text": "đã",
-     "start": 165.676,
-     "end": 165.819
+     "start": 162.888,
+     "end": 163.058
     },
     {
      "text": "bước",
-     "start": 165.819,
-     "end": 166.105
+     "start": 163.058,
+     "end": 163.399
     },
     {
      "text": "vào",
-     "start": 166.105,
-     "end": 166.32
+     "start": 163.399,
+     "end": 163.654
     },
     {
      "text": "nhà",
-     "start": 166.32,
-     "end": 166.535
+     "start": 163.654,
+     "end": 163.91
     },
     {
      "text": "máy.",
-     "start": 166.535,
-     "end": 166.75
+     "start": 163.91,
+     "end": 164.165
     },
     {
      "text": "Figure",
-     "start": 166.75,
-     "end": 167.179
+     "start": 164.165,
+     "end": 164.676
     },
     {
      "text": "02",
-     "start": 167.179,
-     "end": 167.251
+     "start": 164.676,
+     "end": 164.761
     },
     {
      "text": "tham",
-     "start": 167.251,
-     "end": 167.537
+     "start": 164.761,
+     "end": 165.102
     },
     {
      "text": "gia",
-     "start": 167.537,
-     "end": 167.752
+     "start": 165.102,
+     "end": 165.357
     },
     {
      "text": "sản",
-     "start": 167.752,
-     "end": 167.967
+     "start": 165.357,
+     "end": 165.613
     },
     {
      "text": "xuất",
-     "start": 167.967,
-     "end": 168.253
+     "start": 165.613,
+     "end": 165.953
     },
     {
      "text": "hơn",
-     "start": 168.253,
-     "end": 168.468
+     "start": 165.953,
+     "end": 166.209
     },
     {
      "text": "ba",
-     "start": 168.468,
-     "end": 168.611
+     "start": 166.209,
+     "end": 166.379
     },
     {
      "text": "mươi",
-     "start": 168.611,
-     "end": 168.897
+     "start": 166.379,
+     "end": 166.72
     },
     {
      "text": "nghìn",
-     "start": 168.897,
-     "end": 169.255
+     "start": 166.72,
+     "end": 167.146
     },
     {
      "text": "xe",
-     "start": 169.255,
-     "end": 169.399
+     "start": 167.146,
+     "end": 167.316
     },
     {
      "text": "tại",
-     "start": 169.399,
-     "end": 169.613
+     "start": 167.316,
+     "end": 167.571
     },
     {
      "text": "BMW.",
-     "start": 169.613,
-     "end": 169.828
+     "start": 167.571,
+     "end": 167.827
     },
     {
      "text": "Unitree",
-     "start": 169.828,
-     "end": 170.329
+     "start": 167.827,
+     "end": 168.423
     },
     {
      "text": "giao",
-     "start": 170.329,
-     "end": 170.616
+     "start": 168.423,
+     "end": 168.763
     },
     {
      "text": "hơn",
-     "start": 170.616,
-     "end": 170.831
+     "start": 168.763,
+     "end": 169.019
     },
     {
      "text": "năm",
-     "start": 170.831,
-     "end": 171.045
+     "start": 169.019,
+     "end": 169.274
     },
     {
      "text": "nghìn",
-     "start": 171.045,
-     "end": 171.403
+     "start": 169.274,
+     "end": 169.7
     },
     {
      "text": "năm",
-     "start": 171.403,
-     "end": 171.618
+     "start": 169.7,
+     "end": 169.955
     },
     {
      "text": "trăm",
-     "start": 171.618,
-     "end": 171.905
+     "start": 169.955,
+     "end": 170.296
     },
     {
      "text": "robot",
-     "start": 171.905,
-     "end": 172.263
+     "start": 170.296,
+     "end": 170.722
     },
     {
      "text": "trong",
-     "start": 172.263,
-     "end": 172.621
+     "start": 170.722,
+     "end": 171.148
     },
     {
      "text": "một",
-     "start": 172.621,
-     "end": 172.835
+     "start": 171.148,
+     "end": 171.403
     },
     {
      "text": "năm.",
-     "start": 172.835,
-     "end": 173.05
+     "start": 171.403,
+     "end": 171.658
     },
     {
      "text": "Ở",
-     "start": 173.05,
-     "end": 173.122
+     "start": 171.658,
+     "end": 171.744
     },
     {
      "text": "Bắc",
-     "start": 173.122,
-     "end": 173.337
+     "start": 171.744,
+     "end": 171.999
     },
     {
      "text": "Kinh,",
-     "start": 173.337,
-     "end": 173.623
+     "start": 171.999,
+     "end": 172.34
     },
     {
      "text": "robot",
-     "start": 173.623,
-     "end": 173.981
+     "start": 172.34,
+     "end": 172.765
     },
     {
      "text": "đã",
-     "start": 173.981,
-     "end": 174.124
+     "start": 172.765,
+     "end": 172.936
     },
     {
      "text": "giành",
-     "start": 174.124,
-     "end": 174.482
+     "start": 172.936,
+     "end": 173.361
     },
     {
      "text": "ba",
-     "start": 174.482,
-     "end": 174.625
+     "start": 173.361,
+     "end": 173.532
     },
     {
      "text": "vị",
-     "start": 174.625,
-     "end": 174.769
+     "start": 173.532,
+     "end": 173.702
     },
     {
      "text": "trí",
-     "start": 174.769,
-     "end": 174.983
+     "start": 173.702,
+     "end": 173.957
     },
     {
      "text": "đầu",
-     "start": 174.983,
-     "end": 175.198
+     "start": 173.957,
+     "end": 174.213
     },
     {
      "text": "trong",
-     "start": 175.198,
-     "end": 175.556
+     "start": 174.213,
+     "end": 174.639
     },
     {
      "text": "một",
-     "start": 175.556,
-     "end": 175.771
+     "start": 174.639,
+     "end": 174.894
     },
     {
      "text": "cuộc",
-     "start": 175.771,
-     "end": 176.057
+     "start": 174.894,
+     "end": 175.235
     },
     {
      "text": "bán",
-     "start": 176.057,
-     "end": 176.272
+     "start": 175.235,
+     "end": 175.49
     },
     {
      "text": "marathon.",
-     "start": 176.272,
-     "end": 176.845
+     "start": 175.49,
+     "end": 176.171
     },
     {
      "text": "Bạn",
-     "start": 176.845,
-     "end": 177.06
+     "start": 176.171,
+     "end": 176.427
     },
     {
      "text": "có",
-     "start": 177.06,
-     "end": 177.203
+     "start": 176.427,
+     "end": 176.597
     },
     {
      "text": "chạy",
-     "start": 177.203,
-     "end": 177.489
+     "start": 176.597,
+     "end": 176.938
     },
     {
      "text": "nổi",
-     "start": 177.489,
-     "end": 177.704
+     "start": 176.938,
+     "end": 177.193
     },
     {
      "text": "hai",
-     "start": 177.704,
-     "end": 177.919
+     "start": 177.193,
+     "end": 177.448
     },
     {
      "text": "mươi",
-     "start": 177.919,
-     "end": 178.205
+     "start": 177.448,
+     "end": 177.789
     },
     {
      "text": "mốt",
-     "start": 178.205,
-     "end": 178.42
+     "start": 177.789,
+     "end": 178.045
     },
     {
      "text": "cây",
-     "start": 178.42,
-     "end": 178.635
+     "start": 178.045,
+     "end": 178.3
     },
     {
      "text": "số",
-     "start": 178.635,
-     "end": 178.778
+     "start": 178.3,
+     "end": 178.47
     },
     {
      "text": "không?",
-     "start": 178.778,
-     "end": 179.136
+     "start": 178.47,
+     "end": 178.896
     }
    ],
-   "start": 164.052,
-   "end": 179.316,
+   "start": 160.98,
+   "end": 179.076,
    "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
   },
   {
@@ -2993,277 +2993,277 @@
    "words": [
     {
      "text": "Nhưng",
-     "start": 180.036,
-     "end": 180.43
+     "start": 179.796,
+     "end": 180.176
     },
     {
      "text": "tất",
-     "start": 180.43,
-     "end": 180.667
+     "start": 180.176,
+     "end": 180.403
     },
     {
      "text": "cả",
-     "start": 180.667,
-     "end": 180.825
+     "start": 180.403,
+     "end": 180.555
     },
     {
      "text": "sự",
-     "start": 180.825,
-     "end": 180.982
+     "start": 180.555,
+     "end": 180.707
     },
     {
      "text": "thông",
-     "start": 180.982,
-     "end": 181.377
+     "start": 180.707,
+     "end": 181.087
     },
     {
      "text": "minh",
-     "start": 181.377,
-     "end": 181.692
+     "start": 181.087,
+     "end": 181.39
     },
     {
      "text": "đó",
-     "start": 181.692,
-     "end": 181.85
+     "start": 181.39,
+     "end": 181.542
     },
     {
      "text": "đều",
-     "start": 181.85,
-     "end": 182.087
+     "start": 181.542,
+     "end": 181.77
     },
     {
      "text": "cần",
-     "start": 182.087,
-     "end": 182.323
+     "start": 181.77,
+     "end": 181.998
     },
     {
      "text": "điện.",
-     "start": 182.323,
-     "end": 182.639
+     "start": 181.998,
+     "end": 182.301
     },
     {
      "text": "Các",
-     "start": 182.639,
-     "end": 182.875
+     "start": 182.301,
+     "end": 182.529
     },
     {
      "text": "trung",
-     "start": 182.875,
-     "end": 183.27
+     "start": 182.529,
+     "end": 182.908
     },
     {
      "text": "tâm",
-     "start": 183.27,
-     "end": 183.506
+     "start": 182.908,
+     "end": 183.136
     },
     {
      "text": "dữ",
-     "start": 183.506,
-     "end": 183.664
+     "start": 183.136,
+     "end": 183.288
     },
     {
      "text": "liệu",
-     "start": 183.664,
-     "end": 183.979
+     "start": 183.288,
+     "end": 183.592
     },
     {
      "text": "đang",
-     "start": 183.979,
-     "end": 184.295
+     "start": 183.592,
+     "end": 183.895
     },
     {
      "text": "tiêu",
-     "start": 184.295,
-     "end": 184.61
+     "start": 183.895,
+     "end": 184.199
     },
     {
      "text": "thụ",
-     "start": 184.61,
-     "end": 184.847
+     "start": 184.199,
+     "end": 184.427
     },
     {
      "text": "khoảng",
-     "start": 184.847,
-     "end": 185.32
+     "start": 184.427,
+     "end": 184.882
     },
     {
      "text": "bốn",
-     "start": 185.32,
-     "end": 185.557
+     "start": 184.882,
+     "end": 185.11
     },
     {
      "text": "trăm",
-     "start": 185.557,
-     "end": 185.872
+     "start": 185.11,
+     "end": 185.414
     },
     {
      "text": "mười",
-     "start": 185.872,
-     "end": 186.188
+     "start": 185.414,
+     "end": 185.717
     },
     {
      "text": "lăm",
-     "start": 186.188,
-     "end": 186.424
+     "start": 185.717,
+     "end": 185.945
     },
     {
      "text": "terawatt",
-     "start": 186.424,
-     "end": 187.055
+     "start": 185.945,
+     "end": 186.552
     },
     {
      "text": "giờ",
-     "start": 187.055,
-     "end": 187.292
+     "start": 186.552,
+     "end": 186.78
     },
     {
      "text": "mỗi",
-     "start": 187.292,
-     "end": 187.528
+     "start": 186.78,
+     "end": 187.008
     },
     {
      "text": "năm,",
-     "start": 187.528,
-     "end": 187.765
+     "start": 187.008,
+     "end": 187.236
     },
     {
      "text": "gần",
-     "start": 187.765,
-     "end": 188.001
+     "start": 187.236,
+     "end": 187.463
     },
     {
      "text": "một",
-     "start": 188.001,
-     "end": 188.238
+     "start": 187.463,
+     "end": 187.691
     },
     {
      "text": "phẩy",
-     "start": 188.238,
-     "end": 188.554
+     "start": 187.691,
+     "end": 187.995
     },
     {
      "text": "năm",
-     "start": 188.554,
-     "end": 188.79
+     "start": 187.995,
+     "end": 188.223
     },
     {
      "text": "phần",
-     "start": 188.79,
-     "end": 189.106
+     "start": 188.223,
+     "end": 188.526
     },
     {
      "text": "trăm",
-     "start": 189.106,
-     "end": 189.421
+     "start": 188.526,
+     "end": 188.83
     },
     {
      "text": "điện",
-     "start": 189.421,
-     "end": 189.737
+     "start": 188.83,
+     "end": 189.133
     },
     {
      "text": "của",
-     "start": 189.737,
-     "end": 189.973
+     "start": 189.133,
+     "end": 189.361
     },
     {
      "text": "toàn",
-     "start": 189.973,
-     "end": 190.289
+     "start": 189.361,
+     "end": 189.665
     },
     {
      "text": "cầu.",
-     "start": 190.289,
-     "end": 190.525
+     "start": 189.665,
+     "end": 189.893
     },
     {
      "text": "Dự",
-     "start": 190.525,
-     "end": 190.683
+     "start": 189.893,
+     "end": 190.044
     },
     {
      "text": "báo",
-     "start": 190.683,
-     "end": 190.92
+     "start": 190.044,
+     "end": 190.272
     },
     {
      "text": "đến",
-     "start": 190.92,
-     "end": 191.156
+     "start": 190.272,
+     "end": 190.5
     },
     {
      "text": "năm",
-     "start": 191.156,
-     "end": 191.393
+     "start": 190.5,
+     "end": 190.728
     },
     {
      "text": "2030,",
-     "start": 191.393,
-     "end": 191.472
+     "start": 190.728,
+     "end": 190.804
     },
     {
      "text": "con",
-     "start": 191.472,
-     "end": 191.708
+     "start": 190.804,
+     "end": 191.031
     },
     {
      "text": "số",
-     "start": 191.708,
-     "end": 191.866
+     "start": 191.031,
+     "end": 191.183
     },
     {
      "text": "này",
-     "start": 191.866,
-     "end": 192.103
+     "start": 191.183,
+     "end": 191.411
     },
     {
      "text": "sẽ",
-     "start": 192.103,
-     "end": 192.26
+     "start": 191.411,
+     "end": 191.563
     },
     {
      "text": "vượt",
-     "start": 192.26,
-     "end": 192.576
+     "start": 191.563,
+     "end": 191.866
     },
     {
      "text": "chín",
-     "start": 192.576,
-     "end": 192.891
+     "start": 191.866,
+     "end": 192.17
     },
     {
      "text": "trăm",
-     "start": 192.891,
-     "end": 193.207
+     "start": 192.17,
+     "end": 192.474
     },
     {
      "text": "terawatt",
-     "start": 193.207,
-     "end": 193.838
+     "start": 192.474,
+     "end": 193.081
     },
     {
      "text": "giờ,",
-     "start": 193.838,
-     "end": 194.074
+     "start": 193.081,
+     "end": 193.309
     },
     {
      "text": "hơn",
-     "start": 194.074,
-     "end": 194.311
+     "start": 193.309,
+     "end": 193.537
     },
     {
      "text": "gấp",
-     "start": 194.311,
-     "end": 194.547
+     "start": 193.537,
+     "end": 193.764
     },
     {
      "text": "đôi.",
-     "start": 194.547,
-     "end": 194.784
+     "start": 193.764,
+     "end": 193.992
     }
    ],
-   "start": 179.916,
-   "end": 194.964,
+   "start": 179.676,
+   "end": 194.172,
    "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
   },
   {
@@ -3273,437 +3273,437 @@
    "words": [
     {
      "text": "Vậy",
-     "start": 195.684,
-     "end": 195.917
+     "start": 194.892,
+     "end": 195.126
     },
     {
      "text": "còn",
-     "start": 195.917,
-     "end": 196.15
+     "start": 195.126,
+     "end": 195.36
     },
     {
      "text": "việc",
-     "start": 196.15,
-     "end": 196.461
+     "start": 195.36,
+     "end": 195.672
     },
     {
      "text": "làm?",
-     "start": 196.461,
-     "end": 196.694
+     "start": 195.672,
+     "end": 195.906
     },
     {
      "text": "Diễn",
-     "start": 196.694,
-     "end": 197.005
+     "start": 195.906,
+     "end": 196.218
     },
     {
      "text": "đàn",
-     "start": 197.005,
-     "end": 197.238
+     "start": 196.218,
+     "end": 196.452
     },
     {
      "text": "Kinh",
-     "start": 197.238,
-     "end": 197.549
+     "start": 196.452,
+     "end": 196.764
     },
     {
      "text": "tế",
-     "start": 197.549,
-     "end": 197.704
+     "start": 196.764,
+     "end": 196.92
     },
     {
      "text": "Thế",
-     "start": 197.704,
-     "end": 197.937
+     "start": 196.92,
+     "end": 197.154
     },
     {
      "text": "giới",
-     "start": 197.937,
-     "end": 198.248
+     "start": 197.154,
+     "end": 197.466
     },
     {
      "text": "dự",
-     "start": 198.248,
-     "end": 198.404
+     "start": 197.466,
+     "end": 197.622
     },
     {
      "text": "báo",
-     "start": 198.404,
-     "end": 198.637
+     "start": 197.622,
+     "end": 197.856
     },
     {
      "text": "đến",
-     "start": 198.637,
-     "end": 198.87
+     "start": 197.856,
+     "end": 198.09
     },
     {
      "text": "năm",
-     "start": 198.87,
-     "end": 199.103
+     "start": 198.09,
+     "end": 198.324
     },
     {
      "text": "2030,",
-     "start": 199.103,
-     "end": 199.181
+     "start": 198.324,
+     "end": 198.402
     },
     {
      "text": "một",
-     "start": 199.181,
-     "end": 199.414
+     "start": 198.402,
+     "end": 198.636
     },
     {
      "text": "trăm",
-     "start": 199.414,
-     "end": 199.725
+     "start": 198.636,
+     "end": 198.948
     },
     {
      "text": "bảy",
-     "start": 199.725,
-     "end": 199.958
+     "start": 198.948,
+     "end": 199.182
     },
     {
      "text": "mươi",
-     "start": 199.958,
-     "end": 200.269
+     "start": 199.182,
+     "end": 199.494
     },
     {
      "text": "triệu",
-     "start": 200.269,
-     "end": 200.657
+     "start": 199.494,
+     "end": 199.884
     },
     {
      "text": "việc",
-     "start": 200.657,
-     "end": 200.968
+     "start": 199.884,
+     "end": 200.196
     },
     {
      "text": "làm",
-     "start": 200.968,
-     "end": 201.201
+     "start": 200.196,
+     "end": 200.43
     },
     {
      "text": "mới",
-     "start": 201.201,
-     "end": 201.434
+     "start": 200.43,
+     "end": 200.664
     },
     {
      "text": "sẽ",
-     "start": 201.434,
-     "end": 201.59
+     "start": 200.664,
+     "end": 200.82
     },
     {
      "text": "được",
-     "start": 201.59,
-     "end": 201.9
+     "start": 200.82,
+     "end": 201.132
     },
     {
      "text": "tạo",
-     "start": 201.9,
-     "end": 202.133
+     "start": 201.132,
+     "end": 201.366
     },
     {
      "text": "ra,",
-     "start": 202.133,
-     "end": 202.289
+     "start": 201.366,
+     "end": 201.522
     },
     {
      "text": "chín",
-     "start": 202.289,
-     "end": 202.6
+     "start": 201.522,
+     "end": 201.834
     },
     {
      "text": "mươi",
-     "start": 202.6,
-     "end": 202.91
+     "start": 201.834,
+     "end": 202.146
     },
     {
      "text": "hai",
-     "start": 202.91,
-     "end": 203.144
+     "start": 202.146,
+     "end": 202.38
     },
     {
      "text": "triệu",
-     "start": 203.144,
-     "end": 203.532
+     "start": 202.38,
+     "end": 202.77
     },
     {
      "text": "việc",
-     "start": 203.532,
-     "end": 203.843
+     "start": 202.77,
+     "end": 203.082
     },
     {
      "text": "làm",
-     "start": 203.843,
-     "end": 204.076
+     "start": 203.082,
+     "end": 203.316
     },
     {
      "text": "cũ",
-     "start": 204.076,
-     "end": 204.231
+     "start": 203.316,
+     "end": 203.472
     },
     {
      "text": "sẽ",
-     "start": 204.231,
-     "end": 204.387
+     "start": 203.472,
+     "end": 203.628
     },
     {
      "text": "biến",
-     "start": 204.387,
-     "end": 204.698
+     "start": 203.628,
+     "end": 203.94
     },
     {
      "text": "mất,",
-     "start": 204.698,
-     "end": 204.931
+     "start": 203.94,
+     "end": 204.174
     },
     {
      "text": "và",
-     "start": 204.931,
-     "end": 205.086
+     "start": 204.174,
+     "end": 204.33
     },
     {
      "text": "gần",
-     "start": 205.086,
-     "end": 205.319
+     "start": 204.33,
+     "end": 204.564
     },
     {
      "text": "bốn",
-     "start": 205.319,
-     "end": 205.552
+     "start": 204.564,
+     "end": 204.798
     },
     {
      "text": "mươi",
-     "start": 205.552,
-     "end": 205.863
+     "start": 204.798,
+     "end": 205.11
     },
     {
      "text": "phần",
-     "start": 205.863,
-     "end": 206.174
+     "start": 205.11,
+     "end": 205.422
     },
     {
      "text": "trăm",
-     "start": 206.174,
-     "end": 206.485
+     "start": 205.422,
+     "end": 205.734
     },
     {
      "text": "kỹ",
-     "start": 206.485,
-     "end": 206.64
+     "start": 205.734,
+     "end": 205.89
     },
     {
      "text": "năng",
-     "start": 206.64,
-     "end": 206.951
+     "start": 205.89,
+     "end": 206.202
     },
     {
      "text": "sẽ",
-     "start": 206.951,
-     "end": 207.107
+     "start": 206.202,
+     "end": 206.358
     },
     {
      "text": "thay",
-     "start": 207.107,
-     "end": 207.417
+     "start": 206.358,
+     "end": 206.67
     },
     {
      "text": "đổi.",
-     "start": 207.417,
-     "end": 207.65
+     "start": 206.67,
+     "end": 206.904
     },
     {
      "text": "Bảy",
-     "start": 207.65,
-     "end": 207.884
+     "start": 206.904,
+     "end": 207.138
     },
     {
      "text": "mươi",
-     "start": 207.884,
-     "end": 208.194
+     "start": 207.138,
+     "end": 207.45
     },
     {
      "text": "ba",
-     "start": 208.194,
-     "end": 208.35
+     "start": 207.45,
+     "end": 207.606
     },
     {
      "text": "phần",
-     "start": 208.35,
-     "end": 208.661
+     "start": 207.606,
+     "end": 207.918
     },
     {
      "text": "trăm",
-     "start": 208.661,
-     "end": 208.971
+     "start": 207.918,
+     "end": 208.23
     },
     {
      "text": "chuyên",
-     "start": 208.971,
-     "end": 209.438
+     "start": 208.23,
+     "end": 208.698
     },
     {
      "text": "gia",
-     "start": 209.438,
-     "end": 209.671
+     "start": 208.698,
+     "end": 208.932
     },
     {
      "text": "tin",
-     "start": 209.671,
-     "end": 209.904
+     "start": 208.932,
+     "end": 209.166
     },
     {
      "text": "rằng",
-     "start": 209.904,
-     "end": 210.215
+     "start": 209.166,
+     "end": 209.478
     },
     {
      "text": "AI",
-     "start": 210.215,
-     "end": 210.37
+     "start": 209.478,
+     "end": 209.79
     },
     {
      "text": "sẽ",
-     "start": 210.37,
-     "end": 210.526
+     "start": 209.79,
+     "end": 209.946
     },
     {
      "text": "tác",
-     "start": 210.526,
-     "end": 210.759
+     "start": 209.946,
+     "end": 210.18
     },
     {
      "text": "động",
-     "start": 210.759,
-     "end": 211.069
+     "start": 210.18,
+     "end": 210.492
     },
     {
      "text": "tích",
-     "start": 211.069,
-     "end": 211.38
+     "start": 210.492,
+     "end": 210.804
     },
     {
      "text": "cực.",
-     "start": 211.38,
-     "end": 211.613
+     "start": 210.804,
+     "end": 211.038
     },
     {
      "text": "Nhưng",
-     "start": 211.613,
-     "end": 212.002
+     "start": 211.038,
+     "end": 211.428
     },
     {
      "text": "chỉ",
-     "start": 212.002,
-     "end": 212.235
+     "start": 211.428,
+     "end": 211.662
     },
     {
      "text": "hai",
-     "start": 212.235,
-     "end": 212.468
+     "start": 211.662,
+     "end": 211.896
     },
     {
      "text": "mươi",
-     "start": 212.468,
-     "end": 212.779
+     "start": 211.896,
+     "end": 212.208
     },
     {
      "text": "ba",
-     "start": 212.779,
-     "end": 212.934
+     "start": 212.208,
+     "end": 212.364
     },
     {
      "text": "phần",
-     "start": 212.934,
-     "end": 213.245
+     "start": 212.364,
+     "end": 212.676
     },
     {
      "text": "trăm",
-     "start": 213.245,
-     "end": 213.556
+     "start": 212.676,
+     "end": 212.988
     },
     {
      "text": "công",
-     "start": 213.556,
-     "end": 213.867
+     "start": 212.988,
+     "end": 213.3
     },
     {
      "text": "chúng",
-     "start": 213.867,
-     "end": 214.255
+     "start": 213.3,
+     "end": 213.69
     },
     {
      "text": "đồng",
-     "start": 214.255,
-     "end": 214.566
+     "start": 213.69,
+     "end": 214.002
     },
     {
      "text": "ý.",
-     "start": 214.566,
-     "end": 214.644
+     "start": 214.002,
+     "end": 214.08
     },
     {
      "text": "Khoảng",
-     "start": 214.644,
-     "end": 215.11
+     "start": 214.08,
+     "end": 214.548
     },
     {
      "text": "cách",
-     "start": 215.11,
-     "end": 215.421
+     "start": 214.548,
+     "end": 214.86
     },
     {
      "text": "giữa",
-     "start": 215.421,
-     "end": 215.732
+     "start": 214.86,
+     "end": 215.172
     },
     {
      "text": "hy",
-     "start": 215.732,
-     "end": 215.887
+     "start": 215.172,
+     "end": 215.328
     },
     {
      "text": "vọng",
-     "start": 215.887,
-     "end": 216.198
+     "start": 215.328,
+     "end": 215.64
     },
     {
      "text": "và",
-     "start": 216.198,
-     "end": 216.353
+     "start": 215.64,
+     "end": 215.796
     },
     {
      "text": "nỗi",
-     "start": 216.353,
-     "end": 216.586
+     "start": 215.796,
+     "end": 216.03
     },
     {
      "text": "lo",
-     "start": 216.586,
-     "end": 216.742
+     "start": 216.03,
+     "end": 216.186
     },
     {
      "text": "là",
-     "start": 216.742,
-     "end": 216.897
+     "start": 216.186,
+     "end": 216.342
     },
     {
      "text": "năm",
-     "start": 216.897,
-     "end": 217.13
+     "start": 216.342,
+     "end": 216.576
     },
     {
      "text": "mươi",
-     "start": 217.13,
-     "end": 217.441
+     "start": 216.576,
+     "end": 216.888
     },
     {
      "text": "điểm.",
-     "start": 217.441,
-     "end": 217.752
+     "start": 216.888,
+     "end": 217.2
     }
    ],
-   "start": 195.564,
-   "end": 217.932,
+   "start": 194.772,
+   "end": 217.38,
    "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
   },
   {
@@ -3713,247 +3713,247 @@
    "words": [
     {
      "text": "Trong",
-     "start": 218.652,
-     "end": 218.993
+     "start": 218.1,
+     "end": 218.418
     },
     {
      "text": "lúc",
-     "start": 218.993,
-     "end": 219.197
+     "start": 218.418,
+     "end": 218.609
     },
     {
      "text": "video",
-     "start": 219.197,
-     "end": 219.537
+     "start": 218.609,
+     "end": 218.926
     },
     {
      "text": "này",
-     "start": 219.537,
-     "end": 219.742
+     "start": 218.926,
+     "end": 219.117
     },
     {
      "text": "đang",
-     "start": 219.742,
-     "end": 220.014
+     "start": 219.117,
+     "end": 219.371
     },
     {
      "text": "trình",
-     "start": 220.014,
-     "end": 220.355
+     "start": 219.371,
+     "end": 219.689
     },
     {
      "text": "chiếu,",
-     "start": 220.355,
-     "end": 220.695
+     "start": 219.689,
+     "end": 220.007
     },
     {
      "text": "đã",
-     "start": 220.695,
-     "end": 220.832
+     "start": 220.007,
+     "end": 220.134
     },
     {
      "text": "có",
-     "start": 220.832,
-     "end": 220.968
+     "start": 220.134,
+     "end": 220.261
     },
     {
      "text": "hàng",
-     "start": 220.968,
-     "end": 221.24
+     "start": 220.261,
+     "end": 220.516
     },
     {
      "text": "nghìn",
-     "start": 221.24,
-     "end": 221.581
+     "start": 220.516,
+     "end": 220.834
     },
     {
      "text": "giờ",
-     "start": 221.581,
-     "end": 221.785
+     "start": 220.834,
+     "end": 221.024
     },
     {
      "text": "video",
-     "start": 221.785,
-     "end": 222.126
+     "start": 221.024,
+     "end": 221.342
     },
     {
      "text": "được",
-     "start": 222.126,
-     "end": 222.398
+     "start": 221.342,
+     "end": 221.597
     },
     {
      "text": "tải",
-     "start": 222.398,
-     "end": 222.603
+     "start": 221.597,
+     "end": 221.787
     },
     {
      "text": "lên",
-     "start": 222.603,
-     "end": 222.807
+     "start": 221.787,
+     "end": 221.978
     },
     {
      "text": "YouTube,",
-     "start": 222.807,
-     "end": 223.284
+     "start": 221.978,
+     "end": 222.423
     },
     {
      "text": "gần",
-     "start": 223.284,
-     "end": 223.488
+     "start": 222.423,
+     "end": 222.614
     },
     {
      "text": "năm",
-     "start": 223.488,
-     "end": 223.692
+     "start": 222.614,
+     "end": 222.804
     },
     {
      "text": "trăm",
-     "start": 223.692,
-     "end": 223.965
+     "start": 222.804,
+     "end": 223.059
     },
     {
      "text": "chuyến",
-     "start": 223.965,
-     "end": 224.374
+     "start": 223.059,
+     "end": 223.44
     },
     {
      "text": "xe",
-     "start": 224.374,
-     "end": 224.51
+     "start": 223.44,
+     "end": 223.567
     },
     {
      "text": "robot",
-     "start": 224.51,
-     "end": 224.85
+     "start": 223.567,
+     "end": 223.885
     },
     {
      "text": "chở",
-     "start": 224.85,
-     "end": 225.055
+     "start": 223.885,
+     "end": 224.076
     },
     {
      "text": "khách",
-     "start": 225.055,
-     "end": 225.395
+     "start": 224.076,
+     "end": 224.394
     },
     {
      "text": "trên",
-     "start": 225.395,
-     "end": 225.668
+     "start": 224.394,
+     "end": 224.648
     },
     {
      "text": "đường,",
-     "start": 225.668,
-     "end": 226.008
+     "start": 224.648,
+     "end": 224.966
     },
     {
      "text": "và",
-     "start": 226.008,
-     "end": 226.145
+     "start": 224.966,
+     "end": 225.093
     },
     {
      "text": "hàng",
-     "start": 226.145,
-     "end": 226.417
+     "start": 225.093,
+     "end": 225.347
     },
     {
      "text": "triệu",
-     "start": 226.417,
-     "end": 226.758
+     "start": 225.347,
+     "end": 225.665
     },
     {
      "text": "câu",
-     "start": 226.758,
-     "end": 226.962
+     "start": 225.665,
+     "end": 225.856
     },
     {
      "text": "hỏi",
-     "start": 226.962,
-     "end": 227.166
+     "start": 225.856,
+     "end": 226.047
     },
     {
      "text": "được",
-     "start": 227.166,
-     "end": 227.439
+     "start": 226.047,
+     "end": 226.301
     },
     {
      "text": "gửi",
-     "start": 227.439,
-     "end": 227.643
+     "start": 226.301,
+     "end": 226.492
     },
     {
      "text": "tới",
-     "start": 227.643,
-     "end": 227.847
+     "start": 226.492,
+     "end": 226.682
     },
     {
      "text": "các",
-     "start": 227.847,
-     "end": 228.052
+     "start": 226.682,
+     "end": 226.873
     },
     {
      "text": "trợ",
-     "start": 228.052,
-     "end": 228.256
+     "start": 226.873,
+     "end": 227.064
     },
     {
      "text": "lý",
-     "start": 228.256,
-     "end": 228.392
+     "start": 227.064,
+     "end": 227.191
     },
     {
      "text": "AI.",
-     "start": 228.392,
-     "end": 228.528
+     "start": 227.191,
+     "end": 227.445
     },
     {
      "text": "Bạn",
-     "start": 228.528,
-     "end": 228.733
+     "start": 227.445,
+     "end": 227.636
     },
     {
      "text": "vừa",
-     "start": 228.733,
-     "end": 228.937
+     "start": 227.636,
+     "end": 227.827
     },
     {
      "text": "sống",
-     "start": 228.937,
-     "end": 229.21
+     "start": 227.827,
+     "end": 228.081
     },
     {
      "text": "qua",
-     "start": 229.21,
-     "end": 229.414
+     "start": 228.081,
+     "end": 228.272
     },
     {
      "text": "vài",
-     "start": 229.414,
-     "end": 229.618
+     "start": 228.272,
+     "end": 228.462
     },
     {
      "text": "giây",
-     "start": 229.618,
-     "end": 229.891
+     "start": 228.462,
+     "end": 228.717
     },
     {
      "text": "của",
-     "start": 229.891,
-     "end": 230.095
+     "start": 228.717,
+     "end": 228.907
     },
     {
      "text": "tương",
-     "start": 230.095,
-     "end": 230.436
+     "start": 228.907,
+     "end": 229.225
     },
     {
      "text": "lai.",
-     "start": 230.436,
-     "end": 230.64
+     "start": 229.225,
+     "end": 229.416
     }
    ],
-   "start": 218.532,
-   "end": 230.82,
+   "start": 217.98,
+   "end": 229.596,
    "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
   },
   {
@@ -3963,372 +3963,372 @@
    "words": [
     {
      "text": "Vậy",
-     "start": 231.54,
-     "end": 231.785
+     "start": 230.316,
+     "end": 230.544
     },
     {
      "text": "tất",
-     "start": 231.785,
-     "end": 232.03
+     "start": 230.544,
+     "end": 230.773
     },
     {
      "text": "cả",
-     "start": 232.03,
-     "end": 232.194
+     "start": 230.773,
+     "end": 230.925
     },
     {
      "text": "những",
-     "start": 232.194,
-     "end": 232.603
+     "start": 230.925,
+     "end": 231.306
     },
     {
      "text": "điều",
-     "start": 232.603,
-     "end": 232.93
+     "start": 231.306,
+     "end": 231.61
     },
     {
      "text": "này",
-     "start": 232.93,
-     "end": 233.175
+     "start": 231.61,
+     "end": 231.839
     },
     {
      "text": "có",
-     "start": 233.175,
-     "end": 233.338
+     "start": 231.839,
+     "end": 231.991
     },
     {
      "text": "ý",
-     "start": 233.338,
-     "end": 233.42
+     "start": 231.991,
+     "end": 232.067
     },
     {
      "text": "nghĩa",
-     "start": 233.42,
-     "end": 233.829
+     "start": 232.067,
+     "end": 232.448
     },
     {
      "text": "gì?",
-     "start": 233.829,
-     "end": 233.992
+     "start": 232.448,
+     "end": 232.6
     },
     {
      "text": "Tốc",
-     "start": 233.992,
-     "end": 234.238
+     "start": 232.6,
+     "end": 232.828
     },
     {
      "text": "độ",
-     "start": 234.238,
-     "end": 234.401
+     "start": 232.828,
+     "end": 232.981
     },
     {
      "text": "thay",
-     "start": 234.401,
-     "end": 234.728
+     "start": 232.981,
+     "end": 233.285
     },
     {
      "text": "đổi",
-     "start": 234.728,
-     "end": 234.973
+     "start": 233.285,
+     "end": 233.513
     },
     {
      "text": "sẽ",
-     "start": 234.973,
-     "end": 235.137
+     "start": 233.513,
+     "end": 233.666
     },
     {
      "text": "không",
-     "start": 235.137,
-     "end": 235.546
+     "start": 233.666,
+     "end": 234.046
     },
     {
      "text": "chậm",
-     "start": 235.546,
-     "end": 235.873
+     "start": 234.046,
+     "end": 234.351
     },
     {
      "text": "lại.",
-     "start": 235.873,
-     "end": 236.118
+     "start": 234.351,
+     "end": 234.579
     },
     {
      "text": "Công",
-     "start": 236.118,
-     "end": 236.445
+     "start": 234.579,
+     "end": 234.884
     },
     {
      "text": "việc",
-     "start": 236.445,
-     "end": 236.772
+     "start": 234.884,
+     "end": 235.188
     },
     {
      "text": "của",
-     "start": 236.772,
-     "end": 237.017
+     "start": 235.188,
+     "end": 235.417
     },
     {
      "text": "bạn",
-     "start": 237.017,
-     "end": 237.262
+     "start": 235.417,
+     "end": 235.645
     },
     {
      "text": "hôm",
-     "start": 237.262,
-     "end": 237.508
+     "start": 235.645,
+     "end": 235.873
     },
     {
      "text": "nay",
-     "start": 237.508,
-     "end": 237.753
+     "start": 235.873,
+     "end": 236.102
     },
     {
      "text": "sẽ",
-     "start": 237.753,
-     "end": 237.916
+     "start": 236.102,
+     "end": 236.254
     },
     {
      "text": "được",
-     "start": 237.916,
-     "end": 238.243
+     "start": 236.254,
+     "end": 236.559
     },
     {
      "text": "viết",
-     "start": 238.243,
-     "end": 238.57
+     "start": 236.559,
+     "end": 236.863
     },
     {
      "text": "lại.",
-     "start": 238.57,
-     "end": 238.815
+     "start": 236.863,
+     "end": 237.092
     },
     {
      "text": "Nhưng",
-     "start": 238.815,
-     "end": 239.224
+     "start": 237.092,
+     "end": 237.472
     },
     {
      "text": "bạn",
-     "start": 239.224,
-     "end": 239.469
+     "start": 237.472,
+     "end": 237.701
     },
     {
      "text": "không",
-     "start": 239.469,
-     "end": 239.878
+     "start": 237.701,
+     "end": 238.081
     },
     {
      "text": "bị",
-     "start": 239.878,
-     "end": 240.042
+     "start": 238.081,
+     "end": 238.233
     },
     {
      "text": "bỏ",
-     "start": 240.042,
-     "end": 240.205
+     "start": 238.233,
+     "end": 238.386
     },
     {
      "text": "lại",
-     "start": 240.205,
-     "end": 240.45
+     "start": 238.386,
+     "end": 238.614
     },
     {
      "text": "phía",
-     "start": 240.45,
-     "end": 240.777
+     "start": 238.614,
+     "end": 238.919
     },
     {
      "text": "sau,",
-     "start": 240.777,
-     "end": 241.023
+     "start": 238.919,
+     "end": 239.147
     },
     {
      "text": "miễn",
-     "start": 241.023,
-     "end": 241.35
+     "start": 239.147,
+     "end": 239.452
     },
     {
      "text": "là",
-     "start": 241.35,
-     "end": 241.513
+     "start": 239.452,
+     "end": 239.604
     },
     {
      "text": "bạn",
-     "start": 241.513,
-     "end": 241.758
+     "start": 239.604,
+     "end": 239.832
     },
     {
      "text": "tiếp",
-     "start": 241.758,
-     "end": 242.085
+     "start": 239.832,
+     "end": 240.137
     },
     {
      "text": "tục",
-     "start": 242.085,
-     "end": 242.331
+     "start": 240.137,
+     "end": 240.365
     },
     {
      "text": "học,",
-     "start": 242.331,
-     "end": 242.576
+     "start": 240.365,
+     "end": 240.593
     },
     {
      "text": "tiếp",
-     "start": 242.576,
-     "end": 242.903
+     "start": 240.593,
+     "end": 240.898
     },
     {
      "text": "tục",
-     "start": 242.903,
-     "end": 243.148
+     "start": 240.898,
+     "end": 241.126
     },
     {
      "text": "thích",
-     "start": 243.148,
-     "end": 243.557
+     "start": 241.126,
+     "end": 241.507
     },
     {
      "text": "nghi,",
-     "start": 243.557,
-     "end": 243.884
+     "start": 241.507,
+     "end": 241.812
     },
     {
      "text": "và",
-     "start": 243.884,
-     "end": 244.047
+     "start": 241.812,
+     "end": 241.964
     },
     {
      "text": "học",
-     "start": 244.047,
-     "end": 244.293
+     "start": 241.964,
+     "end": 242.192
     },
     {
      "text": "cách",
-     "start": 244.293,
-     "end": 244.62
+     "start": 242.192,
+     "end": 242.497
     },
     {
      "text": "làm",
-     "start": 244.62,
-     "end": 244.865
+     "start": 242.497,
+     "end": 242.725
     },
     {
      "text": "việc",
-     "start": 244.865,
-     "end": 245.192
+     "start": 242.725,
+     "end": 243.03
     },
     {
      "text": "cùng",
-     "start": 245.192,
-     "end": 245.519
+     "start": 243.03,
+     "end": 243.334
     },
     {
      "text": "AI.",
-     "start": 245.519,
-     "end": 245.682
+     "start": 243.334,
+     "end": 243.639
     },
     {
      "text": "Người",
-     "start": 245.682,
-     "end": 246.091
+     "start": 243.639,
+     "end": 244.019
     },
     {
      "text": "dẫn",
-     "start": 246.091,
-     "end": 246.336
+     "start": 244.019,
+     "end": 244.248
     },
     {
      "text": "đường",
-     "start": 246.336,
-     "end": 246.745
+     "start": 244.248,
+     "end": 244.628
     },
     {
      "text": "của",
-     "start": 246.745,
-     "end": 246.99
+     "start": 244.628,
+     "end": 244.857
     },
     {
      "text": "năm",
-     "start": 246.99,
-     "end": 247.235
+     "start": 244.857,
+     "end": 245.085
     },
     {
      "text": "2027",
-     "start": 247.235,
-     "end": 247.317
+     "start": 245.085,
+     "end": 245.161
     },
     {
      "text": "sẽ",
-     "start": 247.317,
-     "end": 247.481
+     "start": 245.161,
+     "end": 245.314
     },
     {
      "text": "không",
-     "start": 247.481,
-     "end": 247.889
+     "start": 245.314,
+     "end": 245.694
     },
     {
      "text": "phải",
-     "start": 247.889,
-     "end": 248.216
+     "start": 245.694,
+     "end": 245.999
     },
     {
      "text": "là",
-     "start": 248.216,
-     "end": 248.38
+     "start": 245.999,
+     "end": 246.151
     },
     {
      "text": "người",
-     "start": 248.38,
-     "end": 248.789
+     "start": 246.151,
+     "end": 246.532
     },
     {
      "text": "biết",
-     "start": 248.789,
-     "end": 249.116
+     "start": 246.532,
+     "end": 246.836
     },
     {
      "text": "nhiều",
-     "start": 249.116,
-     "end": 249.524
+     "start": 246.836,
+     "end": 247.217
     },
     {
      "text": "nhất,",
-     "start": 249.524,
-     "end": 249.851
+     "start": 247.217,
+     "end": 247.521
     },
     {
      "text": "mà",
-     "start": 249.851,
-     "end": 250.015
+     "start": 247.521,
+     "end": 247.674
     },
     {
      "text": "là",
-     "start": 250.015,
-     "end": 250.178
+     "start": 247.674,
+     "end": 247.826
     },
     {
      "text": "người",
-     "start": 250.178,
-     "end": 250.587
+     "start": 247.826,
+     "end": 248.206
     },
     {
      "text": "học",
-     "start": 250.587,
-     "end": 250.832
+     "start": 248.206,
+     "end": 248.435
     },
     {
      "text": "nhanh",
-     "start": 250.832,
-     "end": 251.241
+     "start": 248.435,
+     "end": 248.815
     },
     {
      "text": "nhất.",
-     "start": 251.241,
-     "end": 251.568
+     "start": 248.815,
+     "end": 249.12
     }
    ],
-   "start": 231.42,
-   "end": 251.748,
+   "start": 230.196,
+   "end": 249.3,
    "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
   },
   {
@@ -4338,207 +4338,207 @@
    "words": [
     {
      "text": "Năm",
-     "start": 252.468,
-     "end": 252.758
+     "start": 250.02,
+     "end": 250.317
     },
     {
      "text": "2026",
-     "start": 252.758,
-     "end": 252.854
+     "start": 250.317,
+     "end": 250.416
     },
     {
      "text": "sắp",
-     "start": 252.854,
-     "end": 253.144
+     "start": 250.416,
+     "end": 250.712
     },
     {
      "text": "khép",
-     "start": 253.144,
-     "end": 253.53
+     "start": 250.712,
+     "end": 251.108
     },
     {
      "text": "lại.",
-     "start": 253.53,
-     "end": 253.819
+     "start": 251.108,
+     "end": 251.404
     },
     {
      "text": "Điều",
-     "start": 253.819,
-     "end": 254.205
+     "start": 251.404,
+     "end": 251.8
     },
     {
      "text": "duy",
-     "start": 254.205,
-     "end": 254.495
+     "start": 251.8,
+     "end": 252.096
     },
     {
      "text": "nhất",
-     "start": 254.495,
-     "end": 254.881
+     "start": 252.096,
+     "end": 252.492
     },
     {
      "text": "có",
-     "start": 254.881,
-     "end": 255.074
+     "start": 252.492,
+     "end": 252.69
     },
     {
      "text": "thể",
-     "start": 255.074,
-     "end": 255.363
+     "start": 252.69,
+     "end": 252.986
     },
     {
      "text": "dự",
-     "start": 255.363,
-     "end": 255.556
+     "start": 252.986,
+     "end": 253.184
     },
     {
      "text": "đoán",
-     "start": 255.556,
-     "end": 255.942
+     "start": 253.184,
+     "end": 253.58
     },
     {
      "text": "được,",
-     "start": 255.942,
-     "end": 256.328
+     "start": 253.58,
+     "end": 253.975
     },
     {
      "text": "là",
-     "start": 256.328,
-     "end": 256.521
+     "start": 253.975,
+     "end": 254.173
     },
     {
      "text": "sự",
-     "start": 256.521,
-     "end": 256.714
+     "start": 254.173,
+     "end": 254.371
     },
     {
      "text": "thay",
-     "start": 256.714,
-     "end": 257.1
+     "start": 254.371,
+     "end": 254.766
     },
     {
      "text": "đổi.",
-     "start": 257.1,
-     "end": 257.39
+     "start": 254.766,
+     "end": 255.063
     },
     {
      "text": "Vậy",
-     "start": 257.39,
-     "end": 257.679
+     "start": 255.063,
+     "end": 255.359
     },
     {
      "text": "câu",
-     "start": 257.679,
-     "end": 257.969
+     "start": 255.359,
+     "end": 255.656
     },
     {
      "text": "hỏi",
-     "start": 257.969,
-     "end": 258.258
+     "start": 255.656,
+     "end": 255.953
     },
     {
      "text": "không",
-     "start": 258.258,
-     "end": 258.741
+     "start": 255.953,
+     "end": 256.447
     },
     {
      "text": "còn",
-     "start": 258.741,
-     "end": 259.03
+     "start": 256.447,
+     "end": 256.744
     },
     {
      "text": "là",
-     "start": 259.03,
-     "end": 259.223
+     "start": 256.744,
+     "end": 256.941
     },
     {
      "text": "AI",
-     "start": 259.223,
-     "end": 259.416
+     "start": 256.941,
+     "end": 257.337
     },
     {
      "text": "sẽ",
-     "start": 259.416,
-     "end": 259.609
+     "start": 257.337,
+     "end": 257.535
     },
     {
      "text": "làm",
-     "start": 259.609,
-     "end": 259.899
+     "start": 257.535,
+     "end": 257.831
     },
     {
      "text": "gì.",
-     "start": 259.899,
-     "end": 260.092
+     "start": 257.831,
+     "end": 258.029
     },
     {
      "text": "Mà",
-     "start": 260.092,
-     "end": 260.285
+     "start": 258.029,
+     "end": 258.227
     },
     {
      "text": "là:",
-     "start": 260.285,
-     "end": 260.478
+     "start": 258.227,
+     "end": 258.424
     },
     {
      "text": "chúng",
-     "start": 260.478,
-     "end": 260.96
+     "start": 258.424,
+     "end": 258.919
     },
     {
      "text": "ta",
-     "start": 260.96,
-     "end": 261.153
+     "start": 258.919,
+     "end": 259.117
     },
     {
      "text": "sẽ",
-     "start": 261.153,
-     "end": 261.346
+     "start": 259.117,
+     "end": 259.314
     },
     {
      "text": "làm",
-     "start": 261.346,
-     "end": 261.636
+     "start": 259.314,
+     "end": 259.611
     },
     {
      "text": "gì",
-     "start": 261.636,
-     "end": 261.829
+     "start": 259.611,
+     "end": 259.809
     },
     {
      "text": "cùng",
-     "start": 261.829,
-     "end": 262.215
+     "start": 259.809,
+     "end": 260.204
     },
     {
      "text": "nhau,",
-     "start": 262.215,
-     "end": 262.601
+     "start": 260.204,
+     "end": 260.6
     },
     {
      "text": "trong",
-     "start": 262.601,
-     "end": 263.083
+     "start": 260.6,
+     "end": 261.094
     },
     {
      "text": "năm",
-     "start": 263.083,
-     "end": 263.373
+     "start": 261.094,
+     "end": 261.391
     },
     {
      "text": "mới",
-     "start": 263.373,
-     "end": 263.662
+     "start": 261.391,
+     "end": 261.687
     },
     {
      "text": "này?",
-     "start": 263.662,
-     "end": 263.952
+     "start": 261.687,
+     "end": 261.984
     }
    ],
-   "start": 252.348,
-   "end": 264.132,
+   "start": 249.9,
+   "end": 262.164,
    "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
   },
   {
@@ -4548,52 +4548,52 @@
    "words": [
     {
      "text": "Chúc",
-     "start": 264.852,
-     "end": 265.467
+     "start": 262.884,
+     "end": 263.47
     },
     {
      "text": "mừng",
-     "start": 265.467,
-     "end": 266.083
+     "start": 263.47,
+     "end": 264.056
     },
     {
      "text": "năm",
-     "start": 266.083,
-     "end": 266.544
+     "start": 264.056,
+     "end": 264.496
     },
     {
      "text": "mới!",
-     "start": 266.544,
-     "end": 267.005
+     "start": 264.496,
+     "end": 264.936
     },
     {
      "text": "Evotek.",
-     "start": 267.005,
-     "end": 267.928
+     "start": 264.936,
+     "end": 265.815
     },
     {
      "text": "New",
-     "start": 267.928,
-     "end": 268.39
+     "start": 265.815,
+     "end": 266.255
     },
     {
      "text": "Year",
-     "start": 268.39,
-     "end": 269.005
+     "start": 266.255,
+     "end": 266.841
     },
     {
      "text": "Party",
-     "start": 269.005,
-     "end": 269.774
+     "start": 266.841,
+     "end": 267.573
     },
     {
      "text": "2026.",
-     "start": 269.774,
-     "end": 269.928
+     "start": 267.573,
+     "end": 267.72
     }
    ],
-   "start": 264.732,
-   "end": 270.108,
+   "start": 262.764,
+   "end": 267.9,
    "engine": "google-tts:vi-VN-Chirp3-HD-Callirrhoe"
   },
   {
@@ -4601,8 +4601,8 @@
    "scene": "credits",
    "text": "",
    "words": [],
-   "start": 270.608,
-   "end": 279.608
+   "start": 268.4,
+   "end": 277.4
   }
  ]
 }
