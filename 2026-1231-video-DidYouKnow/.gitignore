@@ -1,3 +1,6 @@
+# media: never commit video files (deliverables live on disk only)
+*.mp4
+
 # dependencies & vendored engine
 tools/explainer-video/node_modules/
 tools/explainer-video/docs/
@@ -13,6 +16,12 @@ out/*.png
 out/voice.wav
 out/mix.wav
 source/frames/
+
+# vintage-collage variant scratch
+out/vintage/*.wav
+out/vintage/*.mp4
+out/vintage/*.log
+film-vintage-collage/parts/.tmp/
 
 # local
 .env

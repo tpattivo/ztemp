@@ -1,0 +1,1586 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bạn Có Biết? 2026 — Vintage Engraving Collage</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  html,body{margin:0;padding:0;background:#000;overflow:hidden;width:100%;height:100%}
+  canvas{display:block;width:100vw;height:100vh;object-fit:contain}
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+(() => {
+const W = 1920, H = 1080;
+const ctx = document.getElementById('c').getContext('2d');
+const PAL = {
+  paper:'#ECDFC2', card:'#F6EEDB', ink:'#221C17', ochre:'#C65F3A', teal:'#2F7F7A',
+  mustard:'#E1AB3B', cut:'#B49D78', back:'#E9DFC8'
+};
+const SERIF = "'Playfair Display', Georgia, 'Times New Roman', serif";
+const MONO = "'IBM Plex Mono', 'Courier New', monospace";
+let TL = null, TABLE = null, HATCH = null, HATCH_PAT = null;
+const SP = {};          // baked sprites: {im, edge, back, shadowSoft, shadowTight, ww, wh}
+const MAN = {};
+
+/* ---------- utils ---------- */
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = u => 1 - Math.pow(1 - clamp(u), 3);
+const easeIO = u => { u = clamp(u); return u < .5 ? 4*u*u*u : 1 - Math.pow(-2*u+2,3)/2; };
+const easeIn = u => Math.pow(clamp(u), 2.2);
+const backOut = (u, s = 1.25) => { u = clamp(u); const c = s + 1; return 1 + c * Math.pow(u - 1, 3) + s * Math.pow(u - 1, 2); };
+const lerp = (a, b, u) => a + (b - a) * u;
+const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const norm = s => String(s).toLowerCase().replace(/[^a-zà-ỹ0-9]/gi, '');
+function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) || 1; }
+function rngFrom(seed) { let s = (seed >>> 0) || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+function W_(b, tok, nth = 0, fb = 0.5) {
+  const k = norm(tok), ws = b.words || []; let c = 0;
+  for (let i = 0; i < ws.length; i++) {
+    for (let len = 1; len <= 4 && i + len <= ws.length; len++) {
+      if (norm(ws.slice(i, i + len).map(w => w.text).join('')) === k) {
+        if (c === nth) return ws[i].start;
+        c++; break;
+      }
+    }
+  }
+  return b.start + fb * (b.end - b.start);
+}
+function count(tt, t0, dur, to, from = 0) { return from + (to - from) * ease(clamp((tt - t0) / Math.max(.05, dur))); }
+function jitter(seed, tt) {
+  return { dx: .75 * Math.sin(seed * 1.3 + tt * 6.4), dy: .65 * Math.cos(seed * 2.1 + tt * 5.2), rot: .0042 * Math.sin(seed * .7 + tt * 7.1) };
+}
+
+/* ---------- canvas helper ---------- */
+function mkC(w, h) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
+function loadImg(src) { return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; }); }
+
+/* ---------- sprite prep: cut edge, paper back, two pre-blurred shadows ---------- */
+function prepSprite(im, m, opts = {}) {
+  const w = im.width, h = im.height;
+  const sc = Math.max(0.10, 560 / Math.max(w, h));
+  const sw = Math.max(2, Math.round(w * sc)), sh = Math.max(2, Math.round(h * sc));
+  const bs = Math.max(1.6, Math.min(20, sc * Math.min(w, h) * 0.06));
+  const mkShadow = (blur) => {
+    const c = mkC(sw, sh), g = c.getContext('2d');
+    g.filter = `blur(${blur}px)`; g.drawImage(im, 0, 0, sw, sh); g.filter = 'none';
+    g.globalCompositeOperation = 'source-in'; g.fillStyle = 'rgb(46,33,20)'; g.fillRect(0, 0, sw, sh);
+    return c;
+  };
+  const shadowSoft = mkShadow(bs * 1.7), shadowTight = mkShadow(bs * 0.5);
+  if (opts.sheet) return { im, ww: m.ww, wh: m.wh, shadowSoft, shadowTight };
+  let edge = null, back = null;
+  if (!opts.noEdge) {
+    edge = mkC(w, h); const eg = edge.getContext('2d');
+    eg.drawImage(im, 0, 0); eg.globalCompositeOperation = 'source-in'; eg.fillStyle = PAL.cut; eg.fillRect(0, 0, w, h);
+  }
+  if (!opts.noBack) {
+    back = mkC(w, h); const bg = back.getContext('2d');
+    bg.fillStyle = PAL.back; bg.fillRect(0, 0, w, h);
+    bg.save(); bg.translate(w, 0); bg.scale(-1, 1); bg.globalAlpha = .10; bg.drawImage(im, 0, 0); bg.restore();
+    bg.globalCompositeOperation = 'destination-in'; bg.drawImage(im, 0, 0);
+  }
+  return { im, edge, back, shadowSoft, shadowTight, ww: m.ww, wh: m.wh };
+}
+
+/* paper physics draw: shadows grow with lift, cut-edge copy, paper back on flip */
+function drawSprite(sp, x, y, o = {}) {
+  if (!sp) return;
+  const ww = o.w || sp.ww, wh = o.h || sp.wh;
+  const kx = ww / sp.ww, ky = wh / sp.wh;
+  const rot = o.rot || 0, lift = o.lift || 0, alpha = o.alpha ?? 1, flip = clamp(o.flip || 0, 0, 1);
+  const fx = Math.cos(Math.PI * flip);
+  const fxe = Math.abs(fx) < 0.06 ? (fx < 0 ? -0.06 : 0.06) : fx;
+  const baseA = ctx.globalAlpha * alpha;
+  if (baseA <= 0.003) return;
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(rot);
+  // soft + tight shadows from top-left light
+  const sx = 9 + 26 * lift, sy = 11 + 30 * lift;
+  ctx.save(); ctx.globalAlpha = baseA * (0.30 + 0.22 * lift);
+  ctx.drawImage(sp.shadowSoft, -ww/2 + sx, -wh/2 + sy, ww, wh); ctx.restore();
+  ctx.save(); ctx.globalAlpha = baseA * (0.26 + 0.12 * lift);
+  ctx.drawImage(sp.shadowTight, -ww/2 + 3 + 9 * lift, -wh/2 + 4 + 11 * lift, ww, wh); ctx.restore();
+  // cut edge copy
+  if (sp.edge) {
+    const ex = (2.2 + 3.2 * lift) + 7 * Math.sin(Math.PI * flip);
+    ctx.save(); ctx.globalAlpha = baseA; ctx.translate(ex, ex * 1.1); ctx.scale(fxe, 1);
+    ctx.drawImage(sp.edge, -ww/2, -wh/2, ww, wh); ctx.restore();
+  }
+  // face or paper back
+  const face = (fx < 0 && sp.back) ? sp.back : sp.im;
+  ctx.save(); ctx.globalAlpha = baseA; ctx.scale(fxe, 1);
+  ctx.drawImage(face, -ww/2, -wh/2, ww, wh); ctx.restore();
+  ctx.restore();
+}
+
+function sheet(name, cx, cy, w, h, rot = 0, alpha = 1, lift = 0) {
+  const sp = SP[name]; if (!sp) return;
+  const baseA = ctx.globalAlpha * alpha; if (baseA <= 0.003) return;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+  ctx.save(); ctx.globalAlpha = baseA * (0.30 + 0.2 * lift);
+  ctx.drawImage(sp.shadowSoft, -w/2 + 8 + 20 * lift, -h/2 + 10 + 24 * lift, w, h); ctx.restore();
+  ctx.save(); ctx.globalAlpha = baseA; ctx.drawImage(sp.im, -w/2, -h/2, w, h); ctx.restore();
+  ctx.restore();
+}
+
+/* ---------- text on paper slips ---------- */
+const SLIP_S = 1.5;
+const measureCtx = mkC(8, 8).getContext('2d');
+const slipCache = new Map(), plateCache = new Map();
+
+function tornRectPath(g, cw, ch, jit, rnd) {
+  const pts = [], step = Math.max(16, Math.min(cw, ch) * 0.16);
+  for (let x = 1; x < cw - 1; x += step) pts.push([x, 1 + (rnd() * 2 - 1) * jit]);
+  for (let y = 1; y < ch - 1; y += step) pts.push([cw - 1 + (rnd() * 2 - 1) * jit, y]);
+  for (let x = cw - 1; x > 1; x -= step) pts.push([x, ch - 1 + (rnd() * 2 - 1) * jit]);
+  for (let y = ch - 1; y > 1; y -= step) pts.push([1 + (rnd() * 2 - 1) * jit, y]);
+  g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+  g.closePath();
+}
+
+function paperFill(g, cw, ch, paper, seed, jit, rule) {
+  const rnd = rngFrom(seed);
+  tornRectPath(g, cw, ch, jit, rnd);
+  g.fillStyle = paper; g.fill();
+  const dark = (paper === PAL.ink);
+  g.save(); g.clip();
+  for (let i = 0; i < Math.min(180, (cw * ch) / 420); i++) {
+    g.fillStyle = dark ? 'rgba(246,238,219,0.05)' : (rnd() < .5 ? 'rgba(255,255,255,0.10)' : 'rgba(55,38,22,0.045)');
+    g.fillRect(rnd() * cw, rnd() * ch, 1 + rnd() * 3, 1 + rnd() * 2);
+  }
+  if (rule) {
+    g.strokeStyle = rule; g.lineWidth = 3.4 * SLIP_S;
+    g.beginPath(); g.moveTo(cw * 0.10, ch - 7 * SLIP_S); g.lineTo(cw * 0.90, ch - 7 * SLIP_S); g.stroke();
+  }
+  g.restore();
+  g.strokeStyle = dark ? 'rgba(246,238,219,0.22)' : 'rgba(255,250,236,0.55)';
+  g.lineWidth = 1.25 * SLIP_S; g.stroke();
+}
+
+function prepCanvas(c, opts = {}) {
+  return prepSprite(c, { ww: c.width / SLIP_S, wh: c.height / SLIP_S }, { noBack: true, ...opts });
+}
+
+function getSlip(text, o = {}) {
+  const key = JSON.stringify([text, o.family, o.italic, o.weight, o.size, o.color, o.paper, o.pad, o.maxW, o.align, o.ls, o.lineGap, o.rough, o.rule, o.seed]);
+  if (slipCache.has(key)) return slipCache.get(key);
+  const S = SLIP_S;
+  const isMono = o.family === 'mono';
+  const family = isMono ? MONO : SERIF;
+  const weight = o.weight || (isMono ? 600 : 800);
+  const italic = o.italic ? 'italic ' : '';
+  const size = o.size || 40;
+  const pad = o.pad ?? size * 0.40;
+  const font = `${italic}${weight} ${size * S}px ${family}`;
+  measureCtx.font = font; if ('letterSpacing' in measureCtx) measureCtx.letterSpacing = `${(o.ls || 0) * S}px`;
+  const maxW = o.maxW ? o.maxW * S : Infinity;
+  const lines = [];
+  for (const raw of String(text).split('\n')) {
+    if (maxW === Infinity) { lines.push(raw); continue; }
+    let cur = '';
+    for (const word of raw.split(' ')) {
+      const test = cur ? cur + ' ' + word : word;
+      if (!cur || measureCtx.measureText(test).width <= maxW) cur = test;
+      else { lines.push(cur); cur = word; }
+    }
+    lines.push(cur);
+  }
+  const lineH = size * S * (o.lineGap || 1.24);
+  let tw = 0; for (const l of lines) tw = Math.max(tw, measureCtx.measureText(l).width);
+  const cw = Math.ceil(tw + pad * 2 * S), ch = Math.ceil(lines.length * lineH + pad * 2 * S - size * S * 0.20);
+  const c = mkC(cw, ch), g = c.getContext('2d');
+  const seed = o.seed ?? hashStr(text + (o.paper || '') + (o.family || ''));
+  const jit = Math.max(1.6, (o.rough ?? 3.0) * S);
+  paperFill(g, cw, ch, o.paper || PAL.card, seed, jit, o.rule);
+  const sp = prepCanvas(c);
+  const res = {
+    sp, w: cw / S, h: ch / S, pad, size, family, weight, italic, ls: o.ls || 0,
+    align: o.align || 'left', lines, lineH: lineH / S, color: o.color || PAL.ink, paper: o.paper || PAL.card, text
+  };
+  slipCache.set(key, res); return res;
+}
+
+function drawSlip(text, x, y, o = {}) {
+  const alpha = o.alpha ?? 1; if (alpha <= 0.003) return null;
+  const sl = getSlip(text, o);
+  drawSprite(sl.sp, x, y, { rot: o.rot || 0, lift: o.lift || 0, alpha, flip: o.flip || 0 });
+  const reveal = o.reveal === undefined ? Infinity : o.reveal;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0); ctx.globalAlpha *= alpha;
+  ctx.font = `${sl.italic}${sl.weight} ${sl.size}px ${sl.family}`;
+  if ('letterSpacing' in ctx) ctx.letterSpacing = `${sl.ls}px`;
+  ctx.fillStyle = sl.color; ctx.textAlign = sl.align === 'center' ? 'center' : 'left'; ctx.textBaseline = 'alphabetic';
+  const tx = sl.align === 'center' ? 0 : (-sl.w / 2 + sl.pad);
+  const ty = -sl.h / 2 + sl.pad + sl.size * 0.82;
+  let remain = reveal;
+  for (let i = 0; i < sl.lines.length; i++) {
+    let line = sl.lines[i];
+    if (remain < line.length) { line = line.slice(0, Math.max(0, remain)); remain = 0; } else remain -= line.length;
+    if (line) ctx.fillText(line, tx, ty + i * sl.lineH);
+  }
+  ctx.restore();
+  return sl;
+}
+function drawSlipL(text, leftX, cy, o = {}) { const sl = getSlip(text, o); drawSlip(text, leftX + sl.w / 2, cy, o); return sl; }
+function drawSlipR(text, rightX, cy, o = {}) { const sl = getSlip(text, o); drawSlip(text, rightX - sl.w / 2, cy, o); return sl; }
+
+/* fixed-size paper plate (for big numbers, banners, counters) */
+function getPlate(w, h, paper, seed, rule) {
+  const key = JSON.stringify([w, h, paper, seed, rule]);
+  if (plateCache.has(key)) return plateCache.get(key);
+  const cw = Math.ceil(w * SLIP_S), ch = Math.ceil(h * SLIP_S);
+  const c = mkC(cw, ch), g = c.getContext('2d');
+  paperFill(g, cw, ch, paper, seed, 3.2 * SLIP_S, rule);
+  const sp = prepCanvas(c); plateCache.set(key, sp); return sp;
+}
+function drawPlate(text, x, y, o = {}) {
+  const alpha = o.alpha ?? 1; if (alpha <= 0.003) return;
+  const w = o.w || 600, h = o.h || 160, paper = o.paper || PAL.card;
+  const seed = o.seed ?? hashStr((o.key || '') + w + 'x' + h + paper);
+  const sp = getPlate(w, h, paper, seed, o.rule);
+  drawSprite(sp, x, y, { rot: o.rot || 0, lift: o.lift || 0, alpha, flip: o.flip || 0, w, h });
+  if (text !== '' && text !== null && text !== undefined) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0); ctx.globalAlpha *= alpha;
+    const isMono = o.family === 'mono';
+    const size = o.size || 80;
+    const family = isMono ? MONO : SERIF;
+    const weight = o.weight || (isMono ? 700 : 900);
+    ctx.font = `${o.italic ? 'italic ' : ''}${weight} ${size}px ${family}`;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = `${o.ls || 0}px`;
+    ctx.fillStyle = o.color || PAL.ink;
+    ctx.textAlign = o.align || 'center'; ctx.textBaseline = 'middle';
+    const padX = o.padX ?? size * 0.35;
+    const tx = o.align === 'left' ? (-w / 2 + padX) : o.align === 'right' ? (w / 2 - padX) : 0;
+    let str = String(text);
+    if (o.reveal !== undefined && isFinite(o.reveal)) str = str.slice(0, Math.max(0, Math.floor(o.reveal)));
+    if (str) ctx.fillText(str, tx, o.dy || 0);
+    ctx.restore();
+  }
+}
+
+/* ransom letters: one slip per character, rotating fonts/papers/inks, slapped on the beat */
+const RANSOM_STYLES = [
+  { family: 'serif', weight: 900, paper: PAL.card, color: PAL.ink },
+  { family: 'serif', italic: true, weight: 800, paper: PAL.mustard, color: PAL.ink },
+  { family: 'mono', weight: 700, paper: PAL.ink, color: PAL.card },
+  { family: 'serif', weight: 900, paper: PAL.ochre, color: PAL.card },
+  { family: 'mono', weight: 600, paper: PAL.card, color: PAL.ochre },
+];
+function drawRansom(text, cx, y, t, tt, t0, o = {}) {
+  const size = o.size || 88, step = o.step ?? 0.125, seedB = o.seed || 0;
+  const chars = [...String(text)];
+  const items = chars.map((ch, i) => {
+    const st = RANSOM_STYLES[hashStr(ch + ':' + i + ':' + seedB) % RANSOM_STYLES.length];
+    const pad = size * 0.16;
+    const f = `${st.italic ? 'italic ' : ''}${st.weight} ${size}px ${st.family === 'mono' ? MONO : SERIF}`;
+    measureCtx.font = f; if ('letterSpacing' in measureCtx) measureCtx.letterSpacing = '0px';
+    const tw = measureCtx.measureText(ch).width;
+    return { ch, st, w: Math.max(size * 0.46, tw + pad * 2), h: size * 1.32, pad };
+  });
+  let total = 0;
+  for (const it of items) total += it.ch === ' ' ? size * 0.42 : it.w + size * 0.055;
+  let x = cx - total / 2;
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    if (it.ch === ' ') { x += size * 0.42; continue; }
+    const ti = t0 + i * step;
+    if (tt >= ti) {
+      const age = tt - ti;
+      let dy = 0, sc = 1, lift = 0;
+      if (age < 0.12) { dy = -26; sc = 1.09; lift = 1; }
+      else { const k = Math.max(0, 1 - (age - 0.12) / 0.20); dy = -26 * k * k; sc = 1 + 0.09 * k; lift = 0.5 * k; }
+      const j = jitter(hashStr(it.ch + i), tt);
+      const rot = ((hashStr(it.ch + it.st.paper + i) % 9) - 4) * 0.020 + j.rot + (o.rot || 0);
+      drawPlate(it.ch, x + it.w / 2 + j.dx, y + dy + j.dy, {
+        w: it.w * sc, h: it.h * sc, paper: it.st.paper, size: size * sc, family: it.st.family,
+        italic: it.st.italic, weight: it.st.weight, color: it.st.color, rot, lift, seed: hashStr(it.ch + i) + seedB
+      });
+    }
+    x += it.w + size * 0.055;
+  }
+  return total;
+}
+
+/* ---------- engraving / data helpers ---------- */
+function cutCard(x, y, w, h, paper = PAL.card, alpha = 1) {
+  ctx.save(); ctx.globalAlpha *= alpha;
+  ctx.fillStyle = PAL.cut; ctx.fillRect(x - 3, y + 3, w + 5, h + 5);
+  ctx.fillStyle = paper; ctx.fillRect(x, y, w, h);
+  ctx.restore();
+}
+function hatchRect(x, y, w, h, alpha = 1) {
+  if (w <= 0 || h <= 0) return;
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.fillStyle = HATCH_PAT; ctx.fillRect(x, y, w, h); ctx.restore();
+}
+/* horizontal engraved bar (data engraving): ochre wash + swelling hatch + cross-hatch end cap */
+function engBarH(x, y, w, h, pct, o = {}) {
+  pct = clamp(pct); const alpha = o.alpha ?? 1; if (alpha <= 0.003) return;
+  const color = o.color || PAL.ochre;
+  ctx.save(); ctx.globalAlpha *= alpha;
+  cutCard(x, y, w, h, o.paper || PAL.card);
+  // double-rule frame
+  ctx.strokeStyle = PAL.ink; ctx.lineWidth = 2.6; ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
+  ctx.strokeStyle = PAL.ink; ctx.lineWidth = 1.2; ctx.strokeRect(x + 9, y + 9, w - 18, h - 18);
+  const inner = h - 20, iy = y + 10, ix = x + 10, iw = w - 20;
+  // base ghost hatch
+  ctx.save(); ctx.beginPath(); ctx.rect(ix, iy, iw, inner); ctx.clip();
+  hatchRect(ix, iy, iw, inner, 0.10);
+  const vw = iw * pct;
+  if (vw > 0.5) {
+    ctx.save(); ctx.beginPath(); ctx.rect(ix, iy, vw, inner); ctx.clip();
+    ctx.fillStyle = color; ctx.globalAlpha *= 0.86; ctx.fillRect(ix, iy, vw, inner);
+    ctx.globalAlpha /= 0.86;
+    hatchRect(ix, iy, vw, inner, 0.88);
+    // cross-hatch at the value head
+    const capW = Math.min(vw, Math.max(16, inner * 0.62));
+    ctx.save(); ctx.beginPath(); ctx.rect(ix + vw - capW, iy, capW, inner); ctx.clip();
+    ctx.globalAlpha *= 0.75; ctx.fillStyle = HATCH_PAT;
+    ctx.translate(ix + vw - capW, iy); ctx.rotate(Math.PI / 2); ctx.fillRect(0, -inner, inner, capW);
+    ctx.restore();
+    ctx.restore();
+    // bold value edge
+    ctx.fillStyle = PAL.ink; ctx.fillRect(ix + vw - 4, iy, 4.5, inner);
+  }
+  ctx.restore();
+  ctx.strokeStyle = PAL.ink; ctx.lineWidth = 3; ctx.strokeRect(ix, iy, iw, inner);
+  ctx.restore();
+}
+/* vertical engraved bar growing upward (energy towers) */
+function engBarV(x, baseY, w, maxH, pct, o = {}) {
+  pct = clamp(pct); const alpha = o.alpha ?? 1; if (alpha <= 0.003) return;
+  const color = o.color || PAL.ochre;
+  const h = Math.max(2, maxH * pct);
+  ctx.save(); ctx.globalAlpha *= alpha;
+  cutCard(x, baseY - maxH, w, maxH, o.paper || PAL.card);
+  ctx.strokeStyle = PAL.ink; ctx.lineWidth = 2.6; ctx.strokeRect(x + 1, baseY - maxH + 1, w - 2, maxH - 2);
+  ctx.strokeStyle = PAL.ink; ctx.lineWidth = 1.2; ctx.strokeRect(x + 9, baseY - maxH + 9, w - 18, maxH - 18);
+  const ix = x + 10, iw = w - 20, iyTop = baseY - maxH + 10, ih = maxH - 20, iy = baseY - 10 - h;
+  ctx.save(); ctx.beginPath(); ctx.rect(ix, iyTop, iw, ih); ctx.clip();
+  hatchRect(ix, iyTop, iw, ih, 0.10);
+  ctx.save(); ctx.beginPath(); ctx.rect(ix, iy, iw, h); ctx.clip();
+  ctx.fillStyle = color; ctx.globalAlpha *= 0.86; ctx.fillRect(ix, iy, iw, h); ctx.globalAlpha /= 0.86;
+  hatchRect(ix, iy, iw, h, 0.88);
+  ctx.fillStyle = PAL.ink; ctx.fillRect(ix, iy, iw, 4.5);
+  ctx.restore(); ctx.restore();
+  ctx.strokeStyle = PAL.ink; ctx.lineWidth = 3; ctx.strokeRect(ix, iyTop, iw, ih);
+  ctx.restore();
+}
+/* engraved curve panel */
+function engCurve(x, y, w, h, pct, fn, o = {}) {
+  pct = clamp(pct); const alpha = o.alpha ?? 1; if (alpha <= 0.003) return;
+  const color = o.color || PAL.ochre;
+  ctx.save(); ctx.globalAlpha *= alpha;
+  cutCard(x, y, w, h, o.paper || PAL.card);
+  // double-rule axes
+  ctx.strokeStyle = PAL.ink; ctx.lineWidth = 3;
+  ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
+  const px = x + 46, py = y + 30, pw = w - 78, ph = h - 76;
+  ctx.strokeStyle = PAL.ink; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, py + ph); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(px, py + ph); ctx.lineTo(px + pw, py + ph); ctx.stroke();
+  ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px + 8, py); ctx.lineTo(px + 8, py + ph); ctx.moveTo(px, py + ph - 8); ctx.lineTo(px + pw, py + ph - 8); ctx.stroke();
+  // grid rules
+  ctx.strokeStyle = 'rgba(34,28,23,0.22)'; ctx.lineWidth = 1.2;
+  for (let i = 1; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(px, py + ph - i * ph / 5); ctx.lineTo(px + pw, py + ph - i * ph / 5); ctx.stroke(); }
+  const N = 70, pts = [];
+  const upto = Math.max(1, Math.round(N * pct));
+  for (let i = 0; i <= upto; i++) { const u = i / N; pts.push([px + u * pw, py + ph - fn(u) * ph]); }
+  if (pts.length > 1) {
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(px, py + ph);
+    for (const p of pts) ctx.lineTo(p[0], p[1]);
+    ctx.lineTo(pts[pts.length - 1][0], py + ph); ctx.closePath(); ctx.clip();
+    ctx.fillStyle = color; ctx.globalAlpha *= 0.80; ctx.fillRect(px, py, pw, ph); ctx.globalAlpha /= 0.80;
+    hatchRect(px, py, pw, ph, 0.88);
+    ctx.restore();
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.strokeStyle = PAL.ink; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+    // peak marker
+    const last = pts[pts.length - 1];
+    ctx.fillStyle = PAL.ink; ctx.beginPath(); ctx.arc(last[0], last[1], 7, 0, 6.283); ctx.fill();
+  }
+  ctx.restore();
+}
+/* engraved ring / dial */
+function engRing(cx, cy, r, pct, tt, o = {}) {
+  pct = clamp(pct); const alpha = o.alpha ?? 1; if (alpha <= 0.003) return;
+  const thick = o.thick || r * 0.24, r0 = r - thick;
+  const color = o.color || PAL.ochre;
+  ctx.save(); ctx.globalAlpha *= alpha;
+  // card disc with cut edge
+  ctx.save(); ctx.translate(5, 6); ctx.fillStyle = PAL.cut; ctx.beginPath(); ctx.arc(cx, cy, r + 16, 0, 6.283); ctx.fill(); ctx.restore();
+  ctx.fillStyle = o.paper || PAL.card; ctx.beginPath(); ctx.arc(cx, cy, r + 16, 0, 6.283); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,250,236,0.6)'; ctx.lineWidth = 2; ctx.stroke();
+  const annulus = (a0, a1) => {
+    ctx.beginPath(); ctx.arc(cx, cy, r, a0, a1); ctx.arc(cx, cy, r0, a1, a0, true); ctx.closePath();
+  };
+  // base track
+  annulus(0, Math.PI * 2);
+  ctx.save(); ctx.clip(); ctx.fillStyle = 'rgba(34,28,23,0.07)'; ctx.fillRect(cx - r, cy - r, r * 2, r * 2); hatchRect(cx - r, cy - r, r * 2, r * 2, 0.16); ctx.restore();
+  // ticks over track
+  const aStart = -Math.PI / 2;
+  for (let i = 0; i < 72; i++) {
+    const a = aStart + i / 72 * 6.283, major = i % 6 === 0;
+    ctx.strokeStyle = 'rgba(34,28,23,' + (major ? .65 : .32) + ')'; ctx.lineWidth = major ? 2.4 : 1.3;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+    ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+    ctx.stroke();
+  }
+  // value sector
+  if (pct > 0.002) {
+    const a1 = aStart + pct * Math.PI * 2;
+    annulus(aStart, a1);
+    ctx.save(); ctx.clip();
+    ctx.fillStyle = color; ctx.globalAlpha *= 0.86; ctx.fillRect(cx - r, cy - r, r * 2, r * 2); ctx.globalAlpha /= 0.86;
+    hatchRect(cx - r, cy - r, r * 2, r * 2, 0.9);
+    ctx.restore();
+    // radial swelling lines inside sector
+    const n = Math.max(1, Math.round(pct * 36));
+    for (let i = 0; i <= n; i++) {
+      const a = aStart + (i / 36) * 6.283;
+      if (a > a1 + 0.001) break;
+      ctx.strokeStyle = PAL.ink; ctx.lineWidth = i === n ? 4.5 : 2.2;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+      ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+      ctx.stroke();
+    }
+    annulus(aStart, a1);
+    ctx.strokeStyle = PAL.ink; ctx.lineWidth = 3.4; ctx.stroke();
+  }
+  // inner / outer rules
+  ctx.strokeStyle = PAL.ink; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.283); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, r0, 0, 6.283); ctx.stroke();
+  ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(cx, cy, r + 7, 0, 6.283); ctx.stroke();
+  ctx.restore();
+}
+
+/* ---------- animation helpers ---------- */
+function slideIn(tt, t0, dur, x, y, dx, dy, o = {}) {
+  if (tt < t0) return null;
+  const u = clamp((tt - t0) / dur), p = backOut(u, o.over ?? 1.25);
+  return { x: x + dx * (1 - p), y: y + dy * (1 - p), lift: (1 - clamp(u)) * 0.85, rot: (o.rot || 0) + (1 - p) * (o.rotKick ?? 0.10), p };
+}
+function dropIn(tt, t0, x, y, h0 = 90, o = {}) {
+  if (tt < t0) return null;
+  const age = tt - t0, fall = 0.22, bounce = 0.22;
+  if (age < fall) { const u = age / fall; return { x, y: y - h0 * (1 - u * u), lift: 0.9 * (1 - u), rot: o.rot || 0, squash: 0 }; }
+  const a2 = age - fall;
+  if (a2 < bounce) { const u = a2 / bounce; const hop = Math.sin(u * Math.PI) * 16; return { x, y: y - hop, lift: 0.3 * Math.sin(u * Math.PI), rot: o.rot || 0, squash: 0.06 * (1 - u) }; }
+  return { x, y, lift: 0, rot: o.rot || 0, squash: 0 };
+}
+function slapState(tt, t0) {
+  if (tt < t0) return null;
+  const age = tt - t0;
+  if (age < 0.12) return { dy: -26, scale: 1.10, lift: 1, rot: 0 };
+  const k = Math.max(0, 1 - (age - 0.12) / 0.20);
+  return { dy: -26 * k * k, scale: 1 + 0.10 * k, lift: 0.5 * k, rot: 0 };
+}
+
+/* ---------- source map (same as film/index.html) ---------- */
+const SOURCE = {
+  B2: 'ITU Facts and Figures 2025 · itu.int/itu-d/reports/statistics/facts-figures-2025',
+  B3: 'Did You Know? (Shift Happens) · Wikipedia – ChatGPT (2026) · Stanford AI Index 2026',
+  B4: 'Stanford AI Index Report 2026 · hai.stanford.edu/ai-index/2026-ai-index-report',
+  B4b: 'Stanford AI Index Report 2025 & 2026 · hai.stanford.edu/ai-index',
+  B5: 'Stanford AI Index Report 2025 & 2026 · hai.stanford.edu/ai-index',
+  B5b: 'Stanford AI Index Report 2026 · hai.stanford.edu/ai-index/2026-ai-index-report',
+  B6: 'Stanford AI Index Report 2026 · hai.stanford.edu/ai-index/2026-ai-index-report',
+  B7: 'Wikipedia – Waymo (số liệu 22/12/2026) · en.wikipedia.org/wiki/Waymo',
+  B8: 'Wikipedia – Humanoid robot (2026) · en.wikipedia.org/wiki/Humanoid_robot',
+  B9: 'IEA – Energy and AI (2025) · iea.org/reports/energy-and-ai',
+  B10: 'WEF – Future of Jobs Report 2025 · Stanford AI Index Report 2026',
+  B11: 'Wikipedia – YouTube & Waymo · ước lượng từ 500 giờ/phút và 925.000 chuyến/tuần',
+};
+const DARK_SCENES = new Set(['hook', 'capabilities', 'investment', 'waymo', 'energy', 'meaning', 'outro']);
+
+/* ---------- cameras ---------- */
+function camDefault(t, b) {
+  const u = clamp((t - b.start) / (b.end - b.start));
+  return { cx: 960 + 10 * Math.sin(u * 2.2), cy: 540 - 8 * u, z: 1.02 + 0.035 * u };
+}
+const SCENE_CAM = {
+  title: (t, b) => { const u = clamp((t - b.start) / (b.end - b.start)); return { cx: 960, cy: 540 - 6 * u, z: 1.055 - 0.045 * ease(u) }; },
+  hook: (t, b) => { const u = clamp((t - b.start) / (b.end - b.start)); return { cx: 950 + 20 * u, cy: 560 - 34 * ease(u), z: 1.045 + 0.015 * u }; },
+  devices: (t, b) => { const u = clamp((t - b.start) / (b.end - b.start)); return { cx: 960 - 12 * Math.sin(u * 3.1), cy: 540 - 10 * u, z: 1.02 + 0.05 * u }; },
+  adoption: (t, b) => { const u = clamp((t - b.start) / (b.end - b.start)); return { cx: 960 + 16 * Math.sin(u * 2.4), cy: 540 - 8 * u, z: 1.02 + 0.04 * u }; },
+  orgs: (t, b) => { const u = clamp((t - b.start) / (b.end - b.start)); return { cx: 930 + 24 * u, cy: 540, z: 1.025 + 0.02 * u }; },
+  capabilities: (t, b) => { const u = clamp((t - b.start) / (b.end - b.start)); return { cx: 960, cy: 540 - 8 * u, z: 1.03 + 0.02 * u }; },
+  benchmarks: (t, b) => { const u = clamp((t - b.start) / (b.end - b.start)); return { cx: 960, cy: 552 - 22 * u, z: 1.02 + 0.045 * u }; },
+  investment: (t, b) => { const u = clamp((t - b.start) / (b.end - b.start)); return { cx: 960 + 10 * Math.sin(u * 2.5), cy: 540 - 8 * u, z: 1.025 + 0.03 * u }; },
+  limits: (t, b) => { const u = clamp((t - b.start) / (b.end - b.start)); return { cx: 950 + 18 * u, cy: 540, z: 1.02 + 0.035 * u }; },
+  waymo: (t, b) => { const u = clamp((t - b.start) / (b.end - b.start)); return { cx: 910 + 70 * easeIO(u), cy: 540 - 8 * u, z: 1.02 + 0.03 * u }; },
+  humanoid: (t, b) => { const u = clamp((t - b.start) / (b.end - b.start)); return { cx: 960 - 16 * u, cy: 540, z: 1.025 + 0.03 * u }; },
+  energy: (t, b) => { const u = clamp((t - b.start) / (b.end - b.start)); return { cx: 950, cy: 560 - 44 * Math.sin(Math.PI * clamp(u * 1.1)), z: 1.03 + 0.06 * Math.sin(Math.PI * clamp(u * 1.05)) }; },
+  jobs: (t, b) => { const u = clamp((t - b.start) / (b.end - b.start)); return { cx: 960 + 12 * Math.sin(u * 2.2), cy: 540, z: 1.02 + 0.035 * u }; },
+  live: (t, b) => { const u = clamp((t - b.start) / (b.end - b.start)); return { cx: 960, cy: 540 - 10 * u, z: 1.025 + 0.03 * u }; },
+  meaning: (t, b) => { const u = clamp((t - b.start) / (b.end - b.start)); return { cx: 960, cy: 540, z: 1.02 + 0.04 * u }; },
+  question: (t, b) => { const u = clamp((t - b.start) / (b.end - b.start)); return { cx: 960, cy: 540, z: 1.03 + 0.025 * u }; },
+  outro: (t, b) => { const u = clamp((t - b.start) / (b.end - b.start)); return { cx: 960, cy: 540 - 12 * u, z: 1.045 - 0.02 * u }; },
+  credits: (t, b) => { const u = clamp((t - b.start) / (b.end - b.start)); return { cx: 960, cy: 540 - 6 * u, z: 1.04 - 0.035 * ease(u) }; },
+};
+function camFor(t, b) {
+  const f = SCENE_CAM[b.scene] || camDefault;
+  return f(t, b);
+}
+
+/* background helpers (called inside camera transform) */
+function lightBg() { ctx.drawImage(TABLE, -240, -135, 2400, 1350); }
+function darkBg() {
+  lightBg();
+  sheet('torn_ink_big', 960, 542, 2010, 1170, -0.008, 1, 0);
+}
+function isDarkScene(scene) { return DARK_SCENES.has(scene); }
+
+/* kicker slip */
+function kicker(text, tt, t0, dark = false) {
+  const o = { family: 'mono', size: 26, weight: 600, paper: dark ? PAL.ink : PAL.card, color: dark ? PAL.card : PAL.ink, ls: 2.4, pad: 18, seed: hashStr(text) };
+  const sl = getSlip(text, o);
+  const st = slideIn(tt, t0, .45, 110 + sl.w / 2, 112, -420, 0, { over: 1.2 });
+  if (!st) return;
+  drawSlip(text, st.x, st.y, { ...o, lift: st.lift, rot: -0.004 });
+}
+
+/* ---------- scenes ---------- */
+const scenes = {};
+
+/* B0 · title */
+scenes.title = (t, tt, b) => {
+  lightBg();
+  const t0 = b.start;
+  // assemble torn colour papers one by one
+  const s1 = slideIn(tt, t0 + 0.06, .55, 430, 760, -700, 90, { rot: -0.055 });
+  if (s1) sheet('torn_teal_big', s1.x, s1.y, 980, 640, s1.rot + s1.lift * -0.02, 1, s1.lift);
+  const s2 = slideIn(tt, t0 + 0.22, .55, 1540, 290, 520, -180, { rot: 0.05 });
+  if (s2) sheet('torn_mustard_disc', s2.x, s2.y, 330, 330, s2.rot, 1, s2.lift);
+  const s3 = slideIn(tt, t0 + 0.36, .55, 1570, 810, 520, 140, { rot: 0.09 });
+  if (s3) sheet('torn_ochre_disc', s3.x, s3.y, 450, 450, s3.rot, 1, s3.lift);
+  const c1 = slideIn(tt, t0 + 0.16, .5, 250, 220, -260, -160, { rot: -0.04 });
+  if (c1) sheet('torn_cream_disc', c1.x, c1.y, 300, 175, c1.rot, 1, c1.lift);
+  const c2 = slideIn(tt, t0 + 0.30, .5, 1700, 170, 260, -160, { rot: 0.05 });
+  if (c2) sheet('torn_cream_disc', c2.x, c2.y, 250, 150, c2.rot, 1, c2.lift);
+  const band = slideIn(tt, t0 + 0.28, .5, 960, 610, 0, 260, { rot: -0.022, rotKick: 0.02 });
+  if (band) sheet('torn_cream_strip', band.x, band.y, 1310, 268, band.rot, 1, band.lift);
+  // globe cut-out drops in
+  const g = dropIn(tt, t0 + 1.75, 1585, 620, 260, { rot: 0.06 });
+  if (g) drawSprite(SP.globe, g.x + jitter(3, tt).dx, g.y + jitter(3, tt).dy, { w: 360, h: 360, rot: 0.06, lift: g.lift });
+  // kicker
+  const kst = slideIn(tt, t0 + 0.35, .45, 0, 140, 0, -90);
+  if (kst) drawSlip('EVOTEK · NEW YEAR PARTY 2026', 960, kst.y, { family: 'mono', size: 27, weight: 600, ls: 2.4, align: 'center', pad: 20, lift: kst.lift, paper: PAL.card, seed: 11 });
+  // ransom title, one letter per sixteenth-ish
+  drawRansom('BẠN CÓ BIẾT?', 960, 392, t, tt, t0 + 0.55, { size: 92, step: 0.115, seed: 4 });
+  // 2026 big plate slap
+  const sp26 = slapState(tt, t0 + 1.30);
+  if (sp26) drawPlate('2026', 960, 640 + sp26.dy, { w: 620, h: 250, paper: PAL.card, size: 210, color: PAL.ink, rot: -0.012, lift: sp26.lift, seed: 21, ls: 2 });
+  const tag = slideIn(tt, t0 + 1.95, .5, 960, 900, 0, 130);
+  if (tag) drawSlip('Một góc nhìn về thế giới đang thay đổi', tag.x, tag.y, { family: 'serif', italic: true, weight: 700, size: 38, paper: PAL.mustard, color: PAL.ink, align: 'center', pad: 22, ls: 0.6, rot: 0.008, lift: tag.lift, seed: 31 });
+};
+
+/* B1 · hook */
+scenes.hook = (t, tt, b) => {
+  darkBg();
+  const t0 = b.start;
+  // colour accents
+  const d1 = slideIn(tt, t0 + 0.1, .55, 1640, 230, 360, -120, { rot: 0.08 });
+  if (d1) sheet('torn_ochre_disc', d1.x, d1.y, 370, 370, d1.rot, 1, d1.lift);
+  const d2 = slideIn(tt, t0 + 0.24, .55, 170, 890, -420, 80, { rot: -0.12 });
+  if (d2) sheet('torn_teal_strip', d2.x, d2.y, 520, 150, d2.rot, 1, d2.lift);
+  kicker('BẠN CÓ BIẾT?', tt, t0 + 0.1, true);
+  // left copy
+  const tA = W_(b, 'Chúng', 0, .04), tB = W_(b, 'thời', 0, .32), tC = W_(b, 'tăng', 0, .52);
+  const l1 = slideIn(tt, tA, .45, 430, 265, -650, 0, { rot: -0.012 });
+  if (l1) drawSlip('Chúng ta đang sống trong', l1.x, l1.y, { family: 'mono', size: 44, weight: 600, paper: PAL.card, color: PAL.ink, pad: 24, rot: -0.012, lift: l1.lift, seed: 41 });
+  const l2 = dropIn(tt, tB, 440, 410, 120, { rot: -0.02 });
+  if (l2) drawSlip('THỜI ĐẠI', l2.x + jitter(7, tt).dx, l2.y, { family: 'serif', weight: 900, size: 132, paper: PAL.ochre, color: PAL.card, pad: 28, ls: 2, rot: -0.018, lift: l2.lift, seed: 42 });
+  // curve panel (right)
+  const cA = slideIn(tt, t0 + 0.2, .6, 1380, 560, 520, 40, { rot: 0.012 });
+  if (cA) {
+    const prog = ease(clamp((tt - tA) / (b.end - t0 - 1.1)));
+    engCurve(cA.x - 395, cA.y - 260, 790, 520, prog, u => Math.pow(u, 4.4) * 0.92 + u * 0.06, { color: PAL.ochre });
+    const lp = { family: 'mono', size: 24, weight: 600, paper: PAL.card, color: PAL.ink, pad: 14, seed: 44 };
+    drawSlip('TĂNG TRƯỞNG THEO CẤP SỐ NHÂN', cA.x, cA.y - 272, { ...lp, align: 'center', ls: 1.6, lift: cA.lift });
+  }
+  // ransom key word
+  drawRansom('CẤP SỐ NHÂN', 470, 590, t, tt, tC, { size: 76, step: 0.072, seed: 9 });
+  const sub = slideIn(tt, tC + 0.78, .45, 470, 715, 0, 80);
+  if (sub) drawSlip('tăng trưởng theo cấp số nhân', sub.x, sub.y, { family: 'serif', italic: true, weight: 700, size: 40, paper: PAL.card, color: PAL.ink, align: 'center', pad: 20, rot: 0.006, lift: sub.lift, seed: 45 });
+  // doubling dots
+  const n = Math.min(8, Math.max(0, Math.floor(clamp((tt - tA) / (b.end - tA)) * 9)));
+  for (let i = 0; i < n; i++) {
+    const x = 1780 - i * 30, y = 236 - i * 11;
+    ctx.save(); ctx.fillStyle = PAL.cut; ctx.beginPath(); ctx.arc(x + 2, y + 3, 10, 0, 6.283); ctx.fill();
+    ctx.fillStyle = i === n - 1 ? PAL.ochre : PAL.card; ctx.beginPath(); ctx.arc(x, y, 10, 0, 6.283); ctx.fill(); ctx.restore();
+  }
+};
+
+/* B2 · devices */
+scenes.devices = (t, tt, b) => {
+  lightBg();
+  const t84 = W_(b, 'Năm', 0, .02), t92 = W_(b, 'Năm', 1, .16), t08 = W_(b, 'Năm', 2, .30),
+    tNow = W_(b, 'Còn', 0, .46), t73 = W_(b, 'gần', 0, .70), t22 = W_(b, 'Nhưng', 0, .86);
+  const phases = [t84, t92, t08, tNow, t73, t22, b.end + 1];
+  let ph = 0; for (let i = 0; i < 6; i++) if (t >= phases[i]) ph = i;
+  const lt = tt - phases[ph];
+  kicker('THIẾT BỊ KẾT NỐI MẠNG', tt, b.start + 0.12, false);
+  // accent sheets per phase
+  const acc = slideIn(tt, phases[ph], .45, 380, 760, -300, 120, { rot: -0.08 });
+  if (acc) sheet(ph % 2 ? 'torn_teal_disc' : 'torn_ochre_disc', acc.x, acc.y, 520, 520, acc.rot, 1, acc.lift);
+  if (ph <= 3) {
+    const vals = [1000, 1000000, 1000000000, 20000000000];
+    const yrs = ['1984', '1992', '2008', 'HÔM NAY'];
+    const from = ph === 0 ? 0 : vals[ph - 1];
+    const dur = Math.min(2.4, (phases[ph + 1] - phases[ph]) * 0.55);
+    const v = ph === 0 ? count(tt, phases[ph], .7, 1000) : count(tt, phases[ph], dur, vals[ph], ph === 3 ? 1000000000 : vals[ph - 1]);
+    // year slip
+    const ys = slideIn(tt, phases[ph], .4, 380, 300, -360, 0, { rot: -0.01 });
+    if (ys) drawSlip(yrs[ph], ys.x, ys.y, { family: 'serif', weight: 900, size: ph === 3 ? 96 : 104, paper: ph === 3 ? PAL.ochre : PAL.card, color: ph === 3 ? PAL.card : PAL.ink, pad: 26, align: 'center', rot: -0.01, lift: ys.lift, seed: 50 + ph });
+    // big number plate
+    const np = dropIn(tt, phases[ph] + 0.06, 390, 480, 130, { rot: 0.012 });
+    if (np) drawPlate(fmt(v) + (ph === 3 ? '+' : ''), np.x, np.y, { w: 680, h: 180, paper: PAL.card, size: ph === 3 ? 86 : 92, color: PAL.ink, rot: 0.008, lift: np.lift, seed: 60, key: 'num' + ph });
+    const lbl = slideIn(tt, phases[ph] + 0.18, .4, 390, 586, 0, 70);
+    if (lbl) drawSlip(ph === 3 ? 'thiết bị đang kết nối' : 'thiết bị kết nối mạng', lbl.x, lbl.y, { family: 'serif', italic: true, weight: 700, size: 38, paper: PAL.card, color: PAL.ink, align: 'center', pad: 18, lift: lbl.lift, seed: 70 });
+    // engraved dot grid panel on right
+    const pA = slideIn(tt, phases[ph] + 0.1, .5, 1380, 560, 500, 30, { rot: 0.01 });
+    if (pA) {
+      const px = pA.x - 440, py = pA.y - 250, pw = 880, phh = 500;
+      cutCard(px, py, pw, phh, PAL.card);
+      ctx.save(); ctx.strokeStyle = PAL.ink; ctx.lineWidth = 2.6; ctx.strokeRect(px + 1, py + 1, pw - 2, phh - 2);
+      ctx.strokeStyle = PAL.ink; ctx.lineWidth = 1.2; ctx.strokeRect(px + 9, py + 9, pw - 18, phh - 18); ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.rect(px + 12, py + 12, pw - 24, phh - 24); ctx.clip();
+      const density = [0.03, 0.12, 0.38, 0.78][ph];
+      const cols = 33, rows = 15, dx = 25, dy = 29;
+      const rnd = rngFrom(777 + ph * 13);
+      const grow = ease(clamp((lt + 0.1) / 1.0));
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const rv = rnd();
+        if (rv > density * grow) continue;
+        const x = px + 30 + c * dx + (r % 2) * 11, y = py + 36 + r * dy;
+        const red = (c * 7 + r * 13 + ph * 5) % 13 === 0;
+        ctx.fillStyle = PAL.cut; ctx.beginPath(); ctx.arc(x + 1.4, y + 1.8, 6.2, 0, 6.283); ctx.fill();
+        ctx.fillStyle = red ? PAL.ochre : (ph === 3 ? PAL.ink : PAL.teal); ctx.beginPath(); ctx.arc(x, y, 5.6, 0, 6.283); ctx.fill();
+      }
+      ctx.restore();
+      if (ph === 3) {
+        const gl = slideIn(tt, phases[ph] + 0.7, .5, px + pw - 130, py - 40, 180, 0, { rot: 0.05 });
+        if (gl) drawSprite(SP.globe, gl.x, gl.y, { w: 210, h: 210, rot: 0.05, lift: gl.lift });
+      }
+    }
+  } else if (ph === 4) {
+    // 73% ring
+    const sl = slideIn(tt, phases[4] + 0.05, .5, 520, 560, -520, 0, { rot: -0.02 });
+    if (sl) engRing(sl.x, sl.y, 230, 0.73 * ease(clamp(lt / 1.4)), tt, { thick: 62 });
+    if (sl) drawPlate('73%', sl.x, sl.y, { w: 290, h: 140, paper: PAL.card, size: 96, color: PAL.ink, seed: 80, key: 'ring73' });
+    const r1 = slideIn(tt, phases[4] + 0.25, .45, 1250, 490, 460, 0, { rot: 0.01 });
+    if (r1) drawSlip('gần 3/4 dân số thế giới', r1.x, r1.y, { family: 'serif', weight: 900, size: 62, paper: PAL.card, color: PAL.ink, align: 'center', pad: 26, lift: r1.lift, seed: 81 });
+    const r2 = slideIn(tt, phases[4] + 0.45, .45, 1250, 610, 460, 0, { rot: -0.012 });
+    if (r2) drawSlip('đã lên mạng', r2.x, r2.y, { family: 'serif', italic: true, weight: 800, size: 68, paper: PAL.mustard, color: PAL.ink, align: 'center', pad: 26, lift: r2.lift, seed: 82 });
+  } else {
+    // 2,2 tỷ
+    const sl = slideIn(tt, phases[5] + 0.05, .45, 470, 560, -420, 0);
+    if (sl) { engRing(sl.x, sl.y, 230, 0.73, tt, { thick: 62, alpha: 0.5 }); drawPlate('73%', sl.x, sl.y, { w: 290, h: 140, paper: PAL.card, size: 96, color: PAL.ink, alpha: 0.5, seed: 80, key: 'ring73' }); }
+    const np = dropIn(tt, phases[5] + 0.1, 1320, 430, 150, { rot: 0.012 });
+    if (np) drawPlate('2,2 TỶ', np.x, np.y, { w: 560, h: 190, paper: PAL.card, size: 132, color: PAL.ochre, rot: 0.01, lift: np.lift, seed: 83 });
+    const r1 = slideIn(tt, phases[5] + 0.3, .45, 1320, 590, 0, 90);
+    if (r1) drawSlip('người vẫn chưa', r1.x, r1.y, { family: 'serif', italic: true, weight: 800, size: 60, paper: PAL.card, color: PAL.ink, align: 'center', pad: 24, lift: r1.lift, seed: 84 });
+    const r2 = slideIn(tt, phases[5] + 0.5, .45, 1320, 690, 0, 90);
+    if (r2) drawSlip('chạm tới internet', r2.x, r2.y, { family: 'serif', italic: true, weight: 800, size: 60, paper: PAL.mustard, color: PAL.ink, align: 'center', pad: 24, lift: r2.lift, seed: 85 });
+  }
+};
+
+/* B3 · adoption */
+scenes.adoption = (t, tt, b) => {
+  lightBg();
+  const tA = W_(b, 'Radio', 0, .04), tTV = W_(b, 'Tivi', 0, .22), tNet = W_(b, 'Internet', 0, .34),
+    tIP = W_(b, 'iPhone', 0, .44), tGP = W_(b, 'ChatGPT', 0, .52), t900 = W_(b, 'Đến', 1, .70), t53 = W_(b, 'AI tạo sinh', 0, .86);
+  if (t < t900) {
+    kicker('THỜI GIAN ĐỂ CHẠM 50 TRIỆU NGƯỜI DÙNG', tt, b.start + 0.1, false);
+    const bgA = slideIn(tt, b.start + 0.08, .5, 1560, 300, 360, -120, { rot: 0.06 });
+    if (bgA) sheet('torn_teal_disc', bgA.x, bgA.y, 330, 330, bgA.rot, 1, bgA.lift);
+    const bgB = slideIn(tt, b.start + 0.2, .5, 300, 860, -360, 100, { rot: -0.08 });
+    if (bgB) sheet('torn_mustard_strip', bgB.x, bgB.y, 420, 120, bgB.rot, 1, bgB.lift);
+    const rows = [
+      { l: 'RADIO', v: 38, u: 'NĂM', t: tA, fb: .04, col: PAL.ochre },
+      { l: 'TIVI', v: 13, u: 'NĂM', t: tTV, fb: .22, col: PAL.teal },
+      { l: 'INTERNET', v: 4, u: 'NĂM', t: tNet, fb: .34, col: PAL.ink },
+      { l: 'IPHONE', v: 3, u: 'NĂM', t: tIP, fb: .44, col: PAL.ink },
+    ];
+    const x0 = 500, maxW = 1020;
+    rows.forEach((r, i) => {
+      const st = slideIn(tt, r.t, .4, 0, 0, -560, 0, { rot: 0 });
+      if (!st) return;
+      const y = 235 + i * 122;
+      const lbl = getSlip(r.l, { family: 'serif', weight: 900, size: 46, paper: PAL.card, color: PAL.ink, pad: 20, ls: 1.2, seed: 90 + i });
+      drawSlip(r.l, 130 + lbl.w / 2 + st.x, y + 38, { family: 'serif', weight: 900, size: 46, paper: PAL.card, color: PAL.ink, pad: 20, ls: 1.2, lift: st.lift, seed: 90 + i });
+      const grow = ease(clamp((tt - r.t) / 1.0));
+      engBarH(x0 + st.x, y, maxW, 76, (r.v / 38) * grow, { color: r.col, alpha: 1 });
+      if (st.x < 30) {
+        const vs = dropIn(tt, r.t + 0.25, 0, 0, 0);
+        const vw = maxW * (r.v / 38) * grow;
+        drawSlip(r.v + ' ' + r.u, x0 + vw + 46 + Math.max(0, st.x), y + 38, { family: 'serif', weight: 900, size: 46, paper: PAL.card, color: PAL.ink, pad: 16, align: 'center', seed: 95 + i });
+      }
+    });
+    // ChatGPT row
+    const st5 = slideIn(tt, tGP, .4, 0, 0, -560, 0);
+    if (st5) {
+      const y = 235 + 4 * 122;
+      const lbl = getSlip('CHATGPT', { family: 'serif', weight: 900, size: 46, paper: PAL.card, color: PAL.ochre, pad: 20, ls: 1.2, seed: 99 });
+      drawSlip('CHATGPT', 130 + lbl.w / 2 + st5.x, y + 38, { family: 'serif', weight: 900, size: 46, paper: PAL.card, color: PAL.ochre, pad: 20, ls: 1.2, lift: st5.lift, seed: 99 });
+      const grow = ease(clamp((tt - tGP) / .35));
+      engBarH(x0 + st5.x, y, maxW, 76, (2 / 38) * grow, { color: PAL.ochre });
+      const call = slideIn(tt, tGP + 0.25, .45, 0, 0, 120, 80);
+      if (call) {
+        const cxp = 1010, cyp = 790;
+        ctx.save(); ctx.strokeStyle = PAL.ochre; ctx.lineWidth = 3.2; ctx.setLineDash([9, 7]);
+        ctx.beginPath(); ctx.moveTo(x0 + 40 + st5.x, y + 80); ctx.lineTo(cxp - 150, cyp - 24); ctx.stroke(); ctx.restore();
+        drawPlate('2 THÁNG', cxp + 40 + call.x, cyp + call.y, { w: 380, h: 120, paper: PAL.mustard, size: 72, color: PAL.ink, rot: -0.02, lift: call.lift, seed: 100 });
+        drawSlip('100.000.000 NGƯỜI DÙNG', cxp + 20 + call.x, cyp + 92 + call.y, { family: 'mono', size: 28, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 16, lift: call.lift, seed: 101 });
+      }
+    }
+  } else if (t < t53) {
+    kicker('CHATGPT · THÁNG 2/2026', tt, b.start + 0.1, false);
+    const bg = slideIn(tt, t900, .5, 1560, 320, 400, 0, { rot: 0.05 });
+    if (bg) sheet('torn_ochre_disc', bg.x, bg.y, 430, 430, bg.rot, 1, bg.lift);
+    const ch = dropIn(tt, t900 + 0.5, 1590, 770, 180, { rot: -0.06 });
+    if (ch) drawSprite(SP.chat, ch.x, ch.y, { w: 300, h: 280, rot: -0.06, lift: ch.lift });
+    const v = count(tt, t900, 1.5, 900000000);
+    const np = dropIn(tt, t900 + 0.04, 930, 480, 150, { rot: -0.008 });
+    if (np) drawPlate(fmt(v), np.x, np.y, { w: 1280, h: 260, paper: PAL.card, size: 196, color: PAL.ochre, rot: -0.006, lift: np.lift, seed: 102 });
+    const l1 = slideIn(tt, t900 + 0.25, .4, 930, 660, 0, 90);
+    if (l1) drawSlip('người dùng mỗi tuần', l1.x, l1.y, { family: 'serif', italic: true, weight: 800, size: 66, paper: PAL.card, color: PAL.ink, align: 'center', pad: 26, lift: l1.lift, seed: 103 });
+    const l2 = slideIn(tt, t900 + 0.55, .4, 930, 780, 0, 90);
+    if (l2) drawSlip('100 triệu người dùng đầu tiên: chỉ 2 tháng', l2.x, l2.y, { family: 'mono', size: 32, weight: 600, paper: PAL.mustard, color: PAL.ink, align: 'center', pad: 18, lift: l2.lift, seed: 104 });
+  } else {
+    kicker('AI TẠO SINH · 3 NĂM', tt, b.start + 0.1, false);
+    const bg = slideIn(tt, t53, .5, 320, 840, -320, 120, { rot: -0.08 });
+    if (bg) sheet('torn_teal_strip', bg.x, bg.y, 560, 150, bg.rot, 1, bg.lift);
+    const sl = slideIn(tt, t53 + 0.02, .5, 560, 520, -520, 0, { rot: -0.02 });
+    if (sl) engRing(sl.x, sl.y, 230, 0.53 * ease(clamp((tt - t53) / 1.4)), tt, { thick: 62 });
+    if (sl) drawPlate('53%', sl.x, sl.y, { w: 300, h: 150, paper: PAL.card, size: 102, color: PAL.ink, seed: 105, key: 'ring53' });
+    const r1 = slideIn(tt, t53 + 0.25, .45, 1280, 420, 460, 0, { rot: 0.008 });
+    if (r1) drawSlip('dân số đã dùng AI tạo sinh', r1.x, r1.y, { family: 'serif', weight: 900, size: 58, paper: PAL.card, color: PAL.ink, align: 'center', pad: 26, lift: r1.lift, seed: 106 });
+    const r2 = slideIn(tt, t53 + 0.5, .45, 1280, 545, 460, 0, { rot: -0.01 });
+    if (r2) drawSlip('chỉ trong 3 năm', r2.x, r2.y, { family: 'serif', italic: true, weight: 900, size: 78, paper: PAL.mustard, color: PAL.ink, align: 'center', pad: 28, lift: r2.lift, seed: 107 });
+    const r3 = slideIn(tt, t53 + 0.75, .45, 1280, 665, 460, 0);
+    if (r3) drawSlip('nhanh hơn PC và internet', r3.x, r3.y, { family: 'mono', size: 34, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 18, lift: r3.lift, seed: 108 });
+    const ch = dropIn(tt, t53 + 0.9, 1580, 830, 170, { rot: 0.05 });
+    if (ch) drawSprite(SP.chat, ch.x, ch.y, { w: 230, h: 215, rot: 0.05, lift: ch.lift });
+  }
+};
+
+/* B4 · orgs */
+scenes.orgs = (t, tt, b) => {
+  lightBg();
+  kicker('AI ĐÃ TRỞ THÀNH THÓI QUEN', tt, b.start + 0.12, false);
+  const tY = W_(b, 'Và', 0, .82);
+  const bg1 = slideIn(tt, b.start + 0.1, .5, 260, 220, -300, -160, { rot: -0.06 });
+  if (bg1) sheet('torn_teal_disc', bg1.x, bg1.y, 300, 300, bg1.rot, 1, bg1.lift);
+  const bg2 = slideIn(tt, b.start + 0.24, .5, 1620, 250, 320, -160, { rot: 0.06 });
+  if (bg2) sheet('torn_mustard_disc', bg2.x, bg2.y, 290, 290, bg2.rot, 1, bg2.lift);
+  const dim = t >= tY ? 0 : 1;
+  // 4/5
+  let p = slideIn(tt, b.start + 0.05, .45, 360, 400, -480, 0, { rot: -0.015 });
+  if (p) {
+    drawPlate('4/5', p.x, p.y, { w: 420, h: 200, paper: PAL.card, size: 152, color: PAL.ochre, rot: -0.012, lift: p.lift, seed: 110 });
+    drawSlip('doanh nghiệp đã dùng AI', p.x, 520, { family: 'serif', italic: true, weight: 700, size: 40, paper: PAL.card, color: PAL.ink, align: 'center', pad: 20, lift: p.lift, seed: 111 });
+    // 5 tick sheets
+    for (let i = 0; i < 5; i++) {
+      const s = slideIn(tt, b.start + 0.2 + i * 0.06, .35, 200 + i * 88, 630, -250, 0, { rot: -0.06 + i * 0.02 });
+      if (s) drawPlate('', s.x, s.y, { w: 66, h: 66, paper: i < 4 ? (i === 0 ? PAL.ochre : PAL.teal) : PAL.card, seed: 120 + i, rot: -0.06 + i * 0.025, lift: s.lift });
+    }
+    const f = slideIn(tt, b.start + 0.55, .5, 430, 815, 0, 160, { rot: 0.02 });
+    if (f) drawSprite(SP.factory, f.x, f.y, { w: 320, h: 244, rot: 0.02, lift: f.lift });
+  }
+  // 8/10
+  p = slideIn(tt, b.start + 0.12, .45, 1300, 400, 480, 0, { rot: 0.015 });
+  if (p) {
+    drawPlate('8/10', p.x, p.y, { w: 520, h: 200, paper: PAL.card, size: 152, color: PAL.ink, rot: 0.012, lift: p.lift, seed: 130 });
+    drawSlip('học sinh Mỹ dùng AI để học', p.x, 520, { family: 'serif', italic: true, weight: 700, size: 40, paper: PAL.card, color: PAL.ink, align: 'center', pad: 20, lift: p.lift, seed: 131 });
+    for (let i = 0; i < 10; i++) {
+      const s = slideIn(tt, b.start + 0.28 + i * 0.05, .33, 1010 + i * 62, 630, 300, 0, { rot: 0.04 - i * 0.008 });
+      if (s) drawPlate('', s.x, s.y, { w: 46, h: 46, paper: i < 8 ? PAL.ochre : PAL.card, seed: 140 + i, rot: 0.04 - i * 0.008, lift: s.lift });
+    }
+    const cp = slideIn(tt, b.start + 0.7, .5, 1590, 810, 0, 150, { rot: -0.03 });
+    if (cp) drawSprite(SP.cap, cp.x, cp.y, { w: 230, h: 181, rot: -0.03, lift: cp.lift });
+  }
+  // banner at tY
+  if (t >= tY) {
+    const st = slapState(tt, tY);
+    if (st) {
+      drawPlate('VÀ AI KHÔNG CHỈ VIẾT CODE', 960, 860 + st.dy, { w: 1560, h: 150, paper: PAL.ink, size: 66, color: PAL.card, rot: -0.008, lift: st.lift, seed: 150, ls: 1.2 });
+      const lp = dropIn(tt, tY + 0.25, 1700, 900, 120, { rot: 0.07 });
+      if (lp) drawSprite(SP.laptop, lp.x, lp.y, { w: 260, h: 205, rot: 0.07, lift: lp.lift, alpha: 0.95 });
+    }
+  }
+};
+
+/* B4b · capabilities (dark ink sheet) */
+scenes.capabilities = (t, tt, b) => {
+  darkBg();
+  const t0 = b.start, t1 = W_(b, 'Cơ', 0, .34), t2 = W_(b, 'Khoảng', 0, .68);
+  kicker('NĂNG LỰC CỦA AI', tt, t0 + 0.12, true);
+  const bgA = slideIn(tt, t0 + 0.1, .5, 1630, 260, 300, -160, { rot: 0.07 });
+  if (bgA) sheet('torn_teal_disc', bgA.x, bgA.y, 300, 300, bgA.rot, 1, bgA.lift);
+  const bgB = slideIn(tt, t0 + 0.25, .5, 200, 870, -320, 90, { rot: -0.1 });
+  if (bgB) sheet('torn_ochre_strip', bgB.x, bgB.y, 460, 130, bgB.rot, 1, bgB.lift);
+  if (t < t1) {
+    const a = slideIn(tt, t0 + 0.05, .45, 520, 300, -480, 0, { rot: -0.012 });
+    if (a) drawSlip('HUY CHƯƠNG VÀNG', a.x, a.y, { family: 'serif', weight: 900, size: 60, paper: PAL.mustard, color: PAL.ink, align: 'center', pad: 26, ls: 1.2, lift: a.lift, seed: 160 });
+    const bld = dropIn(tt, t0 + 0.22, 700, 530, 120, { rot: -0.015 });
+    if (bld) drawSlip('OLYMPIC TOÁN HỌC', bld.x + jitter(17, tt).dx, bld.y, { family: 'serif', weight: 900, size: 100, paper: PAL.card, color: PAL.ink, align: 'center', pad: 30, ls: 0, rot: -0.01, lift: bld.lift, seed: 161 });
+    const sub = slideIn(tt, t0 + 0.4, .4, 650, 680, 0, 80);
+    if (sub) drawSlip('AI đoạt điểm tuyệt đối · 2025–2026', sub.x, sub.y, { family: 'mono', size: 34, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 18, lift: sub.lift, seed: 162 });
+    const md = dropIn(tt, t0 + 0.35, 1560, 540, 220, { rot: 0.05 });
+    if (md) drawSprite(SP.medal, md.x, md.y, { w: 290, h: 372, rot: 0.05, lift: md.lift });
+  } else if (t < t2) {
+    const np = dropIn(tt, t1 + 0.02, 370, 480, 160, { rot: -0.02 });
+    if (np) drawPlate('223', np.x, np.y, { w: 520, h: 280, paper: PAL.card, size: 220, color: PAL.ochre, rot: -0.018, lift: np.lift, seed: 163 });
+    const l1 = slideIn(tt, t1 + 0.16, .45, 930, 370, 420, 0, { rot: 0.01 });
+    if (l1) drawSlip('THIẾT BỊ Y TẾ', l1.x, l1.y, { family: 'serif', weight: 900, size: 92, paper: PAL.card, color: PAL.ink, align: 'center', pad: 26, ls: 0.6, lift: l1.lift, seed: 164 });
+    const l2 = slideIn(tt, t1 + 0.30, .45, 930, 500, 420, 0, { rot: -0.012 });
+    if (l2) drawSlip('ỨNG DỤNG AI', l2.x, l2.y, { family: 'serif', weight: 900, size: 92, paper: PAL.card, color: PAL.ink, align: 'center', pad: 26, ls: 0.6, lift: l2.lift, seed: 165 });
+    const l3 = slideIn(tt, t1 + 0.5, .4, 930, 610, 0, 70);
+    if (l3) drawSlip('được FDA phê duyệt', l3.x, l3.y, { family: 'mono', size: 38, weight: 600, paper: PAL.mustard, color: PAL.ink, align: 'center', pad: 18, lift: l3.lift, seed: 166 });
+    const cap = dropIn(tt, t1 + 0.42, 1570, 760, 200, { rot: -0.06 });
+    if (cap) drawSprite(SP.capsule, cap.x, cap.y, { w: 290, h: 218, rot: -0.06, lift: cap.lift });
+    // ECG strip (engraved line on cream card)
+    const ecg = slideIn(tt, t1 + 0.55, .45, 700, 760, -400, 0, { rot: 0.01 });
+    if (ecg) {
+      const x = ecg.x - 480, y = ecg.y - 60, w = 1160, h = 140;
+      cutCard(x, y, w, h, PAL.card);
+      ctx.save(); ctx.beginPath(); ctx.rect(x + 6, y + 6, w - 12, h - 12); ctx.clip();
+      ctx.strokeStyle = PAL.ochre; ctx.lineWidth = 5.5; ctx.lineJoin = 'miter'; ctx.beginPath();
+      for (let i = 0; i <= 140; i++) {
+        const u = i / 140, ph = (u * 8 + tt * 1.2) % 1; let yy2 = y + h * 0.58;
+        if (ph > .40 && ph < .48) yy2 -= 62; else if (ph > .48 && ph < .54) yy2 += 42; else if (ph > .54 && ph < .60) yy2 -= 18; else if (ph > .33 && ph < .40) yy2 -= 12;
+        const px = x + 10 + u * (w - 20);
+        i ? ctx.lineTo(px, yy2) : ctx.moveTo(px, yy2);
+      }
+      ctx.stroke(); ctx.restore();
+    }
+  } else {
+    const np = dropIn(tt, t2 + 0.02, 420, 470, 160, { rot: -0.015 });
+    if (np) drawPlate('2,7%', np.x, np.y, { w: 540, h: 250, paper: PAL.card, size: 166, color: PAL.ochre, rot: -0.01, lift: np.lift, seed: 167 });
+    const l1 = slideIn(tt, t2 + 0.15, .45, 1160, 330, 420, 0);
+    if (l1) drawSlip('khoảng cách năng lực', l1.x, l1.y, { family: 'serif', italic: true, weight: 800, size: 62, paper: PAL.card, color: PAL.ink, align: 'center', pad: 24, lift: l1.lift, seed: 168 });
+    const l2 = slideIn(tt, t2 + 0.3, .45, 1160, 450, 420, 0, { rot: -0.012 });
+    if (l2) drawSlip('MỸ – TRUNG QUỐC', l2.x, l2.y, { family: 'serif', weight: 900, size: 80, paper: PAL.card, color: PAL.ink, align: 'center', pad: 26, ls: 0.8, lift: l2.lift, seed: 169 });
+    const l3 = slideIn(tt, t2 + 0.48, .4, 1160, 545, 0, 70);
+    if (l3) drawSlip('tính đến tháng 3/2026', l3.x, l3.y, { family: 'mono', size: 32, weight: 600, paper: PAL.mustard, color: PAL.ink, align: 'center', pad: 16, lift: l3.lift, seed: 170 });
+    const g = ease(clamp((tt - t2 - 0.3) / 1.2));
+    engBarH(680, 640, 1040, 68, 0.97 * g, { color: PAL.card });
+    drawSlip('MỸ 97%', 575, 674, { family: 'mono', size: 30, weight: 700, paper: PAL.card, color: PAL.ink, pad: 14, align: 'center', seed: 171 });
+    engBarH(680, 735, 1040, 68, 0.943 * g, { color: PAL.ochre });
+    drawSlip('TRUNG QUỐC 94,3%', 620, 769, { family: 'mono', size: 30, weight: 700, paper: PAL.card, color: PAL.ink, pad: 14, align: 'center', seed: 172 });
+  }
+};
+
+/* B5 · benchmarks */
+scenes.benchmarks = (t, tt, b) => {
+  lightBg();
+  const t0 = b.start, t1 = W_(b, 'Tác', 0, .30), t2 = W_(b, 'Chi', 0, .56), t3 = W_(b, 'AI', 2, .82);
+  if (t < t1) {
+    kicker('SWE-BENCH · AI GIẢI BÀI TOÁN LẬP TRÌNH', tt, t0 + 0.1, false);
+    const bg = slideIn(tt, t0 + 0.1, .5, 1600, 300, 320, -150, { rot: 0.06 });
+    if (bg) sheet('torn_ochre_disc', bg.x, bg.y, 320, 320, bg.rot, 1, bg.lift);
+    const a1 = slideIn(tt, t0 + 0.05, .45, 300, 250, -360, 0, { rot: -0.02 });
+    if (a1) drawSlip('2025', a1.x, a1.y, { family: 'serif', weight: 900, size: 72, paper: PAL.card, color: PAL.ink, align: 'center', pad: 22, lift: a1.lift, seed: 180 });
+    const p = ease(clamp((tt - t0) / 1.0));
+    engBarH(180, 320, 1080, 96, 0.60 * p, { color: PAL.ink });
+    engBarH(180, 450, 1080, 96, 0.995 * ease(clamp((tt - t0 - 0.6) / 1.1)), { color: PAL.ochre });
+    const p1 = dropIn(tt, t0 + 0.15, 640, 620, 120, { rot: 0.015 });
+    if (p1) drawPlate('60%', p1.x, p1.y, { w: 390, h: 160, paper: PAL.card, size: 118, color: PAL.ink, rot: 0.01, lift: p1.lift, seed: 181 });
+    const p2 = dropIn(tt, t0 + 0.85, 1500, 620, 120, { rot: -0.015 });
+    if (p2) { drawPlate('~100%', p2.x, p2.y, { w: 470, h: 160, paper: PAL.mustard, size: 106, color: PAL.ink, rot: -0.01, lift: p2.lift, seed: 182 }); }
+    const d1 = slideIn(tt, t0 + 0.4, .4, 300, 250, 0, 0);
+    const y26 = slideIn(tt, t0 + 0.75, .4, 1380, 250, 360, 0, { rot: 0.02 });
+    if (y26) drawSlip('2026', y26.x, y26.y, { family: 'serif', weight: 900, size: 72, paper: PAL.ochre, color: PAL.card, align: 'center', pad: 22, lift: y26.lift, seed: 183 });
+    const cap = slideIn(tt, t0 + 1.5, .4, 930, 800, 0, 80);
+    if (cap) drawSlip('MỘT NĂM SAU: GẦN NHƯ TUYỆT ĐỐI', cap.x, cap.y, { family: 'mono', size: 38, weight: 700, paper: PAL.card, color: PAL.ink, align: 'center', pad: 20, ls: 1.4, lift: cap.lift, seed: 184 });
+  } else if (t < t2) {
+    kicker('OSWORLD · TÁC VỤ TRÊN MÁY TÍNH CỦA AI AGENT', tt, t0 + 0.1, false);
+    const bg = slideIn(tt, t1, .5, 250, 850, -320, 100, { rot: -0.08 });
+    if (bg) sheet('torn_teal_strip', bg.x, bg.y, 520, 150, bg.rot, 1, bg.lift);
+    const p = ease(clamp((tt - t1) / 1.1));
+    engBarH(180, 360, 1180, 112, 0.12 * p, { color: PAL.ink });
+    engBarH(180, 540, 1180, 112, 0.66 * ease(clamp((tt - t1 - 0.35) / 1.1)), { color: PAL.ochre });
+    const a = dropIn(tt, t1 + 0.15, 1560, 416, 120, { rot: 0.012 });
+    if (a) drawPlate('12%', a.x, a.y, { w: 380, h: 160, paper: PAL.card, size: 110, color: PAL.ink, rot: 0.01, lift: a.lift, seed: 185 });
+    const c = dropIn(tt, t1 + 0.5, 1560, 596, 120, { rot: -0.012 });
+    if (c) drawPlate('66%', c.x, c.y, { w: 380, h: 160, paper: PAL.card, size: 110, color: PAL.ochre, rot: -0.01, lift: c.lift, seed: 186 });
+    const sub = slideIn(tt, t1 + 0.55, .45, 700, 790, 0, 90);
+    if (sub) drawSlip('từ 12% lên 66% chỉ trong một năm', sub.x, sub.y, { family: 'serif', italic: true, weight: 800, size: 54, paper: PAL.card, color: PAL.ink, align: 'center', pad: 24, lift: sub.lift, seed: 187 });
+  } else if (t < t3) {
+    // dark panel inside light scene
+    const pn = slideIn(tt, t2, .5, 960, 540, 0, 760, { rot: -0.006 });
+    if (pn) sheet('torn_ink_big', pn.x, pn.y - 40, 1840, 860, -0.008, 1, pn.lift);
+    kicker('CHI PHÍ SUY LUẬN · MÔ HÌNH CỠ GPT-3.5', tt, t0 + 0.1, false);
+    const np = dropIn(tt, t2 + 0.12, 420, 430, 170, { rot: -0.02 });
+    if (np) drawPlate('−280×', np.x + (pn ? 0 : 0), np.y, { w: 640, h: 250, paper: PAL.ochre, size: 148, color: PAL.card, rot: -0.012, lift: np.lift, seed: 188 });
+    const cA = slideIn(tt, t2 + 0.25, .55, 1390, 520, 340, 40, { rot: 0.01 });
+    if (cA) {
+      const prog = ease(clamp((tt - t2) / 1.6));
+      engCurve(990, 350, 780, 420, prog, u => 1 - Math.exp(-u * 3.6), { color: PAL.ochre });
+      drawSlip('GPT-3.5 level · 11/2022', 1050, 800, { family: 'mono', size: 24, weight: 600, paper: PAL.card, color: PAL.ink, pad: 12, seed: 189 });
+      drawSlip('10/2024', 1640, 800, { family: 'mono', size: 24, weight: 600, paper: PAL.card, color: PAL.ink, pad: 12, seed: 190 });
+    }
+    const l = slideIn(tt, t2 + 0.5, .4, 510, 620, 0, 90);
+    if (l) drawSlip('chi phí giảm hơn 280 lần chỉ trong 2 năm', l.x + 60, l.y, { family: 'mono', size: 27, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 16, lift: l.lift, seed: 191 });
+  } else {
+    kicker('TỐC ĐỘ CỦA AI', tt, t0 + 0.1, false);
+    const bg = slideIn(tt, t3, .5, 1560, 300, 340, -150, { rot: 0.06 });
+    if (bg) sheet('torn_mustard_disc', bg.x, bg.y, 300, 300, bg.rot, 1, bg.lift);
+    const lines = [['GIỎI HƠN.', PAL.ink, PAL.card, t3], ['NHANH HƠN.', PAL.ink, PAL.card, t3 + 0.32], ['RẺ HƠN.', PAL.card, PAL.ochre, t3 + 0.62]];
+    lines.forEach(([s, col, pap, tt0], i) => {
+      const st = slapState(tt, tt0);
+      if (st) drawPlate(s, 930, 390 + i * 170 + st.dy, { w: 1060, h: 150, paper: pap, size: 122, color: col, rot: i % 2 ? 0.012 : -0.012, lift: st.lift, seed: 192 + i, ls: 1 });
+    });
+    const sub = slideIn(tt, t3 + 0.95, .45, 930, 880, 0, 90);
+    if (sub) drawSlip('VỚI TỐC ĐỘ CHƯA TỪNG CÓ', sub.x, sub.y, { family: 'mono', size: 38, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 20, ls: 2.4, lift: sub.lift, seed: 195 });
+    const lp = dropIn(tt, t3 + 0.7, 1580, 800, 160, { rot: 0.05 });
+    if (lp) drawSprite(SP.laptop, lp.x, lp.y, { w: 330, h: 260, rot: 0.05, lift: lp.lift });
+  }
+};
+
+/* B5b · investment (dark) */
+scenes.investment = (t, tt, b) => {
+  darkBg();
+  const t0 = b.start, t1 = W_(b, 'Gần', 0, .38), t2 = W_(b, 'Một', 0, .72);
+  const bgA = slideIn(tt, t0 + 0.1, .5, 1630, 250, 320, -150, { rot: 0.07 });
+  if (bgA) sheet('torn_teal_disc', bgA.x, bgA.y, 310, 310, bgA.rot, 1, bgA.lift);
+  const bgB = slideIn(tt, t0 + 0.22, .5, 180, 880, -300, 90, { rot: -0.1 });
+  if (bgB) sheet('torn_mustard_strip', bgB.x, bgB.y, 460, 130, bgB.rot, 1, bgB.lift);
+  if (t < t1) {
+    kicker('ĐẦU TƯ TƯ NHÂN VÀO AI · 2025', tt, t0 + 0.1, true);
+    const np = dropIn(tt, t0 + 0.05, 420, 320, 170, { rot: -0.015 });
+    if (np) drawPlate('285,9', np.x, np.y, { w: 590, h: 240, paper: PAL.card, size: 178, color: PAL.ochre, rot: -0.012, lift: np.lift, seed: 200 });
+    const t1s = slideIn(tt, t0 + 0.2, .4, 260, 490, 0, 80);
+    if (t1s) drawSlip('TỶ USD', t1s.x, t1s.y, { family: 'serif', weight: 900, size: 68, paper: PAL.mustard, color: PAL.ink, align: 'center', pad: 24, ls: 2, lift: t1s.lift, seed: 201 });
+    const sub = slideIn(tt, t0 + 0.4, .4, 430, 610, 0, 80);
+    if (sub) drawSlip('đầu tư vào AI tại Mỹ · gấp hơn 23 lần Trung Quốc', sub.x, sub.y, { family: 'mono', size: 30, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 18, lift: sub.lift, seed: 202 });
+    const bars = slideIn(tt, t0 + 0.25, .5, 1300, 520, 460, 0, { rot: 0.008 });
+    if (bars) {
+      const p = ease(clamp((tt - t0 - 0.25) / 1.3));
+      drawSlip('MỸ', 1070, 400, { family: 'serif', weight: 900, size: 44, paper: PAL.card, color: PAL.ink, align: 'center', pad: 18, seed: 203 });
+      engBarH(940, 436, 800, 84, p, { color: PAL.ochre });
+      drawSlip('TRUNG QUỐC', 1110, 590, { family: 'serif', weight: 900, size: 44, paper: PAL.card, color: PAL.ink, align: 'center', pad: 18, seed: 204 });
+      engBarH(940, 626, 800, 84, p * (12.4 / 285.9), { color: PAL.card });
+      drawSlip('12,4 tỷ', 1060, 730, { family: 'mono', size: 30, weight: 700, paper: PAL.card, color: PAL.ink, pad: 14, seed: 205 });
+    }
+    const co = dropIn(tt, t0 + 0.75, 1620, 800, 180, { rot: -0.05 });
+    if (co) drawSprite(SP.coins, co.x, co.y, { w: 290, h: 240, rot: -0.05, lift: co.lift });
+  } else if (t < t2) {
+    kicker('CÔNG TY AI MỚI ĐƯỢC CẤP VỐN · MỸ', tt, t0 + 0.1, true);
+    const np2 = dropIn(tt, t1 + 0.02, 420, 350, 170, { rot: 0.015 });
+    if (np2) drawPlate('1.953', np2.x, np2.y, { w: 520, h: 240, paper: PAL.ochre, size: 168, color: PAL.card, rot: -0.01, lift: np2.lift, seed: 207 });
+    const s1 = slideIn(tt, t1 + 0.2, .4, 380, 520, 0, 80);
+    if (s1) drawSlip('công ty AI mới', s1.x, s1.y, { family: 'serif', italic: true, weight: 800, size: 64, paper: PAL.card, color: PAL.ink, align: 'center', pad: 26, lift: s1.lift, seed: 208 });
+    const s2 = slideIn(tt, t1 + 0.42, .4, 400, 620, 0, 80);
+    if (s2) drawSlip('nhiều gấp 10 lần quốc gia kế tiếp', s2.x, s2.y, { family: 'mono', size: 30, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 16, lift: s2.lift, seed: 209 });
+    // grid of cut-out ticks
+    const gx = 1010, gy = 330, cols = 22, rows = 9, cw = 30, chh = 26, gap = 8;
+    const fill = ease(clamp((tt - t1 - 0.1) / 2.2));
+    const total = cols * rows, on = Math.floor(total * fill * 0.82);
+    for (let k = 0; k < total; k++) {
+      const c = k % cols, r = Math.floor(k / cols);
+      const x = gx + c * (cw + gap), y = gy + r * (chh + gap);
+      if (k < on) {
+        const colr = (k % 17 === 0) ? PAL.ochre : ((k % 5 === 0) ? PAL.mustard : PAL.card);
+        ctx.save(); ctx.translate(x + cw / 2, y + chh / 2); ctx.rotate(((k * 37) % 11 - 5) * 0.012 * (1 - fill * 0.6));
+        ctx.fillStyle = PAL.cut; ctx.fillRect(-cw / 2 + 2, -chh / 2 + 2.4, cw, chh);
+        ctx.fillStyle = colr; ctx.fillRect(-cw / 2, -chh / 2, cw, chh);
+        ctx.restore();
+      } else {
+        ctx.save(); ctx.fillStyle = 'rgba(246,238,219,0.10)'; ctx.fillRect(x, y, cw, chh);
+        ctx.strokeStyle = 'rgba(246,238,219,0.20)'; ctx.lineWidth = 1.2; ctx.strokeRect(x, y, cw, chh); ctx.restore();
+      }
+    }
+  } else {
+    kicker('GIÁ TRỊ KINH TẾ · AI TẠO SINH', tt, t0 + 0.1, true);
+    const np = dropIn(tt, t2 + 0.02, 350, 460, 170, { rot: -0.018 });
+    if (np) drawPlate('172', np.x, np.y, { w: 500, h: 280, paper: PAL.card, size: 226, color: PAL.ochre, rot: -0.015, lift: np.lift, seed: 210 });
+    const s1 = slideIn(tt, t2 + 0.18, .45, 960, 330, 420, 0, { rot: 0.012 });
+    if (s1) drawSlip('TỶ USD MỖI NĂM', s1.x, s1.y, { family: 'serif', weight: 900, size: 80, paper: PAL.card, color: PAL.ink, align: 'center', pad: 26, ls: 1.2, lift: s1.lift, seed: 211 });
+    const s2 = slideIn(tt, t2 + 0.35, .45, 960, 480, 420, 0, { rot: -0.008 });
+    if (s2) drawSlip('giá trị AI tạo sinh mang lại', s2.x, s2.y, { family: 'serif', italic: true, weight: 800, size: 54, paper: PAL.card, color: PAL.ink, align: 'center', pad: 24, lift: s2.lift, seed: 212 });
+    const s3 = slideIn(tt, t2 + 0.52, .45, 1000, 600, 380, 0);
+    if (s3) drawSlip('cho người tiêu dùng Mỹ · đầu 2026', s3.x, s3.y, { family: 'mono', size: 34, weight: 600, paper: PAL.mustard, color: PAL.ink, align: 'center', pad: 18, lift: s3.lift, seed: 213 });
+    const bd = dropIn(tt, t2 + 0.6, 1620, 780, 180, { rot: 0.05 });
+    if (bd) drawSprite(SP.building, bd.x, bd.y, { w: 260, h: 309, rot: 0.05, lift: bd.lift });
+    const co = dropIn(tt, t2 + 0.75, 1500, 870, 150, { rot: -0.05 });
+    if (co) drawSprite(SP.coins, co.x, co.y, { w: 220, h: 181, rot: -0.05, lift: co.lift });
+  }
+};
+
+/* B6 · limits */
+scenes.limits = (t, tt, b) => {
+  lightBg();
+  kicker('GIỚI HẠN CỦA AI', tt, b.start + 0.1, false);
+  const t0 = b.start, tHalf = W_(b, 'Một nửa', 0, .44), tCode = W_(b, 'AI đã', 0, .62), tLearn = W_(b, 'nhưng vẫn', 0, .84);
+  const bg = slideIn(tt, t0 + 0.1, .5, 1540, 260, 320, -160, { rot: 0.06 });
+  if (bg) sheet('torn_ochre_disc', bg.x, bg.y, 330, 330, bg.rot, 1, bg.lift);
+  const bg2 = slideIn(tt, t0 + 0.22, .5, 240, 880, -320, 100, { rot: -0.09 });
+  if (bg2) sheet('torn_teal_strip', bg2.x, bg2.y, 470, 130, bg2.rot, 1, bg2.lift);
+  // clock cut-out + paper hands
+  const cIn = slideIn(tt, t0 + 0.04, .55, 430, 520, -620, 30, { rot: -0.03 });
+  if (cIn) {
+    const cx = cIn.x, cy = cIn.y, S = 470;
+    drawSprite(SP.clock, cx + jitter(13, tt).dx, cy + jitter(13, tt).dy, { w: S, h: S, rot: -0.03, lift: cIn.lift });
+    // paper hands on a pin
+    const j = jitter(14, tt);
+    const hand = (len, ang, hw) => {
+      ctx.save(); ctx.translate(cx + j.dx, cy + j.dy); ctx.rotate(ang);
+      ctx.fillStyle = PAL.cut; ctx.fillRect(-hw / 2 + 3, -len + 3, hw, len);
+      ctx.fillStyle = PAL.card; ctx.fillRect(-hw / 2, -len, hw, len);
+      ctx.strokeStyle = PAL.ink; ctx.lineWidth = 2.6; ctx.strokeRect(-hw / 2, -len, hw, len);
+      ctx.restore();
+    };
+    const mA = tt * 1.7 - 0.6, hA = tt * 0.41 + 1.0;
+    hand(S * 0.28, hA, 20);
+    hand(S * 0.43, mA, 14);
+    ctx.save(); ctx.fillStyle = PAL.cut; ctx.beginPath(); ctx.arc(cx + 2 + j.dx, cy + 3 + j.dy, 13, 0, 6.283); ctx.fill();
+    ctx.fillStyle = PAL.ochre; ctx.beginPath(); ctx.arc(cx + j.dx, cy + j.dy, 12, 0, 6.283); ctx.fill(); ctx.restore();
+  }
+  const np = dropIn(tt, t0 + 0.15, 1290, 430, 150, { rot: 0.015 });
+  if (np) drawPlate('50,1%', np.x, np.y, { w: 620, h: 220, paper: PAL.card, size: 164, color: PAL.ochre, rot: 0.01, lift: np.lift, seed: 220 });
+  const l1 = slideIn(tt, t0 + 0.32, .42, 1290, 570, 0, 80);
+  if (l1) drawSlip('đọc đúng đồng hồ kim', l1.x, l1.y, { family: 'serif', italic: true, weight: 800, size: 56, paper: PAL.card, color: PAL.ink, align: 'center', pad: 24, lift: l1.lift, seed: 221 });
+  const l2 = slideIn(tt, t0 + 0.5, .4, 1290, 650, 0, 70);
+  if (l2) drawSlip('những mô hình hàng đầu · 2026', l2.x, l2.y, { family: 'mono', size: 30, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 16, lift: l2.lift, seed: 222 });
+  if (t >= tHalf) {
+    const st = slapState(tt, tHalf);
+    if (st) drawPlate('MỘT NỬA.', 1310, 760 + st.dy, { w: 520, h: 130, paper: PAL.ink, size: 88, color: PAL.card, rot: -0.012, lift: st.lift, seed: 223, ls: 1.6 });
+  }
+  if (t >= tCode && t < tLearn) {
+    const a = slideIn(tt, tCode, .45, 0, 0, -420, 0);
+    if (a) {
+      const y = 868, w = 1160;
+      drawSlip('VIẾT CODE', 215, y, { family: 'serif', weight: 900, size: 38, paper: PAL.card, color: PAL.ink, align: 'center', pad: 14, seed: 224 });
+      engBarH(370, y - 34, w, 68, 0.995 * ease(clamp((tt - tCode) / 1.0)), { color: PAL.ochre });
+      drawSlip('≈ 100%', 1655, y, { family: 'serif', weight: 900, size: 40, paper: PAL.card, color: PAL.ink, align: 'center', pad: 14, seed: 225 });
+    }
+    const bnd = slideIn(tt, tCode + 0.15, .45, 0, 0, 420, 0);
+    if (bnd) {
+      const y = 938, w = 1160, x0 = 370;
+      drawSlip('XEM GIỜ', 215, y, { family: 'serif', weight: 900, size: 38, paper: PAL.card, color: PAL.ink, align: 'center', pad: 14, seed: 226 });
+      engBarH(x0, y - 34, w, 68, 0.501 * ease(clamp((tt - tCode - 0.15) / 1.0)), { color: PAL.ink });
+      drawSlip('50,1%', 1655, y, { family: 'serif', weight: 900, size: 40, paper: PAL.card, color: PAL.ink, align: 'center', pad: 14, seed: 227 });
+    }
+  }
+  if (t >= tLearn) {
+    const st = slapState(tt, tLearn);
+    if (st) drawPlate('vẫn đang học cách xem giờ.', 960, 850 + st.dy, { w: 1780, h: 170, paper: PAL.ochre, size: 92, color: PAL.card, rot: -0.006, lift: st.lift, seed: 228 });
+  }
+};
+
+/* B7 · waymo (dark) */
+scenes.waymo = (t, tt, b) => {
+  darkBg();
+  const t0 = b.start, t1 = W_(b, 'phục', 0, .28), t2 = W_(b, 'triệu', 0, .52), t3 = W_(b, 'Riêng', 0, .76);
+  const dimmed = t >= t3;
+  kicker('WAYMO · XE ROBOT TRÊN ĐƯỜNG THẬT', tt, t0 + 0.1, true);
+  // torn colour blocks
+  const bgA = slideIn(tt, t0 + 0.1, .5, 1600, 250, 320, -150, { rot: 0.06 });
+  if (bgA) sheet('torn_teal_disc', bgA.x, bgA.y, 320, 320, bgA.rot, 1, bgA.lift);
+  // road strip
+  const road = slideIn(tt, t0 + 0.15, .5, 960, 800, 0, 420, { rot: -0.012 });
+  if (road && !dimmed) {
+    sheet('torn_cream_strip', road.x, road.y, 2100, 210, -0.012, 1, road.lift);
+    // lane dashes
+    for (let i = 0; i < 14; i++) {
+      const x = 60 + ((i * 150 + (tt * 60) % 150) % 1860);
+      ctx.save(); ctx.fillStyle = PAL.cut; ctx.fillRect(x + 2, 816, 84, 9); ctx.fillStyle = PAL.ink; ctx.fillRect(x, 814, 84, 8); ctx.restore();
+    }
+    // hero car & paper cars
+    const carX = 1250 - 950 * ease(clamp((t - t0) / (b.end - t0)));
+    const bob = jitter(31, tt);
+    if (tt >= t0 + 0.35) {
+      drawSprite(SP.car, carX + bob.dx, 700 + bob.dy + Math.sin(tt * 8) * 1.6, { w: 520, h: 242, rot: -0.012, lift: 0.15 });
+      // paper cars on other lanes
+      for (let i = 0; i < 4; i++) {
+        const dir = i % 2 ? 1 : -1, sp = 90 + i * 30;
+        let x = ((tt * sp + i * 520) % 2100) - 90; if (dir < 0) x = 1920 - x;
+        const y = 850 + (i % 2) * 36;
+        ctx.save(); ctx.fillStyle = PAL.cut; ctx.fillRect(x + 2, y + 2, 62, 26); ctx.fillStyle = i === 1 ? PAL.ochre : (i === 3 ? PAL.mustard : PAL.card); ctx.fillRect(x, y, 62, 26); ctx.restore();
+      }
+    }
+  }
+  // counter rows on left
+  const rows = [
+    { v: 7000, suf: '+', l: 'xe robot đang vận hành', tt0: t0 + 0.03 },
+    { v: 925000, suf: '+', l: 'chuyến mỗi tuần · 12+ thành phố', tt0: t1 },
+    { v: 7000000, suf: '+', l: 'dặm không người lái mỗi tuần', tt0: t2 },
+  ];
+  if (!dimmed) {
+    rows.forEach((r, i) => {
+      const st = slideIn(tt, r.tt0, .42, 0, 0, -620, 0, { rot: -0.008 });
+      if (!st) return;
+      const y = 250 + i * 180;
+      const v = count(tt, r.tt0, 1.1, r.v);
+      drawPlate(fmt(v) + r.suf, 430 + st.x, y, { w: 700, h: 140, paper: PAL.card, size: 98, color: i === 2 ? PAL.ochre : PAL.ink, rot: -0.008, lift: st.lift, seed: 230 + i });
+      drawSlip(r.l, 430 + st.x, y + 100, { family: 'mono', size: 32, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 16, lift: st.lift, seed: 235 + i });
+    });
+  } else {
+    // 60% ring + copy
+    const bgB = slideIn(tt, t3, .5, 1560, 240, 320, -150, { rot: 0.07 });
+    if (bgB) sheet('torn_mustard_disc', bgB.x, bgB.y, 290, 290, bgB.rot, 1, bgB.lift);
+    const sl = slideIn(tt, t3 + 0.03, .5, 520, 520, -420, 0, { rot: -0.02 });
+    if (sl) engRing(sl.x, sl.y, 230, 0.60 * ease(clamp((tt - t3) / 1.4)), tt, { thick: 62 });
+    if (sl) drawPlate('60%', sl.x, sl.y, { w: 290, h: 140, paper: PAL.card, size: 96, color: PAL.ink, seed: 240, key: 'ring60' });
+    const l1 = slideIn(tt, t3 + 0.22, .45, 1100, 390, 420, 0, { rot: 0.01 });
+    if (l1) drawSlip('tổng số dặm Waymo', l1.x, l1.y, { family: 'serif', weight: 900, size: 72, paper: PAL.card, color: PAL.ink, align: 'center', pad: 26, lift: l1.lift, seed: 241 });
+    const l2 = slideIn(tt, t3 + 0.38, .45, 1100, 500, 420, 0, { rot: -0.01 });
+    if (l2) drawSlip('trong toàn bộ lịch sử', l2.x, l2.y, { family: 'serif', weight: 900, size: 72, paper: PAL.card, color: PAL.ink, align: 'center', pad: 26, lift: l2.lift, seed: 242 });
+    const l3 = slideIn(tt, t3 + 0.55, .45, 1240, 630, 460, 0, { rot: -0.008 });
+    if (l3) drawSlip('được thực hiện chỉ riêng năm 2026', l3.x, l3.y, { family: 'serif', italic: true, weight: 800, size: 50, paper: PAL.mustard, color: PAL.ink, align: 'center', pad: 24, lift: l3.lift, seed: 243 });
+  }
+};
+
+/* B8 · humanoid */
+scenes.humanoid = (t, tt, b) => {
+  lightBg();
+  const t0 = b.start, t1 = W_(b, 'Unitree', 0, .38), t2 = W_(b, 'Ở', 0, .62), t3 = W_(b, 'Bạn', 0, .86);
+  kicker('NGƯỜI MÁY HÌNH NGƯỜI · 2025–2026', tt, t0 + 0.1, false);
+  const bg = slideIn(tt, t0 + 0.1, .5, 1560, 280, 320, -160, { rot: 0.06 });
+  if (bg) sheet('torn_teal_disc', bg.x, bg.y, 320, 320, bg.rot, 1, bg.lift);
+  const bg2 = slideIn(tt, t0 + 0.22, .5, 220, 860, -320, 100, { rot: -0.09 });
+  if (bg2) sheet('torn_ochre_strip', bg2.x, bg2.y, 440, 130, bg2.rot, 1, bg2.lift);
+  // row of robot cut-outs
+  const dimR = t >= t3 ? 0.32 : 1;
+  for (let i = 0; i < 8; i++) {
+    const tt0 = t0 + 0.15 + i * 0.11;
+    const st = dropIn(tt, tt0, 250 + i * 188, 690, 150, { rot: (i % 2 ? 0.025 : -0.02) });
+    if (st) {
+      const j = jitter(40 + i, tt);
+      drawSprite(SP.robot, st.x + j.dx, st.y + j.dy, { w: 151, h: 211, rot: (i % 2 ? 0.025 : -0.02) + j.rot, lift: st.lift, alpha: dimR });
+    }
+  }
+  if (t < t1) {
+    const np = dropIn(tt, t0 + 0.1, 600, 300, 150, { rot: -0.015 });
+    if (np) drawPlate('30.000+', np.x, np.y, { w: 780, h: 210, paper: PAL.card, size: 158, color: PAL.ochre, rot: -0.012, lift: np.lift, seed: 250 });
+    const s = slideIn(tt, t0 + 0.3, .42, 600, 440, 0, 80);
+    if (s) drawSlip('xe BMW được Figure 02 tham gia sản xuất', s.x, s.y, { family: 'serif', italic: true, weight: 800, size: 46, paper: PAL.card, color: PAL.ink, align: 'center', pad: 22, lift: s.lift, seed: 251 });
+  } else if (t < t2) {
+    const np = dropIn(tt, t1 + 0.03, 600, 300, 150, { rot: 0.015 });
+    if (np) drawPlate('5.500+', np.x, np.y, { w: 780, h: 210, paper: PAL.card, size: 158, color: PAL.ink, rot: 0.01, lift: np.lift, seed: 252 });
+    const s = slideIn(tt, t1 + 0.22, .42, 600, 440, 0, 80);
+    if (s) drawSlip('robot Unitree giao ra trong một năm', s.x, s.y, { family: 'serif', italic: true, weight: 800, size: 46, paper: PAL.card, color: PAL.ink, align: 'center', pad: 22, lift: s.lift, seed: 253 });
+  } else if (t < t3) {
+    const s0 = slideIn(tt, t2 + 0.02, .4, 600, 240, 0, 90);
+    if (s0) drawSlip('BẮC KINH', s0.x, s0.y, { family: 'serif', weight: 900, size: 70, paper: PAL.mustard, color: PAL.ink, align: 'center', pad: 24, ls: 2, lift: s0.lift, seed: 254 });
+    const np = dropIn(tt, t2 + 0.15, 600, 390, 150, { rot: -0.015 });
+    if (np) drawPlate('TOP 3 BÁN MARATHON', np.x, np.y, { w: 1340, h: 190, paper: PAL.card, size: 100, color: PAL.ochre, rot: -0.012, lift: np.lift, seed: 255, ls: 1 });
+    const s = slideIn(tt, t2 + 0.35, .42, 600, 540, 0, 80);
+    if (s) drawSlip('21,0975 km · toàn bộ bục podium thuộc về robot', s.x, s.y, { family: 'mono', size: 34, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 18, lift: s.lift, seed: 256 });
+  } else {
+    const s0 = slideIn(tt, t3 + 0.04, .45, 600, 260, 0, -120);
+    if (s0) drawSlip('BẠN CÓ CHẠY NỔI', s0.x, s0.y, { family: 'serif', weight: 900, size: 98, paper: PAL.card, color: PAL.ink, align: 'center', pad: 30, ls: 0, lift: s0.lift, seed: 257 });
+    const np = dropIn(tt, t3 + 0.22, 600, 460, 180, { rot: 0.015 });
+    if (np) drawPlate('21 KM?', np.x, np.y, { w: 860, h: 290, paper: PAL.ochre, size: 190, color: PAL.card, rot: 0.012, lift: np.lift, seed: 258, ls: 0 });
+  }
+};
+
+/* B9 · energy (dark) */
+scenes.energy = (t, tt, b) => {
+  darkBg();
+  const t0 = b.start, t1 = W_(b, 'Dự', 0, .56);
+  kicker('CƠN KHÁT ĐIỆN CỦA AI', tt, t0 + 0.1, true);
+  const bgA = slideIn(tt, t0 + 0.1, .5, 1710, 215, 320, -160, { rot: 0.07 });
+  if (bgA) sheet('torn_mustard_disc', bgA.x, bgA.y, 270, 270, bgA.rot, 1, bgA.lift);
+  const bgB = slideIn(tt, t0 + 0.22, .5, 180, 880, -300, 100, { rot: -0.1 });
+  if (bgB) sheet('torn_teal_strip', bgB.x, bgB.y, 440, 130, bgB.rot, 1, bgB.lift);
+  // towers
+  const baseY = 880;
+  const p1 = ease(clamp((tt - t0 - 0.1) / 1.6));
+  const x1 = 360, x2 = 900, w = 250, maxH = 500;
+  engBarV(x1, baseY, w, maxH, Math.max(0.04, 0.46 * p1), { color: PAL.card });
+  drawSlip('2024', x1 + w / 2, baseY - maxH - 64, { family: 'mono', size: 30, weight: 700, paper: PAL.card, color: PAL.ink, align: 'center', pad: 14, seed: 260 });
+  drawSlip('415 TWh / năm', x1 + w / 2, baseY + 42, { family: 'serif', weight: 900, size: 38, paper: PAL.card, color: PAL.ink, align: 'center', pad: 18, seed: 261 });
+  if (t >= t1) {
+    const g2 = ease(clamp((tt - t1) / 1.7));
+    engBarV(x2, baseY, w, maxH, Math.max(0.04, 0.46 + 0.54 * g2), { color: PAL.ochre });
+    {
+      const st = slideIn(tt, t1, .45, x2 + w / 2, baseY - maxH - 40, 0, 90);
+      if (st) drawSlip('2030', st.x, baseY - maxH - 64, { family: 'mono', size: 30, weight: 700, paper: PAL.card, color: PAL.ink, align: 'center', pad: 14, lift: st.lift, seed: 262 });
+      const v = count(tt, t1, 1.4, 900, 415);
+      const np = dropIn(tt, t1 + 0.25, 1350, 380, 120, { rot: 0.015 });
+      if (np) drawPlate(Math.round(v) + '+', np.x, np.y, { w: 340, h: 140, paper: PAL.card, size: 86, color: PAL.ochre, rot: 0.01, lift: np.lift, seed: 263, key: 'twh' });
+      drawSlip('TWh / năm', x2 + w / 2, baseY + 42, { family: 'serif', weight: 900, size: 38, paper: PAL.card, color: PAL.ink, align: 'center', pad: 18, seed: 264 });
+      const l = slideIn(tt, t1 + 0.8, .45, 1500, 540, 380, 0, { rot: 0.015 });
+      if (l) drawPlate('HƠN GẤP ĐÔI', l.x, l.y, { w: 600, h: 160, paper: PAL.mustard, size: 82, color: PAL.ink, rot: 0.012, lift: l.lift, seed: 265 });
+      const l2 = slideIn(tt, t1 + 1.0, .4, 1500, 650, 0, 70);
+      if (l2) drawSlip('đến năm 2030', l2.x, l2.y, { family: 'mono', size: 32, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 16, lift: l2.lift, seed: 266 });
+    }
+  }
+  const s0 = slideIn(tt, t0 + 0.7, .42, 430, 205, 0, -80);
+  if (s0) drawSlip('≈ 1,5% điện tiêu thụ toàn cầu', s0.x, s0.y, { family: 'mono', size: 30, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 16, lift: s0.lift, seed: 267 });
+  const dc = dropIn(tt, t0 + 0.45, 1600, 800, 180, { rot: 0.04 });
+  if (dc) drawSprite(SP.datacenter, dc.x, dc.y, { w: 260, h: 233, rot: 0.04, lift: dc.lift });
+  const bl = dropIn(tt, t0 + 0.9, 1255, 195, 200, { rot: -0.08 });
+  if (bl) drawSprite(SP.lightning, bl.x, bl.y, { w: 150, h: 204, rot: -0.08, lift: bl.lift });
+};
+
+/* B10 · jobs */
+scenes.jobs = (t, tt, b) => {
+  lightBg();
+  const t0 = b.start, t1 = W_(b, 'Bảy mươi ba', 0, .56), t2 = W_(b, 'Khoảng', 0, .86), tPub = W_(b, 'Nhưng', 0, .74);
+  kicker('TƯƠNG LAI VIỆC LÀM · WEF 2025', tt, t0 + 0.1, false);
+  const bg = slideIn(tt, t0 + 0.1, .5, 1600, 280, 320, -160, { rot: 0.06 });
+  if (bg) sheet('torn_teal_disc', bg.x, bg.y, 310, 310, bg.rot, 1, bg.lift);
+  if (t < t1) {
+    const items = [
+      { key: '+170M', l1: 'việc làm mới', l2: 'được tạo ra', col: PAL.card, tt0: t0 + 0.05, x: 320 },
+      { key: '−92M', l1: 'việc làm cũ', l2: 'biến mất', col: PAL.card, tt0: W_(b, 'chín', 0, .22), x: 860 },
+      { key: '40%', l1: 'kỹ năng', l2: 'sẽ thay đổi', col: PAL.ochre, tt0: W_(b, 'gần', 0, .42), x: 1400 },
+    ];
+    items.forEach((it, i) => {
+      const st = slideIn(tt, it.tt0, .45, it.x, 380, 0, 180, { rot: i % 2 ? 0.015 : -0.012 });
+      if (!st) return;
+      drawPlate(it.key, st.x, st.y, { w: 430, h: 180, paper: it.col, size: 118, color: it.col === PAL.card ? PAL.ink : PAL.card, rot: i % 2 ? 0.012 : -0.01, lift: st.lift, seed: 270 + i });
+      drawSlip(it.l1, it.x, 520, { family: 'serif', italic: true, weight: 800, size: 46, paper: PAL.card, color: PAL.ink, align: 'center', pad: 20, lift: st.lift, seed: 273 + i });
+      drawSlip(it.l2, it.x, 595, { family: 'serif', italic: true, weight: 700, size: 42, paper: PAL.card, color: PAL.ink, align: 'center', pad: 20, lift: st.lift, seed: 276 + i });
+    });
+    const s = slideIn(tt, t0 + 0.3, .4, 700, 770, 0, 80);
+    if (s) drawSlip('Dự báo của Diễn đàn Kinh tế Thế giới · 2025', s.x, s.y, { family: 'mono', size: 30, weight: 600, paper: PAL.mustard, color: PAL.ink, align: 'center', pad: 18, lift: s.lift, seed: 279 });
+    const pe = dropIn(tt, t0 + 0.6, 1540, 800, 180, { rot: -0.03 });
+    if (pe) drawSprite(SP.people, pe.x, pe.y, { w: 300, h: 250, rot: -0.03, lift: pe.lift });
+  } else {
+    const a1 = slideIn(tt, t1 + 0.03, .42, 0, 0, -480, 0);
+    if (a1) {
+      drawPlate('73%', 330, 330, { w: 400, h: 180, paper: PAL.card, size: 124, color: PAL.ink, rot: -0.01, lift: 0.2, seed: 280 });
+      drawSlip('chuyên gia', 760, 300, { family: 'serif', weight: 900, size: 50, paper: PAL.card, color: PAL.ink, align: 'center', pad: 20, seed: 281 });
+      drawSlip('tin AI tác động tích cực', 760, 370, { family: 'serif', italic: true, weight: 700, size: 36, paper: PAL.card, color: PAL.ink, align: 'center', pad: 16, seed: 282 });
+      engBarH(220, 440, 1080, 76, 0.73 * ease(clamp((tt - t1) / 1.1)), { color: PAL.ink });
+    }
+    const a2 = slideIn(tt, tPub, .42, 0, 0, -480, 0);
+    if (a2) {
+      drawPlate('23%', 330, 600, { w: 400, h: 180, paper: PAL.mustard, size: 124, color: PAL.ink, rot: 0.01, lift: 0.4, seed: 283 });
+      drawSlip('công chúng', 760, 570, { family: 'serif', weight: 900, size: 50, paper: PAL.card, color: PAL.ink, align: 'center', pad: 20, seed: 284 });
+      drawSlip('đồng ý', 760, 640, { family: 'serif', italic: true, weight: 700, size: 36, paper: PAL.card, color: PAL.ink, align: 'center', pad: 16, seed: 285 });
+      engBarH(220, 710, 1080, 76, 0.23 * ease(clamp((tt - tPub) / .9)), { color: PAL.ochre });
+    }
+    if (t >= t2) {
+      const st = slapState(tt, t2);
+      if (st) drawPlate('50 ĐIỂM', 1600, 460 + st.dy, { w: 480, h: 190, paper: PAL.ochre, size: 108, color: PAL.card, rot: 0.02, lift: st.lift, seed: 286 });
+      const s2 = slideIn(tt, t2 + 0.2, .4, 1600, 600, 0, 70);
+      if (s2) drawSlip('KHOẢNG CÁCH', s2.x, s2.y, { family: 'mono', size: 34, weight: 700, paper: PAL.card, color: PAL.ink, align: 'center', pad: 16, ls: 2.4, lift: s2.lift, seed: 287 });
+      const g = ease(clamp((tt - t2) / .8));
+      ctx.save(); ctx.strokeStyle = PAL.ochre; ctx.lineWidth = 5; ctx.setLineDash([12, 8]);
+      ctx.beginPath(); ctx.moveTo(220 + 1080 * 0.73, 432); ctx.lineTo(220 + 1080 * 0.73 + 40 * g, 432); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(220 + 1080 * 0.73, 700); ctx.lineTo(220 + 1080 * 0.73 + 40 * g, 700); ctx.stroke();
+      ctx.restore();
+    }
+  }
+};
+
+/* B11 · live */
+scenes.live = (t, tt, b) => {
+  lightBg();
+  const t0 = b.start, tEnd = W_(b, 'Bạn', 0, .86);
+  kicker('TRONG LÚC VIDEO NÀY ĐANG TRÌNH CHIẾU…', tt, t0 + 0.1, false);
+  const bg = slideIn(tt, t0 + 0.1, .5, 1620, 250, 320, -160, { rot: 0.06 });
+  if (bg) sheet('torn_mustard_disc', bg.x, bg.y, 300, 300, bg.rot, 1, bg.lift);
+  const p = clamp((tt - t0) / Math.max(1, (tEnd - t0)));
+  const rows = [
+    { sp: 'play', label: 'GIỜ VIDEO ĐƯỢC TẢI LÊN YOUTUBE', to: 2500, note: '≈ 500 giờ mỗi phút', col: PAL.ochre },
+    { sp: 'car', label: 'CHUYẾN XE ROBOT CHỞ KHÁCH · WAYMO', to: 480, note: '≈ 92 chuyến mỗi phút', col: PAL.teal },
+    { sp: 'chat', label: 'CÂU HỎI GỬI TỚI CÁC TRỢ LÝ AI', to: 3000000, note: 'hàng triệu', col: PAL.ink },
+  ];
+  const gone = t >= tEnd;
+  if (!gone) {
+    rows.forEach((r, i) => {
+      const tt0 = t0 + 0.12 + i * 0.16;
+      const st = slideIn(tt, tt0, .42, 0, 0, -620, 0, { rot: -0.006 });
+      if (!st) return;
+      const y = 260 + i * 175;
+      drawSprite(SP[r.sp], 190 + st.x, y + 6, { w: r.sp === 'car' ? 190 : 150, h: r.sp === 'car' ? 88 : (r.sp === 'chat' ? 140 : 122), rot: r.sp === 'car' ? -0.03 : 0.02, lift: st.lift });
+      drawSlip(r.label, 1100 + st.x, y - 56, { family: 'serif', weight: 900, size: 38, paper: PAL.card, color: PAL.ink, align: 'center', pad: 20, ls: 0.4, lift: st.lift, seed: 290 + i });
+      const v = count(tt, tt0 + 0.1, 2.0, r.to);
+      drawPlate(fmt(v) + '+', 640 + st.x, y + 40, { w: 820, h: 108, paper: PAL.card, size: 82, color: r.col, rot: -0.006, lift: st.lift, seed: 294 + i });
+      drawSlip(r.note, 1100 + st.x, y + 112, { family: 'mono', size: 28, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 14, lift: st.lift, seed: 298 + i });
+      engBarH(230, y + 158, 1500, 22, p, { color: r.col });
+    });
+  } else {
+    const st = slapState(tt, tEnd);
+    if (st) drawPlate('BẠN VỪA SỐNG QUA', 960, 390 + st.dy, { w: 1520, h: 190, paper: PAL.ink, size: 92, color: PAL.card, rot: -0.006, lift: st.lift, seed: 300 });
+    const st2 = slapState(tt, tEnd + 0.18);
+    if (st2) drawPlate('VÀI GIÂY CỦA TƯƠNG LAI.', 960, 640 + st2.dy, { w: 1680, h: 190, paper: PAL.ochre, size: 104, color: PAL.card, rot: 0.008, lift: st2.lift, seed: 301 });
+  }
+};
+
+/* B12 · meaning (dark) */
+scenes.meaning = (t, tt, b) => {
+  darkBg();
+  const t0 = b.start;
+  kicker('VẬY TẤT CẢ NHỮNG ĐIỀU NÀY CÓ Ý NGHĨA GÌ?', tt, t0 + 0.1, true);
+  const bgA = slideIn(tt, t0 + 0.1, .5, 1640, 260, 320, -160, { rot: 0.07 });
+  if (bgA) sheet('torn_ochre_disc', bgA.x, bgA.y, 320, 320, bgA.rot, 1, bgA.lift);
+  const bgB = slideIn(tt, t0 + 0.22, .5, 200, 880, -320, 100, { rot: -0.1 });
+  if (bgB) sheet('torn_teal_strip', bgB.x, bgB.y, 460, 130, bgB.rot, 1, bgB.lift);
+  const comp = dropIn(tt, t0 + 0.45, 1620, 790, 200, { rot: 0.04 });
+  if (comp) drawSprite(SP.compass, comp.x, comp.y, { w: 300, h: 300, rot: 0.04, lift: comp.lift });
+  const lines = [
+    { t: W_(b, 'Tốc', 0, .06), end: W_(b, 'Công', 0, .24), main: 'Tốc độ thay đổi sẽ không chậm lại.', hi: '' },
+    { t: W_(b, 'Công', 0, .24), end: W_(b, 'Nhưng', 0, .46), main: 'Công việc của bạn hôm nay sẽ được viết lại.', hi: 'viết lại.' },
+    { t: W_(b, 'Nhưng', 0, .46), end: W_(b, 'Người', 0, .74), main: 'Không ai bị bỏ lại phía sau.', hi: '', sub: 'miễn là bạn liên tục học — và học cách làm việc cùng AI.' },
+    { t: W_(b, 'Người', 0, .74), end: b.end + 1, main: 'Người dẫn đường 2027', hi: 'NGƯỜI HỌC NHANH NHẤT.', sub: 'không phải người biết nhiều nhất' },
+  ];
+  for (const ln of lines) {
+    if (t < ln.t || t >= ln.end) continue;
+    const u = ease(clamp((tt - ln.t) / .45));
+    const outK = 0;
+    const m = getSlip(ln.main, { family: 'serif', weight: 900, size: 66, paper: PAL.card, color: PAL.ink, align: 'center', pad: 28, seed: hashStr(ln.main) });
+    drawSlip(ln.main, 900 - (1 - u) * 420, 380 + (1 - u) * 40, { family: 'serif', weight: 900, size: 66, paper: PAL.card, color: PAL.ink, align: 'center', pad: 28, rot: -0.008, lift: (1 - u) * .8, seed: hashStr(ln.main) });
+    if (ln.hi) {
+      drawRansom(ln.hi, 880, 560, t, tt, ln.t + 0.35, { size: 74, step: 0.075, seed: 310 + ln.t });
+      if (ln.sub) {
+        const s = slideIn(tt, ln.t + 1.3, .42, 880, 730, 0, 80);
+        if (s) drawSlip(ln.sub, s.x, s.y, { family: 'mono', size: 34, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 18, lift: s.lift, seed: 320 });
+      }
+    } else if (ln.sub) {
+      const s = slideIn(tt, ln.t + 0.5, .42, 900, 560, 0, 80);
+      if (s) drawSlip(ln.sub, s.x, s.y, { family: 'serif', italic: true, weight: 700, size: 40, paper: PAL.card, color: PAL.ink, align: 'center', pad: 22, lift: s.lift, seed: 321 });
+    }
+  }
+};
+
+/* B13 · question */
+scenes.question = (t, tt, b) => {
+  lightBg();
+  const t0 = b.start, t1 = W_(b, 'Vậy', 0, .34), t2 = W_(b, 'Mà', 0, .62), t3 = W_(b, 'trong', 0, .86);
+  kicker('CÂU HỎI CUỐI CÙNG', tt, t0 + 0.1, false);
+  const bg = slideIn(tt, t0 + 0.1, .5, 1600, 280, 320, -160, { rot: 0.06 });
+  if (bg) sheet('torn_teal_disc', bg.x, bg.y, 320, 320, bg.rot, 1, bg.lift);
+  const q = dropIn(tt, t0 + 0.4, 1560, 760, 220, { rot: 0.04 });
+  if (q) drawSprite(SP.question, q.x, q.y, { w: 250, h: 340, rot: 0.04, lift: q.lift });
+  if (t < t1) {
+    const s = slideIn(tt, t0 + 0.06, .42, 860, 300, -500, 0, { rot: -0.01 });
+    if (s) drawSlip('Điều duy nhất có thể dự đoán được:', s.x, s.y, { family: 'mono', size: 44, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 22, lift: s.lift, seed: 330 });
+    const st = slapState(tt, t0 + 3.0);
+    if (st) drawPlate('SỰ THAY ĐỔI.', 960, 540 + st.dy, { w: 1360, h: 250, paper: PAL.ochre, size: 152, color: PAL.card, rot: -0.012, lift: st.lift, seed: 331, ls: 1 });
+  } else if (t < t2) {
+    const s = slideIn(tt, t1, .42, 900, 450, -500, 0, { rot: 0.01 });
+    if (s) drawPlate('AI sẽ làm gì?', s.x, s.y, { w: 1120, h: 240, paper: PAL.card, size: 132, color: PAL.ink, rot: 0.008, lift: s.lift, seed: 332 });
+    const st = clamp((tt - t1 - 0.35) / .4);
+    if (st > 0) {
+      // torn ochre strip strikes the question through
+      sheet('torn_ochre_strip', 900, 455, 1240 * ease(st), 96, 0.03, 1, 0.2);
+    }
+    const s2 = slideIn(tt, t1 + 0.5, .42, 900, 620, 0, 80);
+    if (s2) drawSlip('CÂU HỎI CŨ', s2.x, s2.y, { family: 'mono', size: 38, weight: 700, paper: PAL.mustard, color: PAL.ink, align: 'center', pad: 20, ls: 2.4, lift: s2.lift, seed: 333 });
+  } else {
+    const st = slapState(tt, t2);
+    if (st) drawPlate('CHÚNG TA SẼ LÀM GÌ?', 960, 420 + st.dy, { w: 1740, h: 260, paper: PAL.ink, size: 130, color: PAL.card, rot: -0.006, lift: st.lift, seed: 334, ls: 0.6 });
+    const st2 = slapState(tt, W_(b, 'cùng nhau', 0, .76));
+    if (st2) drawPlate('CÙNG NHAU.', 1470, 590 + st2.dy, { w: 620, h: 150, paper: PAL.ochre, size: 100, color: PAL.card, rot: 0.02, lift: st2.lift, seed: 335 });
+    if (t >= t3) {
+      const s = slideIn(tt, t3, .42, 960, 800, 0, 100);
+      if (s) drawSlip('trong năm mới này?', s.x, s.y, { family: 'serif', italic: true, weight: 800, size: 72, paper: PAL.card, color: PAL.ink, align: 'center', pad: 28, lift: s.lift, seed: 336 });
+    }
+  }
+};
+
+/* B14 · outro (dark) */
+scenes.outro = (t, tt, b) => {
+  darkBg();
+  const t0 = b.start;
+  // torn colour papers
+  const bgA = slideIn(tt, t0 + 0.08, .5, 300, 800, -320, 140, { rot: -0.08 });
+  if (bgA) sheet('torn_teal_big', bgA.x, bgA.y, 900, 560, -0.08, 1, bgA.lift);
+  const bgB = slideIn(tt, t0 + 0.18, .5, 1640, 270, 320, -160, { rot: 0.07 });
+  if (bgB) sheet('torn_ochre_disc', bgB.x, bgB.y, 400, 400, bgB.rot, 1, bgB.lift);
+  const bgC = slideIn(tt, t0 + 0.28, .5, 1620, 830, 320, 120, { rot: 0.08 });
+  if (bgC) sheet('torn_mustard_disc', bgC.x, bgC.y, 330, 330, bgC.rot, 1, bgC.lift);
+  // confetti bursts (paper pieces)
+  let s = 1919; const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  const cols = [PAL.ochre, PAL.card, PAL.mustard, PAL.teal, PAL.card, PAL.ochre];
+  for (let k = 0; k < 3; k++) {
+    const cx = [360, 1560, 960][k], cy = [300, 360, 220][k], tk = t0 + k * 0.16;
+    const p = clamp((tt - tk) / 2.2);
+    if (p <= 0) continue;
+    const cnt = 26;
+    for (let i = 0; i < cnt; i++) {
+      const an = rnd() * 6.283, sp = 200 + rnd() * 420, sz = 14 + rnd() * 22;
+      const x = cx + Math.cos(an) * sp * ease(p), y = cy + Math.sin(an) * sp * ease(p) + 180 * p * p;
+      const rot = p * (4 + rnd() * 5) + rnd() * 3;
+      const flip = clamp((tt - tk) * 1.2 + i * 0.1) % 1;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(1, 0.35 + 0.65 * Math.abs(Math.cos(p * 8 + i)));
+      ctx.globalAlpha *= (0.9 - 0.25 * p);
+      ctx.fillStyle = PAL.cut; ctx.fillRect(-sz / 2 + 2, -sz / 2 + 2.4, sz, sz * 0.7);
+      ctx.fillStyle = cols[i % cols.length]; ctx.fillRect(-sz / 2, -sz / 2, sz, sz * 0.7);
+      ctx.restore();
+    }
+  }
+  // firework cut-outs drop
+  const f1 = dropIn(tt, t0 + 0.3, 320, 830, 200, { rot: -0.05 });
+  if (f1) drawSprite(SP.firework, f1.x, f1.y, { w: 300, h: 300, rot: -0.05, lift: f1.lift });
+  const f2 = dropIn(tt, t0 + 0.45, 1600, 800, 200, { rot: 0.06 });
+  if (f2) drawSprite(SP.firework, f2.x, f2.y, { w: 250, h: 250, rot: 0.06, lift: f2.lift });
+  // letterpress-plate lines
+  const a1 = slideIn(tt, t0 + 0.12, .45, 960, 360, 0, -150, { rot: -0.01 });
+  if (a1) drawPlate('CHÚC MỪNG', a1.x, a1.y, { w: 1060, h: 160, paper: PAL.card, size: 104, color: PAL.ink, rot: -0.008, lift: a1.lift, seed: 340, ls: 2 });
+  const sp2 = slapState(tt, t0 + 0.52);
+  if (sp2) drawPlate('NĂM MỚI', 960, 540 + sp2.dy, { w: 1120, h: 210, paper: PAL.ochre, size: 152, color: PAL.card, rot: 0.012, lift: sp2.lift, seed: 341, ls: 1 });
+  const sp3 = slapState(tt, t0 + 0.86);
+  if (sp3) drawPlate('2027', 960, 760 + sp3.dy, { w: 800, h: 240, paper: PAL.mustard, size: 190, color: PAL.ink, rot: -0.014, lift: sp3.lift, seed: 342, ls: 2 });
+  const s4 = slideIn(tt, t0 + 1.6, .45, 960, 950, 0, 80);
+  if (s4) drawSlip('EVOTEK · NEW YEAR PARTY 2026', s4.x, s4.y, { family: 'mono', size: 34, weight: 700, paper: PAL.card, color: PAL.ink, align: 'center', pad: 18, ls: 2.4, lift: s4.lift, seed: 343 });
+};
+
+/* B15 · credits */
+scenes.credits = (t, tt, b) => {
+  lightBg();
+  const t0 = b.start;
+  const bgA = slideIn(tt, t0 + 0.1, .55, 320, 850, -300, 120, { rot: -0.06 });
+  if (bgA) sheet('torn_teal_big', bgA.x, bgA.y, 820, 500, -0.06, 1, bgA.lift);
+  const bgB = slideIn(tt, t0 + 0.2, .55, 1620, 230, 320, -150, { rot: 0.06 });
+  if (bgB) sheet('torn_ochre_disc', bgB.x, bgB.y, 340, 340, bgB.rot, 1, bgB.lift);
+  const title = slideIn(tt, t0 + 0.15, .5, 960, 140, 0, -120, { rot: -0.008 });
+  if (title) drawPlate('BẠN CÓ BIẾT? 2026', title.x, title.y, { w: 1000, h: 120, paper: PAL.card, size: 64, color: PAL.ink, rot: -0.006, lift: title.lift, seed: 350, ls: 1 });
+  const k = slideIn(tt, t0 + 0.35, .4, 960, 245, 0, -80);
+  if (k) drawSlip('NGUỒN SỐ LIỆU', k.x, k.y, { family: 'mono', size: 28, weight: 700, paper: PAL.mustard, color: PAL.ink, align: 'center', pad: 16, ls: 3, lift: k.lift, seed: 351 });
+  const src = [
+    'ITU · Facts and Figures 2025 — itu.int/itu-d/reports/statistics/facts-figures-2025',
+    'Stanford HAI · AI Index Report 2026 — hai.stanford.edu/ai-index/2026-ai-index-report',
+    'IEA · Energy and AI — iea.org/reports/energy-and-ai',
+    'WEF · Future of Jobs Report 2025 — weforum.org/publications/the-future-of-jobs-report-2025',
+    'Waymo · Figure AI · Unitree · FDA · Wikipedia (2026) — en.wikipedia.org/wiki/Waymo',
+    'Did You Know? (Shift Happens) · Karl Fisch, Scott McLeod, Jeff Brenman',
+  ];
+  src.forEach((s, i) => {
+    const tt0 = t0 + 0.45 + i * 0.16;
+    const y = 320 + i * 58;
+    const st = slideIn(tt, tt0, .4, 960, y, -360, 0);
+    if (!st) return;
+    drawSlip(s, st.x, st.y, { family: 'mono', size: 26, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 12, lift: st.lift, seed: 360 + i });
+  });
+  const line = slideIn(tt, t0 + 1.4, .5, 960, 720, 0, 100, { rot: -0.006 });
+  if (line) drawPlate('Làm mới cho năm 2026 bởi Evotek · Lời bình tiếng Việt, hình ảnh vẽ 100% bằng code', line.x, line.y, { w: 1720, h: 96, paper: PAL.card, size: 34, weight: 700, color: PAL.ink, rot: -0.004, lift: line.lift, seed: 370, padX: 40 });
+  const note = slideIn(tt, t0 + 1.75, .5, 960, 808, 0, 80);
+  if (note) drawSlip('Con số mang tính minh hoạ cho buổi tiệc — xem SOURCES.md để tra cứu đầy đủ nguồn và ngày truy cập', note.x, note.y, { family: 'mono', size: 24, weight: 400, paper: PAL.card, color: PAL.ink, align: 'center', pad: 14, lift: note.lift, seed: 371 });
+  // seal pressed at the end
+  const sealA = t0 + 2.9;
+  if (tt >= sealA) {
+    const age = tt - sealA;
+    const sc = age < 0.14 ? 1.22 : 1;
+    const dy = age < 0.14 ? -34 : 0;
+    ctx.save(); ctx.translate(1420, 915 + dy); ctx.scale(sc, sc); ctx.rotate(0.12);
+    ctx.globalAlpha *= 0.96;
+    drawSprite(SP.seal, 0, 0, { w: 190, h: 190, rot: 0.12, lift: age < 0.14 ? 0.8 : 0 });
+    ctx.restore();
+  }
+};
+
+/* ---------- footer strip (screen space) ---------- */
+function drawFooter(t, b) {
+  const src = SOURCE[b.id]; if (!src) return;
+  const dark = isDarkScene(b.scene);
+  const sp = SP[dark ? 'torn_ink_strip' : 'torn_cream_strip']; if (!sp) return;
+  ctx.save();
+  // strip band
+  ctx.save();
+  ctx.globalAlpha = 0.34; ctx.drawImage(sp.shadowSoft, -40 + 8, 990 + 10, 1980, 92); ctx.restore();
+  ctx.drawImage(sp.im, -40, 990, 1980, 92);
+  ctx.restore();
+  ctx.save();
+  ctx.font = `600 23px ${MONO}`; if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  ctx.fillStyle = dark ? PAL.card : PAL.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('NGUỒN: ' + src, 118, 1038);
+  ctx.textAlign = 'right'; ctx.fillStyle = dark ? 'rgba(246,238,219,0.75)' : 'rgba(34,28,23,0.72)';
+  const idx = TL.beats.findIndex(x => x.id === b.id);
+  ctx.fillText(String(idx + 1).padStart(2, '0') + ' / ' + String(TL.beats.length).padStart(2, '0'), 1832, 1038);
+  ctx.font = `700 21px ${MONO}`; ctx.textAlign = 'left';
+  ctx.fillStyle = PAL.ochre; ctx.fillRect(88, 1026, 12, 24);
+  ctx.restore();
+}
+
+/* ---------- transitions: paper seam sweep + whip ---------- */
+function seamTransition(t, b) {
+  if (b.start <= 0.001) return;
+  const age = t - b.start;
+  if (age < 0 || age > 0.32) return;
+  const e = ease(age / 0.32);
+  const sx = lerp(-160, 2080, e);
+  const dark = isDarkScene(b.scene);
+  const sp = SP[dark ? 'torn_cream_strip' : 'torn_cream_strip'];
+  ctx.save(); ctx.translate(sx, 540); ctx.rotate(Math.PI / 2);
+  ctx.save(); ctx.globalAlpha = 0.30; ctx.drawImage(sp.shadowSoft, -620 + 10, -70 + 12, 1240, 140); ctx.restore();
+  ctx.drawImage(sp.im, -620, -70, 1240, 140);
+  ctx.restore();
+}
+
+/* ---------- main render ---------- */
+function findBeat(t) {
+  const bs = TL.beats;
+  for (let i = bs.length - 1; i >= 0; i--) if (t >= bs[i].start) return bs[i];
+  return bs[0];
+}
+function render(t) {
+  if (!TL) return;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = PAL.paper; ctx.fillRect(0, 0, W, H);
+  const b = findBeat(t);
+  const tt = Math.floor(t * 12 + 1e-6) / 12;     // pieces move on twos
+  const cam = camFor(t, b);
+  // whip offset at beat entry
+  let wx = 0;
+  const age = t - b.start;
+  if (b.start > 0.001 && age >= 0 && age < 0.28) wx = (1 - ease(age / 0.28)) * 190;
+  ctx.save();
+  ctx.translate(W / 2 + wx, H / 2);
+  ctx.scale(cam.z, cam.z);
+  ctx.translate(-cam.cx, -cam.cy);
+  const fn = scenes[b.scene] || scenes.title;
+  fn(t, tt, b);
+  ctx.restore();
+  drawFooter(t, b);
+  seamTransition(t, b);
+}
+
+/* ---------- boot ---------- */
+async function boot() {
+  // preload fonts explicitly (Vietnamese + Latin subsets)
+  await Promise.all([
+    document.fonts.load('900 80px "Playfair Display"', 'Bạn Có Biết? 2026'),
+    document.fonts.load('italic 800 80px "Playfair Display"', 'Bạn Có Biết? 2026'),
+    document.fonts.load('600 40px "IBM Plex Mono"', 'Bạn Có Biết? 2026'),
+    document.fonts.load('700 40px "IBM Plex Mono"', 'Bạn Có Biết? 2026'),
+  ]).catch(() => {});
+  await document.fonts.ready;
+  const man = await (await fetch('parts/manifest.json')).json();
+  Object.assign(MAN, man);
+  const jobs = [];
+  for (const [name, m] of Object.entries(man)) {
+    if (name === 'table' || name === 'hatch') continue;
+    const isSheet = name.startsWith('torn_');
+    jobs.push(loadImg(`parts/${name}.png`).then(im => { SP[name] = prepSprite(im, m, { sheet: isSheet }); }));
+  }
+  jobs.push(loadImg('parts/table.jpg').then(im => { TABLE = im; }));
+  jobs.push(loadImg('parts/hatch.png').then(im => { HATCH = im; }));
+  await Promise.all(jobs);
+  HATCH_PAT = ctx.createPattern(HATCH, 'repeat');
+  const tl = await (await fetch('timeline.json')).json();
+  TL = tl;
+  window.DUR = TL.duration;
+  window.EXPLAINER_META = { id: 'ban-co-biet-2026-vintage-collage', title: TL.title + ' · Vintage Engraving Collage', duration: TL.duration, fps: 30 };
+  window.seekTo = (t) => { render(t); return true; };
+  render(0);
+  window.READY = true;
+  const capture = new URLSearchParams(location.search).get('capture') === '1';
+  if (!capture) {
+    let t0 = performance.now();
+    const loop = (now) => { render(((now - t0) / 1000) % TL.duration); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+}
+boot().catch(e => { console.error(e); document.title = 'ERR ' + e.message; });
+})();
+</script>
+</body>
+</html>

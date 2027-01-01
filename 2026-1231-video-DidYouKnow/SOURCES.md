@@ -3,6 +3,9 @@
 Tất cả số liệu trên màn hình được lấy từ các nguồn công khai dưới đây (truy cập 31/12/2026).
 Đây là video trình chiếu cho tiệc cuối năm; một số con số là ước lượng có chủ đích và được ghi rõ là ước lượng.
 
+> Bản **Vintage Engraving Collage** (`out/ban-co-biet-2026-vi-vintage-collage.mp4`) dùng đúng kịch bản, số liệu và
+> nguồn của bản chính — không thêm/bớt con số nào; thanh nguồn từng slide ở chân trang giống hệt bảng dưới đây.
+
 | Beat | Số liệu | Nguồn |
 | :--- | :--- | :--- |
 | B2 · Devices | 1984: ~1.000 thiết bị → 2008: 1 tỷ → nay: 20+ tỷ thiết bị; gần 3/4 dân số thế giới trực tuyến; 2,2 tỷ người vẫn offline | ITU *Facts and Figures 2025* — <https://www.itu.int/itu-d/reports/statistics/facts-figures-2025/>; chuỗi 1984/1992/2008 từ video gốc *Did You Know? (Shift Happens)* |

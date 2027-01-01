@@ -4,8 +4,11 @@ Video đồ họa chuyển động tiếng Việt cho tiệc cuối năm Evotek:
 cho năm 2026 của dòng video *Did You Know? (Shift Happens)* (bản gốc 2018: <https://www.youtube.com/watch?v=TwtS6Jy3ll8>).
 
 - **Thành phẩm:** `out/ban-co-biet-2026-vi.mp4` — 1920×1080, 30 fps, H.264 + AAC, **~3:06** (tốc độ 1,5×)
-- **Phụ đề:** `out/did-you-know-2026.vi.srt` (đã nhân 1/1,5 theo thời gian video cuối)
-- **Áp phích:** `out/poster.jpg`
+- **Bản Vintage Engraving Collage (style variant):** `out/ban-co-biet-2026-vi-vintage-collage.mp4` — cùng lời bình,
+  cùng số liệu và nguồn, cùng 1,5×; hình ảnh vẽ bằng code theo style `vintage-collage` (xem
+  [`film-vintage-collage/README.md`](film-vintage-collage/README.md), [`TREATMENT.md`](film-vintage-collage/TREATMENT.md))
+- **Phụ đề:** `out/did-you-know-2026.vi.srt` (đã nhân 1/1,5 theo thời gian video cuối — dùng cho cả hai bản)
+- **Áp phích:** `out/poster.jpg` (bản chính), `out/poster-vintage-collage.jpg` (bản collage)
 - **Nguồn số liệu:** [`SOURCES.md`](SOURCES.md)
 - **Quy tắc & sở thích của dự án:** [`AGENTS.md`](AGENTS.md)
 
@@ -21,6 +24,10 @@ cho năm 2026 của dòng video *Did You Know? (Shift Happens)* (bản gốc 201
   "Làm mới cho năm 2026 bởi Evotek · Lời bình tiếng Việt, hình ảnh vẽ 100% bằng code".
 - **Tốc độ 1,5×:** `film/timeline.json` dựng trên đồng hồ tốc độ tự nhiên (~279,6 s) cho renderer;
   bước cuối `setpts/1.5 + atempo=1.5` cho ra video ~186,4 s (3:06), 30 fps.
+- **Bản Vintage Engraving Collage:** cùng kịch bản/timeline/nhạc-giọng gốc (nhạc + giọng đọc được tái sử dụng từ
+  `out/ban-co-biet-2026-vi.mp4`, bổ sung lớp foley giấy thủ công bằng numpy); hình ảnh là giấy xé, bản khắc
+  copperplate và phiếu chữ máy đánh chữ — tất cả sinh 100% bằng code (`film-vintage-collage/bake.py` +
+  `index.html`), không dùng ảnh scan/tư liệu/AI. Footer nguồn từng slide giữ nguyên trong `SOURCE`.
 
 ## Cấu trúc dự án
 
@@ -32,15 +39,26 @@ cho năm 2026 của dòng video *Did You Know? (Shift Happens)* (bản gốc 201
 │  ├─ script.json        # Kịch bản chia beat, cấu hình giọng đọc & tốc độ 1.5
 │  ├─ timeline.json      # Thời điểm beat/từ (tốc độ tự nhiên) do build/tts.py sinh
 │  └─ index.html         # 18 cảnh Canvas 2D + thanh nguồn từng slide
+├─ film-vintage-collage/ # Bản style "Vintage Engraving Collage" (cùng timeline/nội dung)
+│  ├─ TREATMENT.md       # Hướng xử lý theo style (3 cấu trúc ứng viên → chọn "ledger of the decade")
+│  ├─ README.md          # Cách bake + render + trộn foley cho bản collage
+│  ├─ bake.py            # Sinh sprite thủ công bằng code (giấy cũ, giấy xé, bản khắc, hatch)
+│  ├─ parts/             # Sprite đã bake + manifest.json
+│  ├─ fonts/             # Playfair Display + IBM Plex Mono (OFL, tiếng Việt)
+│  ├─ timeline.json      # Bản sao timeline của film/ (đồng hồ tự nhiên)
+│  └─ index.html         # Engine collage Canvas 2D: paper physics, slips, ransom, data engraving
 ├─ build/
 │  ├─ tts.py             # Google TTS theo beat → timeline + voice.wav + SRT (đã ×1/1.5)
 │  ├─ tts_quota.py       # Kiểm tra API key Google TTS + ước tính quota/ký tự
 │  ├─ music.py           # Nhạc nền procedural → out/music.wav
-│  ├─ snap.mjs           # Chụp frame QA
+│  ├─ foley_vintage.py   # Lớp foley giấy cho bản collage → out/vintage/foley.wav
+│  ├─ snap.mjs           # Chụp frame QA (bản chính)
+│  ├─ snap-vintage.mjs   # Chụp frame QA (bản collage)
 │  └─ tts_usage.json     # Sổ ký tự TTS đã dùng (tự động)
-├─ out/                  # Thành phẩm + audio trung gian
+├─ out/                  # Thành phẩm + audio trung gian (out/vintage/ là scratch, đã git-ignore)
 ├─ source/               # Video gốc + phụ đề để phân tích phong cách
 ├─ tools/                # Engine skill được vendor để chạy offline
+│  └─ lemo-opuscar/      # Thư viện style của skill lemo-opuscar (bản rút gọn, offline)
 └─ .agents/skills/       # Agent skills cài ở phạm vi project (universal .agents, không cài global)
 ```
 
@@ -54,8 +72,14 @@ không cài vào thư mục global nào. Nguồn: `tools/` (vendored) từ:
 | `rea-video` | <https://github.com/JuneYaooo/rea-video> |
 | `explainer-video` | <https://github.com/doorlessai/explainer-video> |
 | `animated-infographic`, `animation-principles`, `chart-animation`, `javascript-animation`, `motion-art-direction`, `remotion-video` | <https://github.com/iart-ai/motion-skills> |
+| `lemo-opuscar` | <https://github.com/lemomo-ai/lemo-opuscar> |
 
 Engine render nằm tại `tools/explainer-video` (đã `npm install`: `three`, `playwright-core`).
+Thư viện của `lemo-opuscar` được vendor rút gọn tại `tools/lemo-opuscar` (guide, `core/`, `styles/*/STYLE.md`
+và demo `vintage-collage`; bỏ `.git`, `styleboard`, demo/poster của style khác). Chạy setup với
+`LEMO_OPUSCAR_HOME="$PWD/tools/lemo-opuscar"` — không clone vào `~/lemo-opuscar`.
+Bản collage dùng skill như thư viện style/tham chiếu và **tái sử dụng pipeline render của `tools/explainer-video`**
+(`playwright-core` + Chrome), không cần cài `.venv`/Chromium riêng của lemo-opuscar (`setup.sh deps`).
 
 ## Cấu hình
 
@@ -98,6 +122,39 @@ node build/snap.mjs --frac 0.72             # 1 frame mỗi beat → out/qa/
 > Lưu ý: `tools/explainer-video/core/audio/mix_master.py` đã được vá cục bộ
 > (`uniform_filter1d` thay `np.convolve`, thêm `--bgm-file` và `--duck-db`).
 > Xoá cache một beat: xoá `build/voice/<ID>.*` rồi chạy lại `build/tts.py`.
+
+## Bản Vintage Engraving Collage (style variant)
+
+Dựng bằng skill `lemo-opuscar`, style `vintage-collage` (`tools/lemo-opuscar/styles/vintage-collage/STYLE.md`).
+Giữ nguyên kịch bản, số liệu, nguồn, lời bình và nhạc nền của bản chính; hình ảnh đổi hoàn toàn sang giấy xé,
+bản khắc copperplate, phiếu chữ máy đánh chữ, tem/phiếu giấy. **Không dùng scan hay ảnh AI** — mọi "bản in"
+được sinh bằng code (`film-vintage-collage/bake.py`: đường khắc có độ dày theo sắc độ, mép xé fractal, vân giấy)
+để giữ quy tắc "hình ảnh vẽ 100% bằng code" của dự án.
+
+```bash
+python film-vintage-collage/bake.py          # sprite → film-vintage-collage/parts/ (nếu chưa có)
+python build/foley_vintage.py                # foley giấy → out/vintage/foley.wav
+node build/snap-vintage.mjs --frac 0.8       # QA stills → out/qa-vintage/
+
+node tools/explainer-video/core/render/render-video.mjs film-vintage-collage/index.html \
+  --aspect 16:9 --fps 20 --duration 279.608 --out out/vintage/raw.mp4
+
+FF="C:/Program Files/File Converter/ffmpeg.exe"   # ffmpeg 7+ có trong PATH
+"$FF" -y -i out/ban-co-biet-2026-vi.mp4 -vn -ac 2 -ar 48000 out/vintage/base.wav
+"$FF" -y -i out/vintage/base.wav -i out/vintage/foley.wav \
+  -filter_complex "[0:a]volume=0.94[a];[1:a]volume=0.34[f];[a][f]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.87:level=false" \
+  out/vintage/audio_mix.wav
+"$FF" -y -i out/vintage/raw.mp4 -i out/vintage/audio_mix.wav \
+  -filter_complex "[0:v]setpts=PTS/1.5,fps=30,noise=alls=3:allf=t+u[v]" -map "[v]" -map 1:a \
+  -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart \
+  -shortest out/ban-co-biet-2026-vi-vintage-collage.mp4
+```
+
+- Chi tiết hướng xử lý: [`film-vintage-collage/TREATMENT.md`](film-vintage-collage/TREATMENT.md).
+- Footer nguồn từng slide và dòng credit "Làm mới cho năm 2026 bởi Evotek · Lời bình tiếng Việt, hình ảnh vẽ
+  100% bằng code" được giữ nguyên; không có dòng "Lấy cảm hứng từ…".
+- File scratch trong `out/vintage/` (`*.wav`, `raw.mp4`) và `out/qa-vintage/` đã git-ignore; sprite trong
+  `film-vintage-collage/parts/` được track để render lại không cần bake.
 
 ## Ghi chú sản xuất
 

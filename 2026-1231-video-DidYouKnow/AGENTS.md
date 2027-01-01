@@ -6,16 +6,23 @@ Codex, Cursor, …) should follow these.
 ## Project
 
 Vietnamese ~3-minute "Did You Know? 2026" motion-graphics video for the Evotek New Year Party.
-Deliverable: `out/ban-co-biet-2026-vi*.mp4`. All visuals are drawn 100% in code (Canvas 2D in
-`film/index.html`); no stock footage, no AI-generated images/video.
+Deliverables: `out/ban-co-biet-2026-vi.mp4` (main cut, `film/index.html`) and the style variant
+`out/ban-co-biet-2026-vi-vintage-collage.mp4` (Vintage Engraving Collage, `film-vintage-collage/index.html`
++ procedural sprites baked by `film-vintage-collage/bake.py`, same script/timeline/sources/audio master).
+All visuals are drawn 100% in code (Canvas 2D, procedural sprites); no stock footage, no AI-generated images/video.
 
 ## Agent skills — project-only, universal path
 
 - Skills live **only** in this repo at `.agents/skills/` (cross-agent convention, also discovered by ZCode).
   Do **not** install skills to `~/.zcode/skills`, `~/.agents/skills`, `~/.claude/...` or other global locations.
 - Installed packs: `rea-video`, `explainer-video`, plus motion-skills (`animated-infographic`,
-  `animation-principles`, `chart-animation`, `javascript-animation`, `motion-art-direction`, `remotion-video`).
-- Their engines are vendored under `tools/` (`tools/explainer-video`, `tools/rea-video`, `tools/motion-skills`).
+  `animation-principles`, `chart-animation`, `javascript-animation`, `motion-art-direction`, `remotion-video`),
+  and `lemo-opuscar` (<https://github.com/lemomo-ai/lemo-opuscar>).
+- Their engines are vendored under `tools/` (`tools/explainer-video`, `tools/rea-video`, `tools/motion-skills`,
+  `tools/lemo-opuscar`).
+- `lemo-opuscar`'s library is vendored at `tools/lemo-opuscar` (lean copy: guides, `core/`, `styles/*/STYLE.md`,
+  and the `vintage-collage` demo; no `.git`, `styleboard`, or other demos/poster images). Point the skill at it with
+  `LEMO_OPUSCAR_HOME="$PWD/tools/lemo-opuscar"` — never let `setup.sh` clone into `~/lemo-opuscar`.
 - When adding a new skill, vendor it under `tools/` and copy the skill folder into `.agents/skills/`.
 
 ## Video preferences (do not regress these)
@@ -59,6 +66,19 @@ ffmpeg -y -i out/ban-co-biet-2026-vi.raw.mp4 -vf "setpts=PTS/1.5" -af "atempo=1.
 
 Natural timeline duration is ≈279.6 s → final ≈186.4 s (3:06) at 30 fps.
 
+Vintage Engraving Collage variant:
+
+```bash
+python film-vintage-collage/bake.py          # procedural sprites -> film-vintage-collage/parts/
+python build/foley_vintage.py                # paper foley -> out/vintage/foley.wav
+node tools/explainer-video/core/render/render-video.mjs film-vintage-collage/index.html \
+  --aspect 16:9 --fps 20 --duration 279.608 --out out/vintage/raw.mp4   # needs ffmpeg on PATH
+# mix foley onto the existing 1.5x audio master of out/ban-co-biet-2026-vi.mp4, then speed raw 1.5x and mux
+# (exact ffmpeg commands in README.md → "Bản Vintage Engraving Collage")
+```
+
+QA stills for the variant: `node build/snap-vintage.mjs --frac 0.8` → `out/qa-vintage/`.
+
 ## Known gotchas
 
 - `tools/explainer-video/core/audio/mix_master.py` is locally patched: fast `uniform_filter1d` ducking,
@@ -66,3 +86,10 @@ Natural timeline duration is ≈279.6 s → final ≈186.4 s (3:06) at 30 fps.
 - edge-tts frequently returns WebSocket error 1006; Google TTS is primary and works reliably.
 - Always pass `--voice-offset 0` to `mix_master.py` — `voice.wav` is already aligned to the timeline.
 - Render at 20 fps and speed 1.5× so the final output lands on exact 30 fps.
+- `film-vintage-collage/bake.py` and `build/foley_vintage.py` use only **numpy + Pillow** (the default Python 3.13
+  here has no scipy); keep them scipy-free.
+- `render-video.mjs` spawns bare `ffmpeg`, which is not on the default Git Bash PATH. On this machine ffmpeg 7.1 is at
+  `C:/Program Files/File Converter/ffmpeg.exe` — prepend that folder to `PATH` (or use its absolute path for the
+  final encode) when rendering.
+- The lemo-opuscar library's own `.venv`/Chromium tier is not installed and not needed: the variant renders through
+  `tools/explainer-video` (`npm install` done; uses system Chrome/Edge via `playwright-core`).
