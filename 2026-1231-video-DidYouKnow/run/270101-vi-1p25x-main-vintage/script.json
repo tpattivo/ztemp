@@ -18,7 +18,37 @@
   {
    "id": "B2",
    "scene": "devices",
-   "text": "Năm 1984, thế giới chỉ có khoảng một nghìn thiết bị kết nối mạng. Năm 1992: một triệu. Năm 2008: một tỷ. Còn hôm nay, hơn hai mươi tỷ thiết bị đang kết nối, và gần ba phần tư dân số thế giới đã lên mạng. Nhưng vẫn còn hai phẩy hai tỷ người chưa từng chạm tới internet.",
+   "text": "Năm 1984, thế giới chỉ có khoảng một nghìn thiết bị kết nối mạng.",
+   "gap": 0.22
+  },
+  {
+   "id": "B2b",
+   "scene": "devices",
+   "text": "Năm 1992: một triệu.",
+   "gap": 0.22
+  },
+  {
+   "id": "B2c",
+   "scene": "devices",
+   "text": "Năm 2008: một tỷ.",
+   "gap": 0.22
+  },
+  {
+   "id": "B2d",
+   "scene": "devices",
+   "text": "Còn hôm nay, hơn hai mươi tỷ thiết bị đang kết nối,",
+   "gap": 0.18
+  },
+  {
+   "id": "B2e",
+   "scene": "devices",
+   "text": "Và gần ba phần tư dân số thế giới đã lên mạng.",
+   "gap": 0.22
+  },
+  {
+   "id": "B2f",
+   "scene": "devices",
+   "text": "Nhưng vẫn còn hai phẩy hai tỷ người chưa từng chạm tới internet.",
    "gap": 0.5
   },
   {
@@ -84,7 +114,13 @@
   {
    "id": "B11",
    "scene": "live",
-   "text": "Trong lúc video này đang trình chiếu, đã có hàng nghìn giờ video được tải lên YouTube, gần năm trăm chuyến xe robot chở khách trên đường, và hàng triệu câu hỏi được gửi tới các trợ lý AI. Bạn vừa sống qua vài giây của tương lai.",
+   "text": "Trong lúc video này đang trình chiếu, đã có hàng nghìn giờ video được tải lên YouTube, gần năm trăm chuyến xe robot chở khách trên đường, và hàng triệu câu hỏi được gửi tới các trợ lý AI.",
+   "gap": 0.55
+  },
+  {
+   "id": "B11b",
+   "scene": "live",
+   "text": "Bạn vừa sống qua vài giây của tương lai.",
    "gap": 0.6
   },
   {
@@ -102,7 +138,7 @@
   {
    "id": "B14",
    "scene": "outro",
-   "text": "Chúc mừng năm mới! Evotek. New Year Party 2026.",
+   "text": "Chúc mừng năm mới! Evotek. New Year Party 2027.",
    "gap": 0.5
   },
   {

@@ -1,0 +1,40 @@
+{
+ "id": "270102-vi-1p25x-vintage",
+ "description": "Bạn Có Biết? 2026 — tiếng Việt, 1,25×, bản Vintage Engraving Collage (tách riêng)",
+ "created": "2027-01-02",
+ "lang": "vi-VN",
+ "voice": "vi-VN-Chirp3-HD-Callirrhoe",
+ "voice_fallback": "vi-VN-Neural2-A",
+ "tts_engine": "google",
+ "edge_voice": "vi-VN-HoaiMyNeural",
+ "rate": "1.0",
+ "speed": 1.25,
+ "target_duration_s": 222.9,
+ "pronounce": {
+  "AI": "Ây Ai"
+ },
+ "music": {
+  "bpm": 120,
+  "bgm_gain": 0.62,
+  "duck_db": -6.5
+ },
+ "cuts": [
+  "vintage-collage"
+ ],
+ "output": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "preview": {
+  "natural_fps": 12,
+  "scale": 0.444
+ },
+ "subtitle_name": "did-you-know-2026.vi.srt",
+ "deliverables": {
+  "vintage-collage": "ban-co-biet-2026-vi-vintage-collage.mp4"
+ },
+ "posters": {
+  "vintage-collage": "poster-vintage-collage.jpg"
+ }
+}

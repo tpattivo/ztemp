@@ -486,6 +486,11 @@ function slapState(tt, t0) {
 /* ---------- source map (same as film/index.html) ---------- */
 const SOURCE = {
   B2: 'ITU Facts and Figures 2025 · itu.int/itu-d/reports/statistics/facts-figures-2025',
+  B2b: 'ITU Facts and Figures 2025 · itu.int/itu-d/reports/statistics/facts-figures-2025',
+  B2c: 'ITU Facts and Figures 2025 · itu.int/itu-d/reports/statistics/facts-figures-2025',
+  B2d: 'ITU Facts and Figures 2025 · itu.int/itu-d/reports/statistics/facts-figures-2025',
+  B2e: 'ITU Facts and Figures 2025 · itu.int/itu-d/reports/statistics/facts-figures-2025',
+  B2f: 'ITU Facts and Figures 2025 · itu.int/itu-d/reports/statistics/facts-figures-2025',
   B3: 'Did You Know? (Shift Happens) · Wikipedia – ChatGPT (2026) · Stanford AI Index 2026',
   B4: 'Stanford AI Index Report 2026 · hai.stanford.edu/ai-index/2026-ai-index-report',
   B4b: 'Stanford AI Index Report 2025 & 2026 · hai.stanford.edu/ai-index',
@@ -497,6 +502,7 @@ const SOURCE = {
   B9: 'IEA – Energy and AI (2025) · iea.org/reports/energy-and-ai',
   B10: 'WEF – Future of Jobs Report 2025 · Stanford AI Index Report 2026',
   B11: 'Wikipedia – YouTube & Waymo · ước lượng từ 500 giờ/phút và 925.000 chuyến/tuần',
+  B11b: 'Wikipedia – YouTube & Waymo · ước lượng từ 500 giờ/phút và 925.000 chuyến/tuần',
 };
 const DARK_SCENES = new Set(['hook', 'capabilities', 'investment', 'waymo', 'energy', 'meaning', 'outro']);
 
@@ -572,7 +578,7 @@ scenes.title = (t, tt, b) => {
   if (g) drawSprite(SP.globe, g.x + jitter(3, tt).dx, g.y + jitter(3, tt).dy, { w: 360, h: 360, rot: 0.06, lift: g.lift });
   // kicker
   const kst = slideIn(tt, t0 + 0.35, .45, 0, 140, 0, -90);
-  if (kst) drawSlip('EVOTEK · NEW YEAR PARTY 2026', 960, kst.y, { family: 'mono', size: 27, weight: 600, ls: 2.4, align: 'center', pad: 20, lift: kst.lift, paper: PAL.card, seed: 11 });
+  if (kst) drawSlip('EVOTEK · NEW YEAR PARTY 2027', 960, kst.y, { family: 'mono', size: 27, weight: 600, ls: 2.4, align: 'center', pad: 20, lift: kst.lift, paper: PAL.card, seed: 11 });
   // ransom title, one letter per sixteenth-ish
   drawRansom('BẠN CÓ BIẾT?', 960, 392, t, tt, t0 + 0.55, { size: 92, step: 0.115, seed: 4 });
   // 2026 big plate slap
@@ -620,33 +626,41 @@ scenes.hook = (t, tt, b) => {
 };
 
 /* B2 · devices */
+const DEV_SPLIT = ['B2', 'B2b', 'B2c', 'B2d', 'B2e', 'B2f'];
 scenes.devices = (t, tt, b) => {
   lightBg();
-  const t84 = W_(b, 'Năm', 0, .02), t92 = W_(b, 'Năm', 1, .16), t08 = W_(b, 'Năm', 2, .30),
-    tNow = W_(b, 'Còn', 0, .46), t73 = W_(b, 'gần', 0, .70), t22 = W_(b, 'Nhưng', 0, .86);
-  const phases = [t84, t92, t08, tNow, t73, t22, b.end + 1];
-  let ph = 0; for (let i = 0; i < 6; i++) if (t >= phases[i]) ph = i;
-  const lt = tt - phases[ph];
+  const split = TL.beats.some(x => x.id === 'B2b');
+  let ph = 0, phases = null;
+  if (split) {
+    ph = Math.max(0, DEV_SPLIT.indexOf(b.id));
+  } else {
+    const t84 = W_(b, 'Năm', 0, .02), t92 = W_(b, 'Năm', 1, .16), t08 = W_(b, 'Năm', 2, .30),
+      tNow = W_(b, 'Còn', 0, .46), t73 = W_(b, 'gần', 0, .70), t22 = W_(b, 'Nhưng', 0, .86);
+    phases = [t84, t92, t08, tNow, t73, t22, b.end + 1];
+    for (let i = 0; i < 6; i++) if (t >= phases[i]) ph = i;
+  }
+  const t0 = split ? b.start : phases[ph];
+  const tNext = split ? b.end : phases[ph + 1];
+  const lt = tt - t0;
   kicker('THIẾT BỊ KẾT NỐI MẠNG', tt, b.start + 0.12, false);
   // accent sheets per phase
-  const acc = slideIn(tt, phases[ph], .45, 380, 760, -300, 120, { rot: -0.08 });
+  const acc = slideIn(tt, t0, .45, 380, 760, -300, 120, { rot: -0.08 });
   if (acc) sheet(ph % 2 ? 'torn_teal_disc' : 'torn_ochre_disc', acc.x, acc.y, 520, 520, acc.rot, 1, acc.lift);
   if (ph <= 3) {
     const vals = [1000, 1000000, 1000000000, 20000000000];
     const yrs = ['1984', '1992', '2008', 'HÔM NAY'];
-    const from = ph === 0 ? 0 : vals[ph - 1];
-    const dur = Math.min(2.4, (phases[ph + 1] - phases[ph]) * 0.55);
-    const v = ph === 0 ? count(tt, phases[ph], .7, 1000) : count(tt, phases[ph], dur, vals[ph], ph === 3 ? 1000000000 : vals[ph - 1]);
+    const dur = Math.min(2.4, (tNext - t0) * 0.55);
+    const v = ph === 0 ? count(tt, t0, .7, 1000) : count(tt, t0, dur, vals[ph], ph === 3 ? 1000000000 : vals[ph - 1]);
     // year slip
-    const ys = slideIn(tt, phases[ph], .4, 380, 300, -360, 0, { rot: -0.01 });
+    const ys = slideIn(tt, t0, .4, 380, 300, -360, 0, { rot: -0.01 });
     if (ys) drawSlip(yrs[ph], ys.x, ys.y, { family: 'serif', weight: 900, size: ph === 3 ? 96 : 104, paper: ph === 3 ? PAL.ochre : PAL.card, color: ph === 3 ? PAL.card : PAL.ink, pad: 26, align: 'center', rot: -0.01, lift: ys.lift, seed: 50 + ph });
     // big number plate
-    const np = dropIn(tt, phases[ph] + 0.06, 390, 480, 130, { rot: 0.012 });
+    const np = dropIn(tt, t0 + 0.06, 390, 480, 130, { rot: 0.012 });
     if (np) drawPlate(fmt(v) + (ph === 3 ? '+' : ''), np.x, np.y, { w: 680, h: 180, paper: PAL.card, size: ph === 3 ? 86 : 92, color: PAL.ink, rot: 0.008, lift: np.lift, seed: 60, key: 'num' + ph });
-    const lbl = slideIn(tt, phases[ph] + 0.18, .4, 390, 586, 0, 70);
+    const lbl = slideIn(tt, t0 + 0.18, .4, 390, 586, 0, 70);
     if (lbl) drawSlip(ph === 3 ? 'thiết bị đang kết nối' : 'thiết bị kết nối mạng', lbl.x, lbl.y, { family: 'serif', italic: true, weight: 700, size: 38, paper: PAL.card, color: PAL.ink, align: 'center', pad: 18, lift: lbl.lift, seed: 70 });
     // engraved dot grid panel on right
-    const pA = slideIn(tt, phases[ph] + 0.1, .5, 1380, 560, 500, 30, { rot: 0.01 });
+    const pA = slideIn(tt, t0 + 0.1, .5, 1380, 560, 500, 30, { rot: 0.01 });
     if (pA) {
       const px = pA.x - 440, py = pA.y - 250, pw = 880, phh = 500;
       cutCard(px, py, pw, phh, PAL.card);
@@ -667,28 +681,28 @@ scenes.devices = (t, tt, b) => {
       }
       ctx.restore();
       if (ph === 3) {
-        const gl = slideIn(tt, phases[ph] + 0.7, .5, px + pw - 130, py - 40, 180, 0, { rot: 0.05 });
+        const gl = slideIn(tt, t0 + 0.7, .5, px + pw - 130, py - 40, 180, 0, { rot: 0.05 });
         if (gl) drawSprite(SP.globe, gl.x, gl.y, { w: 210, h: 210, rot: 0.05, lift: gl.lift });
       }
     }
   } else if (ph === 4) {
     // 73% ring
-    const sl = slideIn(tt, phases[4] + 0.05, .5, 520, 560, -520, 0, { rot: -0.02 });
+    const sl = slideIn(tt, t0 + 0.05, .5, 520, 560, -520, 0, { rot: -0.02 });
     if (sl) engRing(sl.x, sl.y, 230, 0.73 * ease(clamp(lt / 1.4)), tt, { thick: 62 });
     if (sl) drawPlate('73%', sl.x, sl.y, { w: 290, h: 140, paper: PAL.card, size: 96, color: PAL.ink, seed: 80, key: 'ring73' });
-    const r1 = slideIn(tt, phases[4] + 0.25, .45, 1250, 490, 460, 0, { rot: 0.01 });
+    const r1 = slideIn(tt, t0 + 0.25, .45, 1250, 490, 460, 0, { rot: 0.01 });
     if (r1) drawSlip('gần 3/4 dân số thế giới', r1.x, r1.y, { family: 'serif', weight: 900, size: 62, paper: PAL.card, color: PAL.ink, align: 'center', pad: 26, lift: r1.lift, seed: 81 });
-    const r2 = slideIn(tt, phases[4] + 0.45, .45, 1250, 610, 460, 0, { rot: -0.012 });
+    const r2 = slideIn(tt, t0 + 0.45, .45, 1250, 610, 460, 0, { rot: -0.012 });
     if (r2) drawSlip('đã lên mạng', r2.x, r2.y, { family: 'serif', italic: true, weight: 800, size: 68, paper: PAL.mustard, color: PAL.ink, align: 'center', pad: 26, lift: r2.lift, seed: 82 });
   } else {
     // 2,2 tỷ
-    const sl = slideIn(tt, phases[5] + 0.05, .45, 470, 560, -420, 0);
+    const sl = slideIn(tt, t0 + 0.05, .45, 470, 560, -420, 0);
     if (sl) { engRing(sl.x, sl.y, 230, 0.73, tt, { thick: 62, alpha: 0.5 }); drawPlate('73%', sl.x, sl.y, { w: 290, h: 140, paper: PAL.card, size: 96, color: PAL.ink, alpha: 0.5, seed: 80, key: 'ring73' }); }
-    const np = dropIn(tt, phases[5] + 0.1, 1320, 430, 150, { rot: 0.012 });
+    const np = dropIn(tt, t0 + 0.1, 1320, 430, 150, { rot: 0.012 });
     if (np) drawPlate('2,2 TỶ', np.x, np.y, { w: 560, h: 190, paper: PAL.card, size: 132, color: PAL.ochre, rot: 0.01, lift: np.lift, seed: 83 });
-    const r1 = slideIn(tt, phases[5] + 0.3, .45, 1320, 590, 0, 90);
+    const r1 = slideIn(tt, t0 + 0.3, .45, 1320, 590, 0, 90);
     if (r1) drawSlip('người vẫn chưa', r1.x, r1.y, { family: 'serif', italic: true, weight: 800, size: 60, paper: PAL.card, color: PAL.ink, align: 'center', pad: 24, lift: r1.lift, seed: 84 });
-    const r2 = slideIn(tt, phases[5] + 0.5, .45, 1320, 690, 0, 90);
+    const r2 = slideIn(tt, t0 + 0.5, .45, 1320, 690, 0, 90);
     if (r2) drawSlip('chạm tới internet', r2.x, r2.y, { family: 'serif', italic: true, weight: 800, size: 60, paper: PAL.mustard, color: PAL.ink, align: 'center', pad: 24, lift: r2.lift, seed: 85 });
   }
 };
@@ -925,9 +939,9 @@ scenes.benchmarks = (t, tt, b) => {
     const cA = slideIn(tt, t2 + 0.25, .55, 1390, 520, 340, 40, { rot: 0.01 });
     if (cA) {
       const prog = ease(clamp((tt - t2) / 1.6));
-      engCurve(990, 350, 780, 420, prog, u => 1 - Math.exp(-u * 3.6), { color: PAL.ochre });
-      drawSlip('GPT-3.5 level · 11/2022', 1050, 800, { family: 'mono', size: 24, weight: 600, paper: PAL.card, color: PAL.ink, pad: 12, seed: 189 });
-      drawSlip('10/2024', 1640, 800, { family: 'mono', size: 24, weight: 600, paper: PAL.card, color: PAL.ink, pad: 12, seed: 190 });
+      engCurve(990, 350, 780, 420, prog, u => Math.exp(-u * 4.2), { color: PAL.ochre });
+      drawSlip('GPT-3.5 level · 11/2022', 1200, 800, { family: 'mono', size: 24, weight: 600, paper: PAL.card, color: PAL.ink, pad: 12, seed: 189 });
+      drawSlip('10/2024', 1650, 800, { family: 'mono', size: 24, weight: 600, paper: PAL.card, color: PAL.ink, pad: 12, seed: 190 });
     }
     const l = slideIn(tt, t2 + 0.5, .4, 510, 620, 0, 90);
     if (l) drawSlip('chi phí giảm hơn 280 lần chỉ trong 2 năm', l.x + 60, l.y, { family: 'mono', size: 27, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 16, lift: l.lift, seed: 191 });
@@ -961,8 +975,10 @@ scenes.investment = (t, tt, b) => {
     if (np) drawPlate('285,9', np.x, np.y, { w: 590, h: 240, paper: PAL.card, size: 178, color: PAL.ochre, rot: -0.012, lift: np.lift, seed: 200 });
     const t1s = slideIn(tt, t0 + 0.2, .4, 260, 490, 0, 80);
     if (t1s) drawSlip('TỶ USD', t1s.x, t1s.y, { family: 'serif', weight: 900, size: 68, paper: PAL.mustard, color: PAL.ink, align: 'center', pad: 24, ls: 2, lift: t1s.lift, seed: 201 });
-    const sub = slideIn(tt, t0 + 0.4, .4, 430, 610, 0, 80);
-    if (sub) drawSlip('đầu tư vào AI tại Mỹ · gấp hơn 23 lần Trung Quốc', sub.x, sub.y, { family: 'mono', size: 30, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 18, lift: sub.lift, seed: 202 });
+    const sub1 = slideIn(tt, t0 + 0.4, .4, 430, 610, 0, 80);
+    if (sub1) drawSlip('đầu tư vào AI tại Mỹ', sub1.x, sub1.y, { family: 'mono', size: 32, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 16, lift: sub1.lift, seed: 202 });
+    const sub2 = slideIn(tt, t0 + 0.52, .4, 430, 678, 0, 80);
+    if (sub2) drawSlip('gấp hơn 23 lần Trung Quốc', sub2.x, sub2.y, { family: 'mono', size: 28, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 14, lift: sub2.lift, seed: 206 });
     const bars = slideIn(tt, t0 + 0.25, .5, 1300, 520, 460, 0, { rot: 0.008 });
     if (bars) {
       const p = ease(clamp((tt - t0 - 0.25) / 1.3));
@@ -1281,18 +1297,20 @@ scenes.jobs = (t, tt, b) => {
 /* B11 · live */
 scenes.live = (t, tt, b) => {
   lightBg();
-  const t0 = b.start, tEnd = W_(b, 'Bạn', 0, .86);
+  const split = TL.beats.some(x => x.id === 'B11b');
+  const t0 = b.start;
+  const tEndSplit = split ? b.end : W_(b, 'Bạn', 0, .86);
+  const revealNow = split ? (b.id === 'B11b') : (t >= tEndSplit);
   kicker('TRONG LÚC VIDEO NÀY ĐANG TRÌNH CHIẾU…', tt, t0 + 0.1, false);
-  const bg = slideIn(tt, t0 + 0.1, .5, 1620, 250, 320, -160, { rot: 0.06 });
-  if (bg) sheet('torn_mustard_disc', bg.x, bg.y, 300, 300, bg.rot, 1, bg.lift);
-  const p = clamp((tt - t0) / Math.max(1, (tEnd - t0)));
-  const rows = [
-    { sp: 'play', label: 'GIỜ VIDEO ĐƯỢC TẢI LÊN YOUTUBE', to: 2500, note: '≈ 500 giờ mỗi phút', col: PAL.ochre },
-    { sp: 'car', label: 'CHUYẾN XE ROBOT CHỞ KHÁCH · WAYMO', to: 480, note: '≈ 92 chuyến mỗi phút', col: PAL.teal },
-    { sp: 'chat', label: 'CÂU HỎI GỬI TỚI CÁC TRỢ LÝ AI', to: 3000000, note: 'hàng triệu', col: PAL.ink },
-  ];
-  const gone = t >= tEnd;
-  if (!gone) {
+  if (!revealNow) {
+    const bg = slideIn(tt, t0 + 0.1, .5, 1620, 250, 320, -160, { rot: 0.06 });
+    if (bg) sheet('torn_mustard_disc', bg.x, bg.y, 300, 300, bg.rot, 1, bg.lift);
+    const p = clamp((tt - t0) / Math.max(1, (tEndSplit - t0)));
+    const rows = [
+      { sp: 'play', label: 'GIỜ VIDEO ĐƯỢC TẢI LÊN YOUTUBE', to: 2500, note: '≈ 500 giờ mỗi phút', col: PAL.ochre },
+      { sp: 'car', label: 'CHUYẾN XE ROBOT CHỞ KHÁCH · WAYMO', to: 480, note: '≈ 92 chuyến mỗi phút', col: PAL.teal },
+      { sp: 'chat', label: 'CÂU HỎI GỬI TỚI CÁC TRỢ LÝ AI', to: 3000000, note: 'hàng triệu', col: PAL.ink },
+    ];
     rows.forEach((r, i) => {
       const tt0 = t0 + 0.12 + i * 0.16;
       const st = slideIn(tt, tt0, .42, 0, 0, -620, 0, { rot: -0.006 });
@@ -1306,9 +1324,10 @@ scenes.live = (t, tt, b) => {
       engBarH(230, y + 158, 1500, 22, p, { color: r.col });
     });
   } else {
-    const st = slapState(tt, tEnd);
+    const tR = split ? b.start : tEndSplit;
+    const st = slapState(tt, tR);
     if (st) drawPlate('BẠN VỪA SỐNG QUA', 960, 390 + st.dy, { w: 1520, h: 190, paper: PAL.ink, size: 92, color: PAL.card, rot: -0.006, lift: st.lift, seed: 300 });
-    const st2 = slapState(tt, tEnd + 0.18);
+    const st2 = slapState(tt, tR + 0.18);
     if (st2) drawPlate('VÀI GIÂY CỦA TƯƠNG LAI.', 960, 640 + st2.dy, { w: 1680, h: 190, paper: PAL.ochre, size: 104, color: PAL.card, rot: 0.008, lift: st2.lift, seed: 301 });
   }
 };
@@ -1429,7 +1448,7 @@ scenes.outro = (t, tt, b) => {
   const sp3 = slapState(tt, t0 + 0.86);
   if (sp3) drawPlate('2027', 960, 760 + sp3.dy, { w: 800, h: 240, paper: PAL.mustard, size: 190, color: PAL.ink, rot: -0.014, lift: sp3.lift, seed: 342, ls: 2 });
   const s4 = slideIn(tt, t0 + 1.6, .45, 960, 950, 0, 80);
-  if (s4) drawSlip('EVOTEK · NEW YEAR PARTY 2026', s4.x, s4.y, { family: 'mono', size: 34, weight: 700, paper: PAL.card, color: PAL.ink, align: 'center', pad: 18, ls: 2.4, lift: s4.lift, seed: 343 });
+  if (s4) drawSlip('EVOTEK · NEW YEAR PARTY 2027', s4.x, s4.y, { family: 'mono', size: 34, weight: 700, paper: PAL.card, color: PAL.ink, align: 'center', pad: 18, ls: 2.4, lift: s4.lift, seed: 343 });
 };
 
 /* B15 · credits */
@@ -1459,10 +1478,8 @@ scenes.credits = (t, tt, b) => {
     if (!st) return;
     drawSlip(s, st.x, st.y, { family: 'mono', size: 26, weight: 600, paper: PAL.card, color: PAL.ink, align: 'center', pad: 12, lift: st.lift, seed: 360 + i });
   });
-  const line = slideIn(tt, t0 + 1.4, .5, 960, 720, 0, 100, { rot: -0.006 });
-  if (line) drawPlate('Làm mới cho năm 2026 bởi Evotek · Lời bình tiếng Việt, hình ảnh vẽ 100% bằng code', line.x, line.y, { w: 1720, h: 96, paper: PAL.card, size: 34, weight: 700, color: PAL.ink, rot: -0.004, lift: line.lift, seed: 370, padX: 40 });
-  const note = slideIn(tt, t0 + 1.75, .5, 960, 808, 0, 80);
-  if (note) drawSlip('Con số mang tính minh hoạ cho buổi tiệc — xem SOURCES.md để tra cứu đầy đủ nguồn và ngày truy cập', note.x, note.y, { family: 'mono', size: 24, weight: 400, paper: PAL.card, color: PAL.ink, align: 'center', pad: 14, lift: note.lift, seed: 371 });
+  const line = slideIn(tt, t0 + 1.4, .5, 960, 740, 0, 100, { rot: -0.006 });
+  if (line) drawPlate('Cái video này cũm được làm bởi AI. Làm bằng code đó, xịn khum?', line.x, line.y, { w: 1640, h: 116, paper: PAL.card, size: 42, weight: 700, color: PAL.ink, rot: -0.004, lift: line.lift, seed: 370, padX: 40 });
   // seal pressed at the end
   const sealA = t0 + 2.9;
   if (tt >= sealA) {
@@ -1501,7 +1518,7 @@ function drawFooter(t, b) {
 
 /* ---------- transitions: paper seam sweep + whip ---------- */
 function seamTransition(t, b) {
-  if (b.start <= 0.001) return;
+  if (b.start <= 0.001 || /^B(2[b-f]|11b)$/.test(b.id)) return;
   const age = t - b.start;
   if (age < 0 || age > 0.32) return;
   const e = ease(age / 0.32);
@@ -1528,10 +1545,10 @@ function render(t) {
   const b = findBeat(t);
   const tt = Math.floor(t * 12 + 1e-6) / 12;     // pieces move on twos
   const cam = camFor(t, b);
-  // whip offset at beat entry
+  // whip offset at beat entry (not on continuation sub-beats)
   let wx = 0;
   const age = t - b.start;
-  if (b.start > 0.001 && age >= 0 && age < 0.28) wx = (1 - ease(age / 0.28)) * 190;
+  if (!/^B(2[b-f]|11b)$/.test(b.id) && b.start > 0.001 && age >= 0 && age < 0.28) wx = (1 - ease(age / 0.28)) * 190;
   ctx.save();
   ctx.translate(W / 2 + wx, H / 2);
   ctx.scale(cam.z, cam.z);

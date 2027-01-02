@@ -61,6 +61,5 @@ Script: `ffmpeg -i` / `ffprobe` on the finals shows `run.json` `output` width/he
 `target_duration_s`, H.264 + AAC; loudness
 (`ffmpeg -i <mp4> -vn -af loudnorm=I=-14:TP=-1.2:print_format=summary -f null -`) reports ≈−14 LUFS integrated
 and true peak ≤ −1 dBTP. Person: watch the first 30 s and the last 30 s of each cut, confirm the source
-evidence and the credit line "Làm mới cho năm 2026 bởi Evotek · Lời bình tiếng Việt, hình ảnh vẽ 100% bằng code"
-are intact and no "Lấy cảm hứng từ…" line exists. Write `run/<id>/04_deliver/check.md` — first line `pass`
+evidence and the credit line "Cái video này cũm được làm bởi AI. Làm bằng code đó, xịn khum?" are intact and no "Lấy cảm hứng từ…" line exists. Write `run/<id>/04_deliver/check.md` — first line `pass`
 (or `fail: <why>`), then the measured numbers. Only a `pass` means the run is delivered.

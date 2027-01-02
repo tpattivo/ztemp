@@ -19,9 +19,9 @@ live only in `run/<id>/run.json`; contracts and scripts read them from there ins
 ## Credits wording
 
 - Do **not** include "Lấy cảm hứng từ …" / "inspired by …".
-- Keep the credit line for the film: "Làm mới cho năm 2026 bởi Evotek · Lời bình tiếng Việt, hình ảnh vẽ
-  100% bằng code" (in the credits scene of each cut; if a run changes language, the equivalent credit line
-  is still a required rule, not a free-text slot).
+- Keep the credit line for the film: "Cái video này cũm được làm bởi AI. Làm bằng code đó, xịn khum?"
+  (in the credits scene of each cut; if a run changes language, the equivalent credit line is still a
+  required rule, not a free-text slot).
 
 ## Sound
 

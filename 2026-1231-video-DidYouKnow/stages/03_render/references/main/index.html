@@ -165,7 +165,7 @@ const scenes = {};
 scenes.title = (t, b) => {
   bgPaper(); qmarks(t, 1);
   const kick = ap(t, b.start + .35, .5);
-  T('EVOTEK · NEW YEAR PARTY 2026', W / 2, 250, { size: 30, weight: 700, color: C.gray, align: 'center', ls: 6, alpha: kick * .9 });
+  T('EVOTEK · NEW YEAR PARTY 2027', W / 2, 250, { size: 30, weight: 700, color: C.gray, align: 'center', ls: 6, alpha: kick * .9 });
   const p1 = clamp((t - (b.start + .5)) / .35), e1 = ease(p1);
   if (p1 > 0) {
     R(W / 2 - 470 * e1, 468, 940 * e1, 22, C.red);
@@ -208,15 +208,25 @@ scenes.hook = (t, b) => {
   stamp('tăng trưởng theo cấp số nhân', W / 2, 730, t, tC, { size: 92, weight: 800, color: C.white, align: 'center', ls: -1 });
 };
 
+const DEV_SPLIT = ['B2', 'B2b', 'B2c', 'B2d', 'B2e', 'B2f'];
 scenes.devices = (t, b) => {
   bgPaper();
   head(ctx, 'THIẾT BỊ KẾT NỐI MẠNG');
-  const t84 = W_(b, 'Năm', 0, .02), t92 = W_(b, 'Năm', 1, .16), t08 = W_(b, 'Năm', 2, .30),
-    tNow = W_(b, 'Còn', 0, .46), t73 = W_(b, 'gần', 0, .70), t22 = W_(b, 'Nhưng', 0, .86);
-  const phases = [[t84, t92], [t92, t08], [t08, tNow], [tNow, t73], [t73, t22], [t22, b.end + 1]];
-  let ph = 0; for (let i = 0; i < phases.length; i++) if (t >= phases[i][0]) ph = i;
-  const lt = t - phases[ph][0];
-  const exit = i => outAp(t, phases[i][1], .22);
+  const split = TL.beats.some(x => x.id === 'B2b');
+  let ph = 0, phases = null;
+  if (split) {
+    ph = Math.max(0, DEV_SPLIT.indexOf(b.id));
+  } else {
+    const t84 = W_(b, 'Năm', 0, .02), t92 = W_(b, 'Năm', 1, .16), t08 = W_(b, 'Năm', 2, .30),
+      tNow = W_(b, 'Còn', 0, .46), t73 = W_(b, 'gần', 0, .70), t22 = W_(b, 'Nhưng', 0, .86);
+    phases = [[t84, t92], [t92, t08], [t08, tNow], [tNow, t73], [t73, t22], [t22, b.end + 1]];
+    for (let i = 0; i < phases.length; i++) if (t >= phases[i][0]) ph = i;
+  }
+  const phStart = split ? b.start : phases[ph];
+  const phEnd = split ? b.end : phases[ph + 1];
+  const phDur = Math.max(.2, phEnd - phStart);
+  const lt = t - phStart;
+  const exit = i => split ? 1 : outAp(t, phases[i][1], .22);
 
   // dot field background (right side)
   if (ph <= 3) {
@@ -235,18 +245,16 @@ scenes.devices = (t, b) => {
     ctx.restore();
   }
   const year = ['1984', '1992', '2008', 'HÔM NAY', 'GẦN 3/4', 'CÒN 2,2 TỶ'][ph];
-  const numFrom = [0, 0, 0, 0, 0, 0][ph];
   const val = ph === 0 ? 1000 : ph === 1 ? 1000000 : ph === 2 ? 1000000000 : ph === 3 ? 20000000000 : 0;
-  const lvl = [0.08, 0.26, 0.42, 0.6, 0.74, 0.88][ph];
-  const fade = exit(ph) * (1 - ap(t, phases[ph][0] + (ph === 5 ? 0 : 0), 0.2) * 0);
+  const fade = split ? ap(t, phStart, .18) : exit(ph);
   if (ph <= 3) {
     const pop = lerp(1.16, 1, ease(clamp(lt / .3)));
     T(year, 120, 400, { size: ph === 3 ? 150 : 210, weight: 900, color: ph === 3 ? C.red : C.ink, alpha: fade, scale: pop, ls: -5 });
-    const cnt = countUp(lt, .05, Math.max(.8, (phases[ph][1] - phases[ph][0]) * .55), 0, val);
+    const cnt = countUp(lt, .05, Math.max(.8, phDur * (split ? .62 : .55)), 0, val);
     T(fmt(cnt), 120, 640, { size: 150, weight: 900, color: C.red, alpha: fade, ls: -4 });
     T(ph === 3 ? 'thiết bị đang kết nối' : 'thiết bị kết nối mạng', 124, 710, { size: 44, weight: 700, color: C.mid, alpha: fade });
     // progress meter line
-    const m = ease(clamp(lt / (phases[ph][1] - phases[ph][0]) * .9));
+    const m = ease(clamp(lt / phDur * .9));
     R(124, 770, 690, 8, '#C9C7BF', fade);
     R(124, 770, 690 * m, 8, C.ink, fade);
   } else if (ph === 4) {
@@ -475,18 +483,31 @@ scenes.benchmarks = (t, b) => {
     T('từ 12% lên 66% chỉ trong một năm', 200, 800, { size: 46, weight: 700, color: C.mid, alpha: ap(t, t1 + .5) });
   } else if (t < t3) {
     bgDark(t, .12); head(ctx, 'CHI PHÍ SUY LUẬN · MÔ HÌNH CỠ GPT-3.5', C.gray, true);
-    T('−280×', W / 2, 500, { size: 300, weight: 900, color: C.red, align: 'center', ls: -8, alpha: ap(t, t2, .3), scale: lerp(1.1, 1, ap(t, t2, .4)) });
-    T('chi phí giảm hơn 280 lần chỉ trong 2 năm', W / 2, 640, { size: 56, weight: 800, color: C.white, align: 'center', alpha: ap(t, t2 + .4) });
-    // falling curve
-    ctx.save(); ctx.strokeStyle = C.red; ctx.lineWidth = 8; ctx.beginPath();
-    const prog = ease(clamp((t - t2) / 1.2));
+    T('−280×', W / 2, 470, { size: 300, weight: 900, color: C.red, align: 'center', ls: -8, alpha: ap(t, t2, .3), scale: lerp(1.1, 1, ap(t, t2, .4)) });
+    T('chi phí giảm hơn 280 lần chỉ trong 2 năm', W / 2, 610, { size: 56, weight: 800, color: C.white, align: 'center', alpha: ap(t, t2 + .4) });
+    // falling cost curve: high on the left → low on the right
+    const bx = 360, by = 890, bw = 1200, bh = 210, prog = ease(clamp((t - t2) / 1.2));
+    const axA = ap(t, t2 + .15, .35);
+    Line(bx, by - bh - 14, bx, by, 'rgba(255,255,255,0.35)', 3, axA);
+    Line(bx, by, bx + bw + 26, by, 'rgba(255,255,255,0.35)', 3, axA);
+    for (let i = 1; i <= 4; i++) Line(bx, by - i * bh / 4, bx + bw, by - i * bh / 4, 'rgba(255,255,255,0.09)', 2, axA);
+    ctx.save(); ctx.strokeStyle = C.red; ctx.lineWidth = 9; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath();
+    let lastX = bx, lastY = by - bh;
     for (let i = 0; i <= 80 * prog; i++) {
-      const u = i / 80, x = 360 + u * 1200, y = 740 - Math.exp(-u * 3.4) * 0 + 0 + (1 - Math.exp(-u * 4.2)) * 190 - 60;
+      const u = i / 80, x = bx + u * bw, y = by - Math.exp(-u * 4.2) * bh;
       i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      lastX = x; lastY = y;
     }
     ctx.stroke(); ctx.restore();
-    T('GPT-3.5 level · 11/2022', 360, 900, { size: 30, weight: 600, color: C.gray, alpha: ap(t, t2 + .2) });
-    T('10/2024', 1480, 900, { size: 30, weight: 600, color: C.gray, alpha: ap(t, t2 + .8) });
+    if (prog > 0.04) {
+      const a = ap(t, t2 + .2, .3);
+      Circ(bx, by - bh, 11, C.white, a);
+      if (prog > .98) {
+        T('▼', lastX + 2, lastY - 26, { size: 48, weight: 900, color: C.red, align: 'center', alpha: ap(t, t2 + 1.15, .3) });
+      }
+    }
+    T('11/2022 · GPT-3.5 level', bx + 6, by + 40, { size: 30, weight: 600, color: C.gray, alpha: ap(t, t2 + .2) });
+    T('10/2024', bx + bw, by + 40, { size: 30, weight: 600, color: C.gray, align: 'right', alpha: ap(t, t2 + .8) });
   } else {
     bgPaper(); head(ctx, 'TỐC ĐỘ CỦA AI');
     const words = [['GIỎI HƠN.', C.ink, t3], ['NHANH HƠN.', C.ink, t3 + .3], ['RẺ HƠN.', C.red, t3 + .6]];
@@ -754,27 +775,33 @@ scenes.jobs = (t, b) => {
 
 scenes.live = (t, b) => {
   bgPaper();
-  const t0 = b.start, tEnd = W_(b, 'Bạn', 0, .86);
+  const split = TL.beats.some(x => x.id === 'B11b');
+  const t0 = b.start;
+  const revealNow = split ? (b.id === 'B11b') : (t >= W_(b, 'Bạn', 0, .86));
+  const tEnd = split ? b.end : W_(b, 'Bạn', 0, .86);
   head(ctx, 'TRONG LÚC VIDEO NÀY ĐANG TRÌNH CHIẾU…');
-  const p = clamp((t - t0) / Math.max(1, (tEnd - t0)));
-  const rows = [
-    { icon: 'YT', label: 'GIỜ VIDEO ĐƯỢC TẢI LÊN YOUTUBE', to: 2500, note: '≈ 500 giờ mỗi phút', col: C.red },
-    { icon: 'W', label: 'CHUYẾN XE ROBOT CHỞ KHÁCH · WAYMO', to: 480, note: '≈ 92 chuyến mỗi phút', col: C.ink },
-    { icon: 'AI', label: 'CÂU HỎI ĐƯỢC GỬI TỚI CÁC TRỢ LÝ AI', to: 3000000, note: 'hàng triệu', col: C.red },
-  ];
-  rows.forEach((r, i) => {
-    const y = 280 + i * 170, a = ap(t, t0 + i * .15, .3) * outAp(t, tEnd, .25);
-    R(120, y - 58, 110, 110, r.col, a);
-    T(r.icon, 175, y + 4, { size: 46, weight: 900, color: i === 1 ? C.white : C.white, align: 'center', alpha: a });
-    T(r.label, 280, y - 22, { size: 38, weight: 800, color: C.ink, alpha: a, ls: 0 });
-    const val = countUp(p, 0, 1, 0, r.to);
-    T(fmt(val) + '+', 280, y + 62, { size: 92, weight: 900, color: r.col, alpha: a, ls: -3 });
-    T(r.note, 1080, y + 50, { size: 34, weight: 600, color: C.gray, alpha: a });
-    R(280, y + 78, 1500, 4, '#D5D3CB', a);
-    R(280, y + 78, 1500 * p, 4, r.col, a);
-  });
-  if (t >= tEnd) {
-    const a = ap(t, tEnd, .3);
+  if (!revealNow) {
+    const p = clamp((t - t0) / Math.max(1, (tEnd - t0)));
+    const rows = [
+      { icon: 'YT', label: 'GIỜ VIDEO ĐƯỢC TẢI LÊN YOUTUBE', to: 2500, note: '≈ 500 giờ mỗi phút', col: C.red },
+      { icon: 'W', label: 'CHUYẾN XE ROBOT CHỞ KHÁCH · WAYMO', to: 480, note: '≈ 92 chuyến mỗi phút', col: C.ink },
+      { icon: 'AI', label: 'CÂU HỎI ĐƯỢC GỬI TỚI CÁC TRỢ LÝ AI', to: 3000000, note: 'hàng triệu', col: C.red },
+    ];
+    rows.forEach((r, i) => {
+      const a = ap(t, t0 + i * .15, .3) * (split ? 1 : outAp(t, tEnd, .25));
+      const y = 280 + i * 170;
+      R(120, y - 58, 110, 110, r.col, a);
+      T(r.icon, 175, y + 4, { size: 46, weight: 900, color: i === 1 ? C.white : C.white, align: 'center', alpha: a });
+      T(r.label, 280, y - 22, { size: 38, weight: 800, color: C.ink, alpha: a, ls: 0 });
+      const val = countUp(p, 0, 1, 0, r.to);
+      T(fmt(val) + '+', 280, y + 62, { size: 92, weight: 900, color: r.col, alpha: a, ls: -3 });
+      T(r.note, 1080, y + 50, { size: 34, weight: 600, color: C.gray, alpha: a });
+      R(280, y + 78, 1500, 4, '#D5D3CB', a);
+      R(280, y + 78, 1500 * p, 4, r.col, a);
+    });
+  } else {
+    const tR = split ? b.start : tEnd;
+    const a = ap(t, tR, .3);
     R(0, 280, W, 460, C.ink, a);
     T('BẠN VỪA SỐNG QUA', W / 2, 470, { size: 96, weight: 900, color: C.white, align: 'center', alpha: a, ls: 0 });
     T('VÀI GIÂY CỦA TƯƠNG LAI.', W / 2, 610, { size: 110, weight: 900, color: C.red, align: 'center', alpha: a, ls: -1 });
@@ -852,7 +879,7 @@ scenes.outro = (t, b) => {
   const a2 = ap(t, b.start + .5, .45);
   T('NĂM MỚI', W / 2, 560, { size: 170, weight: 900, color: C.red, align: 'center', alpha: a2, scale: lerp(1.12, 1, a2), ls: -2 });
   T('2027', W / 2, 800, { size: 210, weight: 900, color: C.white, align: 'center', alpha: a2, ls: -4 });
-  T('EVOTEK  ·  NEW YEAR PARTY 2026', W / 2, 930, { size: 40, weight: 700, color: '#B9B8B0', align: 'center', alpha: ap(t, b.start + 1.5, .5), ls: 6 });
+  T('EVOTEK  ·  NEW YEAR PARTY 2027', W / 2, 930, { size: 40, weight: 700, color: '#B9B8B0', align: 'center', alpha: ap(t, b.start + 1.5, .5), ls: 6 });
 };
 
 scenes.credits = (t, b) => {
@@ -871,13 +898,17 @@ scenes.credits = (t, b) => {
   ];
   src.forEach((s, i) => T(s, W / 2, 322 + i * 52, { size: 32, weight: 600, color: C.mid, align: 'center', alpha: ap(t, b.start + .4 + i * .1, .5), ls: 0 }));
   R(W / 2 - 380, 642, 760, 2, '#C9C7BF', a);
-  T('Làm mới cho năm 2026 bởi Evotek · Lời bình tiếng Việt, hình ảnh vẽ 100% bằng code', W / 2, 720, { size: 34, weight: 700, color: C.ink, align: 'center', alpha: ap(t, b.start + 1.1, .6), ls: 0 });
-  T('Con số mang tính minh hoạ cho buổi tiệc — xem SOURCES.md để tra cứu đầy đủ nguồn và ngày truy cập', W / 2, 800, { size: 24, weight: 500, color: '#8D8C85', align: 'center', alpha: ap(t, b.start + 1.5, .7), ls: 0 });
+  T('Cái video này cũm được làm bởi AI. Làm bằng code đó, xịn khum?', W / 2, 735, { size: 44, weight: 800, color: C.ink, align: 'center', alpha: ap(t, b.start + 1.1, .6), ls: 0 });
 };
 
 /* ---------- per-slide sources ---------- */
 const SOURCE = {
   B2: 'ITU Facts and Figures 2025 · itu.int/itu-d/reports/statistics/facts-figures-2025',
+  B2b: 'ITU Facts and Figures 2025 · itu.int/itu-d/reports/statistics/facts-figures-2025',
+  B2c: 'ITU Facts and Figures 2025 · itu.int/itu-d/reports/statistics/facts-figures-2025',
+  B2d: 'ITU Facts and Figures 2025 · itu.int/itu-d/reports/statistics/facts-figures-2025',
+  B2e: 'ITU Facts and Figures 2025 · itu.int/itu-d/reports/statistics/facts-figures-2025',
+  B2f: 'ITU Facts and Figures 2025 · itu.int/itu-d/reports/statistics/facts-figures-2025',
   B3: 'Did You Know? (Shift Happens) · Wikipedia – ChatGPT (2026) · Stanford AI Index 2026',
   B4: 'Stanford AI Index Report 2026 · hai.stanford.edu/ai-index/2026-ai-index-report',
   B4b: 'Stanford AI Index Report 2025 & 2026 · hai.stanford.edu/ai-index',
@@ -889,6 +920,7 @@ const SOURCE = {
   B9: 'IEA – Energy and AI (2025) · iea.org/reports/energy-and-ai',
   B10: 'WEF – Future of Jobs Report 2025 · Stanford AI Index Report 2026',
   B11: 'Wikipedia – YouTube & Waymo · ước lượng từ 500 giờ/phút và 925.000 chuyến/tuần',
+  B11b: 'Wikipedia – YouTube & Waymo · ước lượng từ 500 giờ/phút và 925.000 chuyến/tuần',
 };
 function beatIsDark(t, b) {
   if (['B1', 'B4b', 'B5b', 'B7', 'B9', 'B12', 'B14'].includes(b.id)) return true;
@@ -928,10 +960,12 @@ function render(t) {
   fn(t, b);
   ctx.restore();
   drawFooter(t, b);
-  // beat cut sweep
-  ctx.save();
-  cutSweep(t, b);
-  ctx.restore();
+  // beat cut sweep (not on continuation sub-beats)
+  if (!/^B(2[b-f]|11b)$/.test(b.id)) {
+    ctx.save();
+    cutSweep(t, b);
+    ctx.restore();
+  }
   // global fade out at the very end
   const total = TL.duration;
   if (t > total - 1.1) {

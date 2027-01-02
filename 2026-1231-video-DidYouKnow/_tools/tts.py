@@ -121,10 +121,11 @@ def synth_beat(beat, cfg, vdir):
     pronounce = cfg.get("pronounce") or {}
     psig = hashlib.sha1(json.dumps(pronounce, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:8]
     spoken_text, _ = apply_pronounce(beat["text"], pronounce)
+    text_sig = hashlib.sha1(spoken_text.encode("utf-8")).hexdigest()[:8]
     engine_sig = f"{cfg.get('tts_engine', 'google')}:{cfg['voice']}:{cfg.get('rate', '1.0')}:{lang}:{psig}"
     if os.path.exists(meta_path) and os.path.exists(mp3) and os.path.getsize(mp3) > 1000:
         info = json.load(open(meta_path, encoding="utf-8"))
-        if info.get("sig") == engine_sig:
+        if info.get("sig") == engine_sig and info.get("text_sig", text_sig) == text_sig:
             return info
     words = None
     used = None
@@ -156,7 +157,7 @@ def synth_beat(beat, cfg, vdir):
         gTTS(spoken_text, lang=lang.split("-")[0]).save(mp3)
         used = "gtts"
         words = []
-    info = {"id": beat["id"], "engine": used, "sig": engine_sig, "mp3": mp3, "words": words, "fresh": True}
+    info = {"id": beat["id"], "engine": used, "sig": engine_sig, "text_sig": text_sig, "mp3": mp3, "words": words, "fresh": True}
     json.dump(info, open(meta_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return info
 
